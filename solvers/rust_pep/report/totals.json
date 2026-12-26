@@ -1,0 +1,19 @@
+{
+  "starts": 8019,
+  "hits": 1978,
+  "strict": 318,
+  "evals": 23111135,
+  "jac": 10443902,
+  "dd_evals": 533942,
+  "dd_jac": 65402,
+  "seconds": 707.6264998,
+  "saved": 2093,
+  "distinct": 2084,
+  "cert_passes": 66,
+  "empirical_fail": 32,
+  "mp_checked": 2093,
+  "max_abs_residual_delta": 1.5418102069160327e-32,
+  "max_abs_stability_delta": 2.2315482794965646e-14,
+  "evals_per_sec": 32660.075628219143,
+  "jac_per_sec": 14759.060045026312
+}

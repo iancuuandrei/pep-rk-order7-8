@@ -1,0 +1,49 @@
+PEP(4,2,5) Rational{Int64}    energy_preserving_order(rk,8) = 5
+     is_energy_preserving(rk,4) = true
+     is_energy_preserving(rk,5) = true
+     is_energy_preserving(rk,6) = false
+PEP(4,2,5) Rational{Int128}   energy_preserving_order(rk,8) = 5
+     is_energy_preserving(rk,4) = true
+     is_energy_preserving(rk,5) = true
+     is_energy_preserving(rk,6) = false
+PEP(4,2,5) Rational{BigInt}   energy_preserving_order(rk,8) = MethodError: MethodError: no method matching svdvals!(::Matrix{BigFloat})
+The function `svdvals!` exists, but no method is defined for this combination of argument types.
+
+C
+     is_energy_preserving(rk,4) = MethodError: MethodError: no method matching svdvals!(::Matrix{BigFloat})
+The function `svdvals!` exists, but no method is defined for this combination of argument types.
+
+C
+     is_energy_preserving(rk,5) = MethodError: MethodError: no method matching svdvals!(::Matrix{BigFloat})
+The function `svdvals!` exists, but no method is defined for this combination of argument types.
+
+C
+     is_energy_preserving(rk,6) = MethodError: MethodError: no method matching svdvals!(::Matrix{BigFloat})
+The function `svdvals!` exists, but no method is defined for this combination of argument types.
+
+C
+PEP(4,2,5) Float64            energy_preserving_order(rk,8) = 3
+     is_energy_preserving(rk,4) = false
+     is_energy_preserving(rk,5) = false
+     is_energy_preserving(rk,6) = false
+PEP(4,2,5) BigFloat           energy_preserving_order(rk,8) = MethodError: MethodError: no method matching svdvals!(::Matrix{BigFloat})
+The function `svdvals!` exists, but no method is defined for this combination of argument types.
+
+C
+     is_energy_preserving(rk,4) = false
+     is_energy_preserving(rk,5) = false
+     is_energy_preserving(rk,6) = false
+PEP(8,4,7) Float64 energy_preserving_order(rk,8) = 2
+   order-2 bush coefficient (native code requires == 0 exactly): 0.0
+PEP(8,4,7) BigFloat energy_preserving_order(rk,8) = MethodError: MethodError: no method matching svdvals!(::Matrix{BigFloat})
+The function `svdvals!` exists, but no method is defined for this combination of argument types.
+
+C
+   order-2 bush coefficient (native code requires == 0 exactly): -8.320608073248043811427845876104334513105020158486509073050220002407538678809409e-36
+rank(BigFloat matrix): MethodError: MethodError: no method matching svdvals!(::Matrix{BigFloat})
+The function `svdvals!` exists, but no method is defined for this combination of argument types.
+
+C
+order 6: bseries 0.01 s, modified_equation 0.0 s, ntrees=38
+order 8: bseries 0.1 s, modified_equation 0.05 s, ntrees=201
+order 9: bseries 0.21 s, modified_equation 0.26 s, ntrees=487

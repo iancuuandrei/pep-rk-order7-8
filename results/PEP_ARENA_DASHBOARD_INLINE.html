@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; font-family: var(--font-sans, system-ui, sans-serif); color: var(--foreground); }
+  .kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 12px; }
+  @media (max-width: 560px) { .kpi-row { grid-template-columns: repeat(2, 1fr); } }
+  .box { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius, 8px); padding: 12px 14px; margin-bottom: 12px; }
+  .kpi { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius, 8px); padding: 10px 12px; }
+  .kpi-lbl { font-size: 10px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted-foreground); }
+  .kpi-val { font-size: 18px; font-weight: 800; color: var(--primary); margin-top: 2px; }
+  .kpi-sub { font-size: 10.5px; color: var(--muted-foreground); margin-top: 2px; }
+</style>
+</head>
+<body>
+  <div class="kpi-row">
+    <div class="kpi"><div class="kpi-lbl">Certified Families</div><div class="kpi-val">16 (q=7,8)</div><div class="kpi-sub">47 elites (&lt;1e-30..1e-71)</div></div>
+    <div class="kpi"><div class="kpi-lbl">Minimal Stages</div><div class="kpi-val">6s / 8s</div><div class="kpi-sub">PEP(6,2,7) &amp; PEP(8,2,8)</div></div>
+    <div class="kpi"><div class="kpi-lbl">Peak I_stab / s</div><div class="kpi-val">0.792</div><div class="kpi-sub">PEP(8,3,7) · (8,4,7): 0.780</div></div>
+    <div class="kpi"><div class="kpi-lbl">Lean 4 Audit</div><div class="kpi-val">9 Certs</div><div class="kpi-sub">0 sorry · 0 native_decide</div></div>
+  </div>
+  <div class="box"><svg viewBox="0 0 700 270" width="100%" height="270" style="display:block;font-family:var(--font-sans,system-ui,sans-serif);">
+<text x="58" y="17" fill="var(--foreground)" font-size="13" font-weight="700">4D Non-Separable Canonical Hamiltonian (T = 50)</text>
+<text x="58" y="31" fill="var(--muted-foreground)" font-size="10.5">Energy error vs RHS evaluations — PEP(6,2,7) beats Vern8 by 12x-52x and PEP(6,3,6) by >4,000x</text>
+<line x1="58" y1="228.7" x2="550" y2="228.7" stroke="var(--border)" stroke-width="1" opacity="0.55"/>
+<text x="51" y="231.7" text-anchor="end" fill="var(--muted-foreground)" font-size="10">1e-16</text>
+<line x1="58" y1="201.9" x2="550" y2="201.9" stroke="var(--border)" stroke-width="1" opacity="0.55"/>
+<text x="51" y="204.9" text-anchor="end" fill="var(--muted-foreground)" font-size="10">1e-14</text>
+<line x1="58" y1="175.1" x2="550" y2="175.1" stroke="var(--border)" stroke-width="1" opacity="0.55"/>
+<text x="51" y="178.1" text-anchor="end" fill="var(--muted-foreground)" font-size="10">1e-12</text>
+<line x1="58" y1="148.4" x2="550" y2="148.4" stroke="var(--border)" stroke-width="1" opacity="0.55"/>
+<text x="51" y="151.4" text-anchor="end" fill="var(--muted-foreground)" font-size="10">1e-10</text>
+<line x1="58" y1="121.6" x2="550" y2="121.6" stroke="var(--border)" stroke-width="1" opacity="0.55"/>
+<text x="51" y="124.6" text-anchor="end" fill="var(--muted-foreground)" font-size="10">1e-8</text>
+<line x1="58" y1="94.9" x2="550" y2="94.9" stroke="var(--border)" stroke-width="1" opacity="0.55"/>
+<text x="51" y="97.9" text-anchor="end" fill="var(--muted-foreground)" font-size="10">1e-6</text>
+<line x1="58" y1="68.1" x2="550" y2="68.1" stroke="var(--border)" stroke-width="1" opacity="0.55"/>
+<text x="51" y="71.1" text-anchor="end" fill="var(--muted-foreground)" font-size="10">1e-4</text>
+<line x1="58" y1="41.3" x2="550" y2="41.3" stroke="var(--border)" stroke-width="1" opacity="0.55"/>
+<text x="51" y="44.3" text-anchor="end" fill="var(--muted-foreground)" font-size="10">1e-2</text>
+<line x1="76.2" y1="38" x2="76.2" y2="232" stroke="var(--border)" stroke-width="1" opacity="0.55"/>
+<text x="76.2" y="246" text-anchor="middle" fill="var(--muted-foreground)" font-size="10">798</text>
+<line x1="167.1" y1="38" x2="167.1" y2="232" stroke="var(--border)" stroke-width="1" opacity="0.55"/>
+<text x="167.1" y="246" text-anchor="middle" fill="var(--muted-foreground)" font-size="10">1595</text>
+<line x1="258.5" y1="38" x2="258.5" y2="232" stroke="var(--border)" stroke-width="1" opacity="0.55"/>
+<text x="258.5" y="246" text-anchor="middle" fill="var(--muted-foreground)" font-size="10">3k</text>
+<line x1="349.6" y1="38" x2="349.6" y2="232" stroke="var(--border)" stroke-width="1" opacity="0.55"/>
+<text x="349.6" y="246" text-anchor="middle" fill="var(--muted-foreground)" font-size="10">6k</text>
+<line x1="440.7" y1="38" x2="440.7" y2="232" stroke="var(--border)" stroke-width="1" opacity="0.55"/>
+<text x="440.7" y="246" text-anchor="middle" fill="var(--muted-foreground)" font-size="10">12k</text>
+<line x1="531.8" y1="38" x2="531.8" y2="232" stroke="var(--border)" stroke-width="1" opacity="0.55"/>
+<text x="531.8" y="246" text-anchor="middle" fill="var(--muted-foreground)" font-size="10">25k</text>
+<rect x="58" y="38" width="492" height="194" fill="none" stroke="var(--border)" stroke-width="1"/>
+<text x="304.0" y="263" text-anchor="middle" fill="var(--muted-foreground)" font-size="10.5">RHS Function Evaluations (Equal Work)</text>
+<text x="14" y="135.0" text-anchor="middle" fill="var(--muted-foreground)" font-size="10.5" transform="rotate(-90 14 135.0)">|H(T) - H(0)|</text>
+<polyline fill="none" stroke="var(--chart-1)" stroke-width="2.4" points="76.2,101.0 167.7,133.4 258.5,163.9 349.7,192.9 440.7,210.8 531.8,211.6"/>
+<circle cx="76.2" cy="101.0" r="3.0" fill="var(--chart-1)"/>
+<circle cx="167.7" cy="133.4" r="3.0" fill="var(--chart-1)"/>
+<circle cx="258.5" cy="163.9" r="3.0" fill="var(--chart-1)"/>
+<circle cx="349.7" cy="192.9" r="3.0" fill="var(--chart-1)"/>
+<circle cx="440.7" cy="210.8" r="3.0" fill="var(--chart-1)"/>
+<circle cx="531.8" cy="211.6" r="3.0" fill="var(--chart-1)"/>
+<line x1="560" y1="46" x2="578" y2="46" stroke="var(--chart-1)" stroke-width="2.4"/>
+<text x="583" y="49.5" fill="var(--foreground)" font-size="10">PEP(6,2,7) [6s]</text>
+<polyline fill="none" stroke="var(--chart-2)" stroke-width="2.4" points="76.2,89.7 167.8,124.6 258.6,157.8 349.7,188.5 440.8,209.5 531.8,206.0"/>
+<circle cx="76.2" cy="89.7" r="3.0" fill="var(--chart-2)"/>
+<circle cx="167.8" cy="124.6" r="3.0" fill="var(--chart-2)"/>
+<circle cx="258.6" cy="157.8" r="3.0" fill="var(--chart-2)"/>
+<circle cx="349.7" cy="188.5" r="3.0" fill="var(--chart-2)"/>
+<circle cx="440.8" cy="209.5" r="3.0" fill="var(--chart-2)"/>
+<circle cx="531.8" cy="206.0" r="3.0" fill="var(--chart-2)"/>
+<line x1="560" y1="63" x2="578" y2="63" stroke="var(--chart-2)" stroke-width="2.4"/>
+<text x="583" y="66.5" fill="var(--foreground)" font-size="10">PEP(7,2,7) [7s]</text>
+<polyline fill="none" stroke="var(--chart-3)" stroke-width="2.4" points="76.5,83.5 167.6,114.6 258.6,145.0 349.7,176.6 440.8,209.3 531.8,211.4"/>
+<circle cx="76.5" cy="83.5" r="3.0" fill="var(--chart-3)"/>
+<circle cx="167.6" cy="114.6" r="3.0" fill="var(--chart-3)"/>
+<circle cx="258.6" cy="145.0" r="3.0" fill="var(--chart-3)"/>
+<circle cx="349.7" cy="176.6" r="3.0" fill="var(--chart-3)"/>
+<circle cx="440.8" cy="209.3" r="3.0" fill="var(--chart-3)"/>
+<circle cx="531.8" cy="211.4" r="3.0" fill="var(--chart-3)"/>
+<line x1="560" y1="80" x2="578" y2="80" stroke="var(--chart-3)" stroke-width="2.4"/>
+<text x="583" y="83.5" fill="var(--foreground)" font-size="10">PEP(8,2,8) [8s]</text>
+<polyline fill="none" stroke="var(--chart-6)" stroke-width="2.4" points="76.5,69.3 167.6,97.5 258.6,125.6 349.7,153.8 440.8,182.0 531.8,211.3"/>
+<circle cx="76.5" cy="69.3" r="3.0" fill="var(--chart-6)"/>
+<circle cx="167.6" cy="97.5" r="3.0" fill="var(--chart-6)"/>
+<circle cx="258.6" cy="125.6" r="3.0" fill="var(--chart-6)"/>
+<circle cx="349.7" cy="153.8" r="3.0" fill="var(--chart-6)"/>
+<circle cx="440.8" cy="182.0" r="3.0" fill="var(--chart-6)"/>
+<circle cx="531.8" cy="211.3" r="3.0" fill="var(--chart-6)"/>
+<line x1="560" y1="97" x2="578" y2="97" stroke="var(--chart-6)" stroke-width="2.4"/>
+<text x="583" y="100.5" fill="var(--foreground)" font-size="10">PEP(8,4,7) [8s]</text>
+<polyline fill="none" stroke="var(--info)" stroke-width="2.4" points="76.5,68.6 167.6,103.4 258.6,139.8 349.7,177.5 440.8,218.7 531.8,218.7"/>
+<circle cx="76.5" cy="68.6" r="3.0" fill="var(--info)"/>
+<circle cx="167.6" cy="103.4" r="3.0" fill="var(--info)"/>
+<circle cx="258.6" cy="139.8" r="3.0" fill="var(--info)"/>
+<circle cx="349.7" cy="177.5" r="3.0" fill="var(--info)"/>
+<circle cx="440.8" cy="218.7" r="3.0" fill="var(--info)"/>
+<circle cx="531.8" cy="218.7" r="3.0" fill="var(--info)"/>
+<line x1="560" y1="114" x2="578" y2="114" stroke="var(--info)" stroke-width="2.4"/>
+<text x="583" y="117.5" fill="var(--foreground)" font-size="10">PEP(10,4,8) [10s]</text>
+<polyline fill="none" stroke="var(--success)" stroke-width="2.4" points="77.0,89.4 167.1,118.1 258.7,152.8 349.7,179.6 440.8,208.0 531.8,224.0"/>
+<circle cx="77.0" cy="89.4" r="3.0" fill="var(--success)"/>
+<circle cx="167.1" cy="118.1" r="3.0" fill="var(--success)"/>
+<circle cx="258.7" cy="152.8" r="3.0" fill="var(--success)"/>
+<circle cx="349.7" cy="179.6" r="3.0" fill="var(--success)"/>
+<circle cx="440.8" cy="208.0" r="3.0" fill="var(--success)"/>
+<circle cx="531.8" cy="224.0" r="3.0" fill="var(--success)"/>
+<line x1="560" y1="131" x2="578" y2="131" stroke="var(--success)" stroke-width="2.4"/>
+<text x="583" y="134.5" fill="var(--foreground)" font-size="10">PEP(11,4,8) [11s]</text>
+<polyline fill="none" stroke="var(--destructive)" stroke-width="1.6" stroke-dasharray="5,3" points="77.5,74.4 167.5,110.4 258.5,149.4 349.6,179.3 440.8,184.8 531.8,188.5"/>
+<circle cx="77.5" cy="74.4" r="2.1" fill="var(--destructive)"/>
+<circle cx="167.5" cy="110.4" r="2.1" fill="var(--destructive)"/>
+<circle cx="258.5" cy="149.4" r="2.1" fill="var(--destructive)"/>
+<circle cx="349.6" cy="179.3" r="2.1" fill="var(--destructive)"/>
+<circle cx="440.8" cy="184.8" r="2.1" fill="var(--destructive)"/>
+<circle cx="531.8" cy="188.5" r="2.1" fill="var(--destructive)"/>
+<line x1="560" y1="148" x2="578" y2="148" stroke="var(--destructive)" stroke-width="1.6" stroke-dasharray="5,3"/>
+<text x="583" y="151.5" fill="var(--foreground)" font-size="10">Vern8 [13s]</text>
+<polyline fill="none" stroke="var(--warning)" stroke-width="1.6" stroke-dasharray="5,3" points="77.1,72.8 167.2,104.1 258.8,139.7 349.6,175.8 440.8,207.0 531.8,211.1"/>
+<circle cx="77.1" cy="72.8" r="2.1" fill="var(--warning)"/>
+<circle cx="167.2" cy="104.1" r="2.1" fill="var(--warning)"/>
+<circle cx="258.8" cy="139.7" r="2.1" fill="var(--warning)"/>
+<circle cx="349.6" cy="175.8" r="2.1" fill="var(--warning)"/>
+<circle cx="440.8" cy="207.0" r="2.1" fill="var(--warning)"/>
+<circle cx="531.8" cy="211.1" r="2.1" fill="var(--warning)"/>
+<line x1="560" y1="165" x2="578" y2="165" stroke="var(--warning)" stroke-width="1.6" stroke-dasharray="5,3"/>
+<text x="583" y="168.5" fill="var(--foreground)" font-size="10">DOP853 [12s]</text>
+<polyline fill="none" stroke="var(--chart-4)" stroke-width="1.6" stroke-dasharray="5,3" points="76.5,65.7 167.6,102.7 258.6,137.6 349.7,161.6 440.8,189.5 531.8,211.1"/>
+<circle cx="76.5" cy="65.7" r="2.1" fill="var(--chart-4)"/>
+<circle cx="167.6" cy="102.7" r="2.1" fill="var(--chart-4)"/>
+<circle cx="258.6" cy="137.6" r="2.1" fill="var(--chart-4)"/>
+<circle cx="349.7" cy="161.6" r="2.1" fill="var(--chart-4)"/>
+<circle cx="440.8" cy="189.5" r="2.1" fill="var(--chart-4)"/>
+<circle cx="531.8" cy="211.1" r="2.1" fill="var(--chart-4)"/>
+<line x1="560" y1="182" x2="578" y2="182" stroke="var(--chart-4)" stroke-width="1.6" stroke-dasharray="5,3"/>
+<text x="583" y="185.5" fill="var(--foreground)" font-size="10">Vern7 [10s]</text>
+<polyline fill="none" stroke="var(--chart-5)" stroke-width="1.6" stroke-dasharray="2,2" points="76.2,58.7 167.7,86.8 258.5,114.8 349.7,142.8 440.7,170.7 531.8,199.2"/>
+<circle cx="76.2" cy="58.7" r="2.1" fill="var(--chart-5)"/>
+<circle cx="167.7" cy="86.8" r="2.1" fill="var(--chart-5)"/>
+<circle cx="258.5" cy="114.8" r="2.1" fill="var(--chart-5)"/>
+<circle cx="349.7" cy="142.8" r="2.1" fill="var(--chart-5)"/>
+<circle cx="440.7" cy="170.7" r="2.1" fill="var(--chart-5)"/>
+<circle cx="531.8" cy="199.2" r="2.1" fill="var(--chart-5)"/>
+<line x1="560" y1="199" x2="578" y2="199" stroke="var(--chart-5)" stroke-width="1.6" stroke-dasharray="2,2"/>
+<text x="583" y="202.5" fill="var(--foreground)" font-size="10">PEP(6,3,6) '25</text>
+<polyline fill="none" stroke="var(--muted-foreground)" stroke-width="1.6" stroke-dasharray="2,2" points="76.5,50.5 167.6,70.4 258.6,90.3 349.7,110.2 440.8,129.7 531.8,148.8"/>
+<circle cx="76.5" cy="50.5" r="2.1" fill="var(--muted-foreground)"/>
+<circle cx="167.6" cy="70.4" r="2.1" fill="var(--muted-foreground)"/>
+<circle cx="258.6" cy="90.3" r="2.1" fill="var(--muted-foreground)"/>
+<circle cx="349.7" cy="110.2" r="2.1" fill="var(--muted-foreground)"/>
+<circle cx="440.8" cy="129.7" r="2.1" fill="var(--muted-foreground)"/>
+<circle cx="531.8" cy="148.8" r="2.1" fill="var(--muted-foreground)"/>
+<line x1="560" y1="216" x2="578" y2="216" stroke="var(--muted-foreground)" stroke-width="1.6" stroke-dasharray="2,2"/>
+<text x="583" y="219.5" fill="var(--foreground)" font-size="10">RK(4,4) [4s]</text>
+</svg></div>
+  <div class="box"><svg viewBox="0 0 700 270" width="100%" height="270" style="display:block;font-family:var(--font-sans,system-ui,sans-serif);">
+<text x="58" y="17" fill="var(--foreground)" font-size="13" font-weight="700">1D BBM Soliton PDE (Fourier N = 128, T = 40)</text>
+<text x="58" y="31" fill="var(--muted-foreground)" font-size="10.5">Discrete Hamiltonian error vs RHS evaluations — PEP(6,2,7) beats Vern8 (2.7x) and DOP853 (81x)</text>
+<line x1="58" y1="228.1" x2="550" y2="228.1" stroke="var(--border)" stroke-width="1" opacity="0.55"/>
+<text x="51" y="231.1" text-anchor="end" fill="var(--muted-foreground)" font-size="10">1e-15</text>
+<line x1="58" y1="197.1" x2="550" y2="197.1" stroke="var(--border)" stroke-width="1" opacity="0.55"/>
+<text x="51" y="200.1" text-anchor="end" fill="var(--muted-foreground)" font-size="10">1e-13</text>
+<line x1="58" y1="166.0" x2="550" y2="166.0" stroke="var(--border)" stroke-width="1" opacity="0.55"/>
+<text x="51" y="169.0" text-anchor="end" fill="var(--muted-foreground)" font-size="10">1e-11</text>
+<line x1="58" y1="135.0" x2="550" y2="135.0" stroke="var(--border)" stroke-width="1" opacity="0.55"/>
+<text x="51" y="138.0" text-anchor="end" fill="var(--muted-foreground)" font-size="10">1e-9</text>
+<line x1="58" y1="104.0" x2="550" y2="104.0" stroke="var(--border)" stroke-width="1" opacity="0.55"/>
+<text x="51" y="107.0" text-anchor="end" fill="var(--muted-foreground)" font-size="10">1e-7</text>
+<line x1="58" y1="72.9" x2="550" y2="72.9" stroke="var(--border)" stroke-width="1" opacity="0.55"/>
+<text x="51" y="75.9" text-anchor="end" fill="var(--muted-foreground)" font-size="10">1e-5</text>
+<line x1="58" y1="41.9" x2="550" y2="41.9" stroke="var(--border)" stroke-width="1" opacity="0.55"/>
+<text x="51" y="44.9" text-anchor="end" fill="var(--muted-foreground)" font-size="10">1e-3</text>
+<line x1="80.1" y1="38" x2="80.1" y2="232" stroke="var(--border)" stroke-width="1" opacity="0.55"/>
+<text x="80.1" y="246" text-anchor="middle" fill="var(--muted-foreground)" font-size="10">234</text>
+<line x1="195.1" y1="38" x2="195.1" y2="232" stroke="var(--border)" stroke-width="1" opacity="0.55"/>
+<text x="195.1" y="246" text-anchor="middle" fill="var(--muted-foreground)" font-size="10">480</text>
+<line x1="305.5" y1="38" x2="305.5" y2="232" stroke="var(--border)" stroke-width="1" opacity="0.55"/>
+<text x="305.5" y="246" text-anchor="middle" fill="var(--muted-foreground)" font-size="10">957</text>
+<line x1="416.7" y1="38" x2="416.7" y2="232" stroke="var(--border)" stroke-width="1" opacity="0.55"/>
+<text x="416.7" y="246" text-anchor="middle" fill="var(--muted-foreground)" font-size="10">1918</text>
+<line x1="527.6" y1="38" x2="527.6" y2="232" stroke="var(--border)" stroke-width="1" opacity="0.55"/>
+<text x="527.6" y="246" text-anchor="middle" fill="var(--muted-foreground)" font-size="10">3k</text>
+<rect x="58" y="38" width="492" height="194" fill="none" stroke="var(--border)" stroke-width="1"/>
+<text x="304.0" y="263" text-anchor="middle" fill="var(--muted-foreground)" font-size="10.5">RHS Function Evaluations (Equal Work)</text>
+<text x="14" y="135.0" text-anchor="middle" fill="var(--muted-foreground)" font-size="10.5" transform="rotate(-90 14 135.0)">|H(T) - H(0)|</text>
+<polyline fill="none" stroke="var(--chart-1)" stroke-width="2.4" points="84.2,112.2 195.1,150.6 306.0,186.5 416.9,214.3 527.8,218.8"/>
+<circle cx="84.2" cy="112.2" r="3.0" fill="var(--chart-1)"/>
+<circle cx="195.1" cy="150.6" r="3.0" fill="var(--chart-1)"/>
+<circle cx="306.0" cy="186.5" r="3.0" fill="var(--chart-1)"/>
+<circle cx="416.9" cy="214.3" r="3.0" fill="var(--chart-1)"/>
+<circle cx="527.8" cy="218.8" r="3.0" fill="var(--chart-1)"/>
+<line x1="560" y1="46" x2="578" y2="46" stroke="var(--chart-1)" stroke-width="2.4"/>
+<text x="583" y="49.5" fill="var(--foreground)" font-size="10">PEP(6,2,7) [6s]</text>
+<polyline fill="none" stroke="var(--chart-2)" stroke-width="2.4" points="82.8,100.7 196.1,141.4 305.8,178.0 416.7,215.6 527.9,215.3"/>
+<circle cx="82.8" cy="100.7" r="3.0" fill="var(--chart-2)"/>
+<circle cx="196.1" cy="141.4" r="3.0" fill="var(--chart-2)"/>
+<circle cx="305.8" cy="178.0" r="3.0" fill="var(--chart-2)"/>
+<circle cx="416.7" cy="215.6" r="3.0" fill="var(--chart-2)"/>
+<circle cx="527.9" cy="215.3" r="3.0" fill="var(--chart-2)"/>
+<line x1="560" y1="63" x2="578" y2="63" stroke="var(--chart-2)" stroke-width="2.4"/>
+<text x="583" y="66.5" fill="var(--foreground)" font-size="10">PEP(7,2,7) [7s]</text>
+<polyline fill="none" stroke="var(--chart-3)" stroke-width="2.4" points="84.2,80.7 195.1,122.9 306.0,165.0 416.9,208.1 527.8,224.2"/>
+<circle cx="84.2" cy="80.7" r="3.0" fill="var(--chart-3)"/>
+<circle cx="195.1" cy="122.9" r="3.0" fill="var(--chart-3)"/>
+<circle cx="306.0" cy="165.0" r="3.0" fill="var(--chart-3)"/>
+<circle cx="416.9" cy="208.1" r="3.0" fill="var(--chart-3)"/>
+<circle cx="527.8" cy="224.2" r="3.0" fill="var(--chart-3)"/>
+<line x1="560" y1="80" x2="578" y2="80" stroke="var(--chart-3)" stroke-width="2.4"/>
+<text x="583" y="83.5" fill="var(--foreground)" font-size="10">PEP(8,2,8) [8s]</text>
+<polyline fill="none" stroke="var(--chart-6)" stroke-width="2.4" points="84.2,75.4 195.1,108.4 306.0,141.1 416.9,173.9 527.8,206.7"/>
+<circle cx="84.2" cy="75.4" r="3.0" fill="var(--chart-6)"/>
+<circle cx="195.1" cy="108.4" r="3.0" fill="var(--chart-6)"/>
+<circle cx="306.0" cy="141.1" r="3.0" fill="var(--chart-6)"/>
+<circle cx="416.9" cy="173.9" r="3.0" fill="var(--chart-6)"/>
+<circle cx="527.8" cy="206.7" r="3.0" fill="var(--chart-6)"/>
+<line x1="560" y1="97" x2="578" y2="97" stroke="var(--chart-6)" stroke-width="2.4"/>
+<text x="583" y="100.5" fill="var(--foreground)" font-size="10">PEP(8,4,7) [8s]</text>
+<polyline fill="none" stroke="var(--info)" stroke-width="2.4" points="84.2,77.3 195.1,118.6 306.0,160.5 416.9,202.5 527.8,218.1"/>
+<circle cx="84.2" cy="77.3" r="3.0" fill="var(--info)"/>
+<circle cx="195.1" cy="118.6" r="3.0" fill="var(--info)"/>
+<circle cx="306.0" cy="160.5" r="3.0" fill="var(--info)"/>
+<circle cx="416.9" cy="202.5" r="3.0" fill="var(--info)"/>
+<circle cx="527.8" cy="218.1" r="3.0" fill="var(--info)"/>
+<line x1="560" y1="114" x2="578" y2="114" stroke="var(--info)" stroke-width="2.4"/>
+<text x="583" y="117.5" fill="var(--foreground)" font-size="10">PEP(10,4,8) [10s]</text>
+<polyline fill="none" stroke="var(--success)" stroke-width="2.4" points="85.5,83.3 196.4,123.7 305.5,164.7 417.3,206.5 527.7,219.6"/>
+<circle cx="85.5" cy="83.3" r="3.0" fill="var(--success)"/>
+<circle cx="196.4" cy="123.7" r="3.0" fill="var(--success)"/>
+<circle cx="305.5" cy="164.7" r="3.0" fill="var(--success)"/>
+<circle cx="417.3" cy="206.5" r="3.0" fill="var(--success)"/>
+<circle cx="527.7" cy="219.6" r="3.0" fill="var(--success)"/>
+<line x1="560" y1="131" x2="578" y2="131" stroke="var(--success)" stroke-width="2.4"/>
+<text x="583" y="134.5" fill="var(--foreground)" font-size="10">PEP(11,4,8) [11s]</text>
+<polyline fill="none" stroke="var(--destructive)" stroke-width="1.6" stroke-dasharray="5,3" points="80.1,130.5 195.4,143.9 306.3,176.8 417.2,186.0 527.6,204.7"/>
+<circle cx="80.1" cy="130.5" r="2.1" fill="var(--destructive)"/>
+<circle cx="195.4" cy="143.9" r="2.1" fill="var(--destructive)"/>
+<circle cx="306.3" cy="176.8" r="2.1" fill="var(--destructive)"/>
+<circle cx="417.2" cy="186.0" r="2.1" fill="var(--destructive)"/>
+<circle cx="527.6" cy="204.7" r="2.1" fill="var(--destructive)"/>
+<line x1="560" y1="148" x2="578" y2="148" stroke="var(--destructive)" stroke-width="1.6" stroke-dasharray="5,3"/>
+<text x="583" y="151.5" fill="var(--foreground)" font-size="10">Vern8 [13s]</text>
+<polyline fill="none" stroke="var(--warning)" stroke-width="1.6" stroke-dasharray="5,3" points="84.2,79.9 195.1,120.9 306.0,162.8 416.9,204.3 527.8,218.8"/>
+<circle cx="84.2" cy="79.9" r="2.1" fill="var(--warning)"/>
+<circle cx="195.1" cy="120.9" r="2.1" fill="var(--warning)"/>
+<circle cx="306.0" cy="162.8" r="2.1" fill="var(--warning)"/>
+<circle cx="416.9" cy="204.3" r="2.1" fill="var(--warning)"/>
+<circle cx="527.8" cy="218.8" r="2.1" fill="var(--warning)"/>
+<line x1="560" y1="165" x2="578" y2="165" stroke="var(--warning)" stroke-width="1.6" stroke-dasharray="5,3"/>
+<text x="583" y="168.5" fill="var(--foreground)" font-size="10">DOP853 [12s]</text>
+<polyline fill="none" stroke="var(--chart-4)" stroke-width="1.6" stroke-dasharray="5,3" points="84.2,83.0 195.1,115.1 306.0,145.6 416.9,177.9 527.8,208.6"/>
+<circle cx="84.2" cy="83.0" r="2.1" fill="var(--chart-4)"/>
+<circle cx="195.1" cy="115.1" r="2.1" fill="var(--chart-4)"/>
+<circle cx="306.0" cy="145.6" r="2.1" fill="var(--chart-4)"/>
+<circle cx="416.9" cy="177.9" r="2.1" fill="var(--chart-4)"/>
+<circle cx="527.8" cy="208.6" r="2.1" fill="var(--chart-4)"/>
+<line x1="560" y1="182" x2="578" y2="182" stroke="var(--chart-4)" stroke-width="1.6" stroke-dasharray="5,3"/>
+<text x="583" y="185.5" fill="var(--foreground)" font-size="10">Vern7 [10s]</text>
+<polyline fill="none" stroke="var(--chart-5)" stroke-width="1.6" stroke-dasharray="2,2" points="84.2,61.4 195.1,93.8 306.0,126.5 416.9,159.1 527.8,191.7"/>
+<circle cx="84.2" cy="61.4" r="2.1" fill="var(--chart-5)"/>
+<circle cx="195.1" cy="93.8" r="2.1" fill="var(--chart-5)"/>
+<circle cx="306.0" cy="126.5" r="2.1" fill="var(--chart-5)"/>
+<circle cx="416.9" cy="159.1" r="2.1" fill="var(--chart-5)"/>
+<circle cx="527.8" cy="191.7" r="2.1" fill="var(--chart-5)"/>
+<line x1="560" y1="199" x2="578" y2="199" stroke="var(--chart-5)" stroke-width="1.6" stroke-dasharray="2,2"/>
+<text x="583" y="202.5" fill="var(--foreground)" font-size="10">PEP(6,3,6) '25</text>
+<polyline fill="none" stroke="var(--muted-foreground)" stroke-width="1.6" stroke-dasharray="2,2" points="84.2,49.6 195.1,72.8 306.0,96.1 416.9,119.4 527.8,142.8"/>
+<circle cx="84.2" cy="49.6" r="2.1" fill="var(--muted-foreground)"/>
+<circle cx="195.1" cy="72.8" r="2.1" fill="var(--muted-foreground)"/>
+<circle cx="306.0" cy="96.1" r="2.1" fill="var(--muted-foreground)"/>
+<circle cx="416.9" cy="119.4" r="2.1" fill="var(--muted-foreground)"/>
+<circle cx="527.8" cy="142.8" r="2.1" fill="var(--muted-foreground)"/>
+<line x1="560" y1="216" x2="578" y2="216" stroke="var(--muted-foreground)" stroke-width="1.6" stroke-dasharray="2,2"/>
+<text x="583" y="219.5" fill="var(--foreground)" font-size="10">RK(4,4) [4s]</text>
+</svg></div>
+  <div class="box"><svg viewBox="0 0 700 270" width="100%" height="270" style="display:block;font-family:var(--font-sans,system-ui,sans-serif);">
+<text x="4" y="16" fill="var(--foreground)" font-size="13" font-weight="700">1D Dispersive Wave PDE — Max Stable Step per Stage (h_max / s)</text>
+<text x="4" y="30" fill="var(--muted-foreground)" font-size="10.5">New PEP champions allow +38% to +78% larger stable steps than DOP853 / Vern7 / Vern8</text>
+<text x="124" y="48.7" text-anchor="end" fill="var(--foreground)" font-size="10.5" font-weight="700">PEP(7,2,7) [7s]</text>
+<rect x="132" y="38.0" width="483.1" height="12.8" rx="3" fill="var(--chart-1)" opacity="0.92"/>
+<text x="621.1" y="48.7" fill="var(--foreground)" font-size="10">0.288</text>
+<text x="124" y="66.1" text-anchor="end" fill="var(--foreground)" font-size="10.5" font-weight="700">PEP(11,4,8) [11s]</text>
+<rect x="132" y="55.3" width="475.2" height="12.8" rx="3" fill="var(--chart-2)" opacity="0.92"/>
+<text x="613.2" y="66.1" fill="var(--foreground)" font-size="10">0.283</text>
+<text x="124" y="83.4" text-anchor="end" fill="var(--foreground)" font-size="10.5" font-weight="700">PEP(8,3,7) [8s]</text>
+<rect x="132" y="72.7" width="452.4" height="12.8" rx="3" fill="var(--chart-1)" opacity="0.92"/>
+<text x="590.4" y="83.4" fill="var(--foreground)" font-size="10">0.270</text>
+<text x="124" y="100.7" text-anchor="end" fill="var(--foreground)" font-size="10.5" font-weight="700">PEP(6,2,7) [6s]</text>
+<rect x="132" y="90.0" width="439.0" height="12.8" rx="3" fill="var(--chart-1)" opacity="0.92"/>
+<text x="577.0" y="100.7" fill="var(--foreground)" font-size="10">0.262</text>
+<text x="124" y="118.1" text-anchor="end" fill="var(--foreground)" font-size="10.5" font-weight="700">PEP(9,4,7) [9s]</text>
+<rect x="132" y="107.3" width="419.6" height="12.8" rx="3" fill="var(--chart-1)" opacity="0.92"/>
+<text x="557.6" y="118.1" fill="var(--foreground)" font-size="10">0.250</text>
+<text x="124" y="135.4" text-anchor="end" fill="var(--foreground)" font-size="10.5" font-weight="700">PEP(8,4,7) [8s]</text>
+<rect x="132" y="124.7" width="409.1" height="12.8" rx="3" fill="var(--chart-1)" opacity="0.92"/>
+<text x="547.1" y="135.4" fill="var(--foreground)" font-size="10">0.244</text>
+<text x="124" y="152.7" text-anchor="end" fill="var(--foreground)" font-size="10.5" font-weight="700">PEP(10,4,8) [10s]</text>
+<rect x="132" y="142.0" width="353.5" height="12.8" rx="3" fill="var(--chart-2)" opacity="0.92"/>
+<text x="491.5" y="152.7" fill="var(--foreground)" font-size="10">0.211</text>
+<text x="124" y="170.1" text-anchor="end" fill="var(--muted-foreground)" font-size="10.5" font-weight="400">DOP853 [12s]</text>
+<rect x="132" y="159.3" width="344.1" height="12.8" rx="3" fill="var(--chart-4)" opacity="0.55"/>
+<text x="482.1" y="170.1" fill="var(--foreground)" font-size="10">0.205</text>
+<text x="124" y="187.4" text-anchor="end" fill="var(--muted-foreground)" font-size="10.5" font-weight="400">PEP(6,3,6) '25 [6s]</text>
+<rect x="132" y="176.7" width="351.7" height="12.8" rx="3" fill="var(--chart-5)" opacity="0.55"/>
+<text x="489.7" y="187.4" fill="var(--foreground)" font-size="10">0.210</text>
+<text x="124" y="204.7" text-anchor="end" fill="var(--muted-foreground)" font-size="10.5" font-weight="400">Vern7 [10s]</text>
+<rect x="132" y="194.0" width="296.6" height="12.8" rx="3" fill="var(--chart-4)" opacity="0.55"/>
+<text x="434.6" y="204.7" fill="var(--foreground)" font-size="10">0.177</text>
+<text x="124" y="222.1" text-anchor="end" fill="var(--muted-foreground)" font-size="10.5" font-weight="400">Vern8 [13s]</text>
+<rect x="132" y="211.3" width="270.9" height="12.8" rx="3" fill="var(--chart-5)" opacity="0.55"/>
+<text x="408.9" y="222.1" fill="var(--foreground)" font-size="10">0.162</text>
+<text x="124" y="239.4" text-anchor="end" fill="var(--muted-foreground)" font-size="10.5" font-weight="400">Butcher97 [9s]</text>
+<rect x="132" y="228.7" width="194.1" height="12.8" rx="3" fill="var(--muted-foreground)" opacity="0.55"/>
+<text x="332.1" y="239.4" fill="var(--foreground)" font-size="10">0.116</text>
+<text x="392.0" y="264" text-anchor="middle" fill="var(--muted-foreground)" font-size="10">Empirical Max Stable h / s</text>
+</svg></div>
+</body>
+</html>

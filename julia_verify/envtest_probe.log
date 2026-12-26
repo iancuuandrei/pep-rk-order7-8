@@ -1,0 +1,3 @@
+LoadError: ArgumentError: Package DiffEqBase not found in current path.
+- Run `import Pkg; Pkg.add("DiffEqBase")` to install the DiffEqBase package.
+in expression starting at D:\pep-rk-arena\results\PEP_Champions_OrdinaryDiffEq.jl:14

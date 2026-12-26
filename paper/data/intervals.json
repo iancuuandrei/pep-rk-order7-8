@@ -1,0 +1,85 @@
+{
+ "PEP(6,2,7)": {
+  "unknowns": 6,
+  "parameters": 1,
+  "kappa": "1.5e-26",
+  "newton_step": "1.21e-67",
+  "radius": "1.0e-40",
+  "distance": "1.1e-34",
+  "exact_pep": true,
+  "solved_for": [
+   "c2",
+   "c3",
+   "c4",
+   "c5",
+   "a43",
+   "a54"
+  ]
+ },
+ "PEP(7,2,7)": {
+  "unknowns": 5,
+  "parameters": 6,
+  "kappa": "1.86e-26",
+  "newton_step": "7.64e-68",
+  "radius": "1.0e-40",
+  "distance": "4.89e-33",
+  "exact_pep": true,
+  "solved_for": [
+   "c2",
+   "c3",
+   "c4",
+   "c5",
+   "c6"
+  ]
+ },
+ "PEP(8,2,8)": {
+  "unknowns": 14,
+  "parameters": 2,
+  "kappa": "1.4e-19",
+  "newton_step": "4.84e-61",
+  "radius": "1.0e-40",
+  "distance": "2.5e-31",
+  "exact_pep": false,
+  "solved_for": [
+   "c2",
+   "c3",
+   "c4",
+   "c5",
+   "c6",
+   "c7",
+   "a43",
+   "a53",
+   "a54",
+   "a63",
+   "a64",
+   "a65",
+   "a73",
+   "a74"
+  ]
+ },
+ "PEP(9,2,8)": {
+  "unknowns": 14,
+  "parameters": 9,
+  "kappa": "1.33e-21",
+  "newton_step": "2.41e-63",
+  "radius": "1.0e-40",
+  "distance": "2.04e-30",
+  "exact_pep": false,
+  "solved_for": [
+   "c2",
+   "c3",
+   "c4",
+   "c5",
+   "c6",
+   "c7",
+   "c8",
+   "a43",
+   "a54",
+   "a65",
+   "a74",
+   "a75",
+   "a85",
+   "b1"
+  ]
+ }
+}

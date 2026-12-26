@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+title: "Explicit pseudo-energy-preserving Runge-Kutta methods of energy order seven and eight"
+message: "If you use these methods, proofs, or verification tools, please cite this repository using the metadata below."
+type: software
+authors:
+  - family-names: Iancu
+    given-names: Andrei
+repository-code: "https://github.com/iancuuandrei/pep-rk-order7-8"
+url: "https://github.com/iancuuandrei/pep-rk-order7-8"
+license: MIT
+version: "1.0.0"
+date-released: "2026-12-26"
+keywords:
+  - runge-kutta-methods
+  - geometric-numerical-integration
+  - energy-preservation
+  - hamiltonian-systems
+  - b-series
+  - free-trees
+  - lean4
+  - krawczyk-operator

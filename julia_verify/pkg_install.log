@@ -1,0 +1,429 @@
+  Activating new project at `D:\pep-rk-arena\julia_verify`
+  Installing known registries into `D:\julia-depot`
+       Added `General` registry to D:\julia-depot\registries
+    Updating registry at `D:\julia-depot\registries\General.toml`
+   Resolving package versions...
+   Installed GPUArraysCore ─────────────── v0.2.2
+   Installed Adapt ─────────────────────── v4.8.1
+   Installed Crayons ───────────────────── v4.2.0
+   Installed IrrationalConstants ───────── v0.2.7
+   Installed MuladdMacro ───────────────── v0.2.8
+   Installed SciMLStructures ───────────── v1.10.7
+   Installed FastPower ─────────────────── v1.5.3
+   Installed FunctionWrappersWrappers ──── v1.13.1
+   Installed OrdinaryDiffEqExplicitRK ──── v2.3.3
+   Installed SciMLPublic ───────────────── v1.3.1
+   Installed DiffEqBase ────────────────── v7.23.3
+   Installed Latexify ──────────────────── v0.16.18
+   Installed JSON3 ─────────────────────── v1.14.4
+   Installed Preferences ───────────────── v1.6.1
+   Installed Accessors ─────────────────── v0.1.46
+   Installed SciMLBase ─────────────────── v3.63.7
+   Installed TableTraits ───────────────── v1.0.1
+   Installed PrettyTables ──────────────── v3.5.1
+   Installed LoggingExtras ─────────────── v1.3.0
+   Installed RuntimeGeneratedFunctions ─── v0.5.28
+   Installed Parsers ───────────────────── v2.8.11
+   Installed ADTypes ───────────────────── v1.25.1
+   Installed SciMLLogging ──────────────── v2.1.1
+   Installed SciMLOperators ────────────── v1.31.0
+   Installed Tables ────────────────────── v1.14.0
+   Installed BracketingNonlinearSolve ──── v1.17.0
+   Installed FindFirstFunctions ────────── v3.4.2
+   Installed NonlinearSolveBase ────────── v2.59.1
+   Installed DataAPI ───────────────────── v1.16.0
+   Installed Setfield ──────────────────── v1.2.0
+   Installed Format ────────────────────── v1.3.7
+   Installed BSeries ───────────────────── v0.1.72
+   Installed ConcreteStructs ───────────── v0.2.10
+   Installed SciMLJacobianOperators ────── v0.1.21
+   Installed RecipesBase ───────────────── v1.3.4
+   Installed TimerOutputs ──────────────── v1.2.3
+   Installed JLLWrappers ───────────────── v1.8.0
+   Installed StaticArraysCore ──────────── v1.4.5
+   Installed TruncatedStacktraces ──────── v1.4.0
+   Installed PrecompileTools ───────────── v1.2.1
+   Installed ConstructionBase ──────────── v1.6.1
+   Installed EnzymeCore ────────────────── v0.8.31
+   Installed IteratorInterfaceExtensions ─ v1.0.0
+   Installed DataValueInterfaces ───────── v1.0.0
+   Installed BinaryHeaps ───────────────── v1.1.0
+   Installed EnumX ─────────────────────── v1.0.7
+   Installed OrderedCollections ────────── v1.8.2
+   Installed LaTeXStrings ──────────────── v1.4.1
+   Installed RespecializeParams ────────── v1.3.1
+   Installed MaybeInplace ──────────────── v0.1.9
+   Installed OrdinaryDiffEqCore ────────── v4.23.5
+   Installed FastClosures ──────────────── v0.3.2
+   Installed SymbolicIndexingInterface ─── v0.3.59
+   Installed Combinatorics ─────────────── v1.1.0
+   Installed FunctionWrappers ──────────── v1.1.3
+   Installed RecursiveArrayTools ───────── v4.8.0
+   Installed ArrayInterface ────────────── v7.31.0
+   Installed Ghostscript_jll ───────────── v10.8.0+0
+   Installed Reexport ──────────────────── v1.2.2
+   Installed Statistics ────────────────── v1.11.5
+   Installed PreallocationTools ────────── v1.7.3
+   Installed Polynomials ───────────────── v3.2.13
+   Installed Requires ──────────────────── v1.3.1
+   Installed LogExpFunctions ───────────── v1.0.6
+   Installed MacroTools ────────────────── v0.5.17
+   Installed FastBroadcast ─────────────── v2.0.0
+   Installed CompositionsBase ──────────── v0.1.2
+   Installed ExprTools ─────────────────── v0.1.11
+   Installed Compat ────────────────────── v4.18.1
+   Installed InverseFunctions ──────────── v0.1.18
+   Installed RootedTrees ───────────────── v2.27.2
+   Installed CommonSolve ───────────────── v0.2.14
+   Installed StructTypes ───────────────── v1.11.1
+   Installed FiniteDiff ────────────────── v2.33.1
+   Installed StringManipulation ────────── v0.6.1
+   Installed DocStringExtensions ───────── v0.10.2
+   Installed DifferentiationInterface ──── v0.7.22
+    Updating `D:\pep-rk-arena\julia_verify\Project.toml`
+  [ebb8d67c] + BSeries v0.1.72
+  [2b5f629d] + DiffEqBase v7.23.3
+  [0f8b85d8] + JSON3 v1.14.4
+  [9286f039] + OrdinaryDiffEqExplicitRK v2.3.3
+  [47965b36] + RootedTrees v2.27.2
+    Updating `D:\pep-rk-arena\julia_verify\Manifest.toml`
+  [47edcb42] + ADTypes v1.25.1
+  [7d9f7c33] + Accessors v0.1.46
+  [79e6a3ab] + Adapt v4.8.1
+  [4fba245c] + ArrayInterface v7.31.0
+  [ebb8d67c] + BSeries v0.1.72
+  [b2a6c25c] + BinaryHeaps v1.1.0
+  [70df07ce] + BracketingNonlinearSolve v1.17.0
+  [861a8166] + Combinatorics v1.1.0
+  [38540f10] + CommonSolve v0.2.14
+  [34da2185] + Compat v4.18.1
+  [a33af91c] + CompositionsBase v0.1.2
+  [2569d6c7] + ConcreteStructs v0.2.10
+  [187b0558] + ConstructionBase v1.6.1
+  [a8cc5b0e] + Crayons v4.2.0
+  [9a962f9c] + DataAPI v1.16.0
+  [e2d170a0] + DataValueInterfaces v1.0.0
+  [2b5f629d] + DiffEqBase v7.23.3
+  [a0c0ee7d] + DifferentiationInterface v0.7.22
+  [ffbed154] + DocStringExtensions v0.10.2
+  [4e289a0a] + EnumX v1.0.7
+  [f151be2c] + EnzymeCore v0.8.31
+  [e2ba6199] + ExprTools v0.1.11
+  [7034ab61] + FastBroadcast v2.0.0
+  [9aa1b823] + FastClosures v0.3.2
+  [a4df4552] + FastPower v1.5.3
+  [64ca27bc] + FindFirstFunctions v3.4.2
+  [6a86dc24] + FiniteDiff v2.33.1
+  [1fa38f19] + Format v1.3.7
+  [069b7b12] + FunctionWrappers v1.1.3
+  [77dc65aa] + FunctionWrappersWrappers v1.13.1
+  [46192b85] + GPUArraysCore v0.2.2
+  [3587e190] + InverseFunctions v0.1.18
+  [92d709cd] + IrrationalConstants v0.2.7
+  [82899510] + IteratorInterfaceExtensions v1.0.0
+  [692b3bcd] + JLLWrappers v1.8.0
+  [0f8b85d8] + JSON3 v1.14.4
+  [b964fa9f] + LaTeXStrings v1.4.1
+⌅ [23fbe1c1] + Latexify v0.16.18
+  [2ab3a3ac] + LogExpFunctions v1.0.6
+  [e6f89c97] + LoggingExtras v1.3.0
+  [1914dd2f] + MacroTools v0.5.17
+  [bb5d69b7] + MaybeInplace v0.1.9
+  [46d2c3a1] + MuladdMacro v0.2.8
+  [be0214bd] + NonlinearSolveBase v2.59.1
+⌅ [bac558e1] + OrderedCollections v1.8.2
+  [bbf590c4] + OrdinaryDiffEqCore v4.23.5
+  [9286f039] + OrdinaryDiffEqExplicitRK v2.3.3
+⌅ [69de0a69] + Parsers v2.8.11
+⌅ [f27b6e38] + Polynomials v3.2.13
+  [d236fae5] + PreallocationTools v1.7.3
+⌅ [aea7be01] + PrecompileTools v1.2.1
+  [21216c6a] + Preferences v1.6.1
+  [08abe8d2] + PrettyTables v3.5.1
+⌅ [3cdcf5f2] + RecipesBase v1.3.4
+  [731186ca] + RecursiveArrayTools v4.8.0
+  [189a3867] + Reexport v1.2.2
+  [ae029012] + Requires v1.3.1
+  [9fe22ead] + RespecializeParams v1.3.1
+  [47965b36] + RootedTrees v2.27.2
+  [7e49a35a] + RuntimeGeneratedFunctions v0.5.28
+  [0bca4576] + SciMLBase v3.63.7
+  [19f34311] + SciMLJacobianOperators v0.1.21
+  [a6db7da4] + SciMLLogging v2.1.1
+  [c0aeaf25] + SciMLOperators v1.31.0
+  [431bcebd] + SciMLPublic v1.3.1
+  [53ae85a6] + SciMLStructures v1.10.7
+  [efcf1570] + Setfield v1.2.0
+  [1e83bf80] + StaticArraysCore v1.4.5
+  [10745b16] + Statistics v1.11.5
+  [892a3eda] + StringManipulation v0.6.1
+  [856f2bd8] + StructTypes v1.11.1
+  [2efcf032] + SymbolicIndexingInterface v0.3.59
+  [3783bdb8] + TableTraits v1.0.1
+  [bd369af6] + Tables v1.14.0
+  [a759f4b9] + TimerOutputs v1.2.3
+  [781d530d] + TruncatedStacktraces v1.4.0
+  [61579ee1] + Ghostscript_jll v10.8.0+0
+  [56f22d72] + Artifacts v1.11.0
+  [2a0f44e3] + Base64 v1.11.0
+  [ade2ca70] + Dates v1.11.0
+  [8ba89e20] + Distributed v1.11.0
+  [9fa8497b] + Future v1.11.0
+  [b77e0a4c] + InteractiveUtils v1.11.0
+  [8f399da3] + Libdl v1.11.0
+  [37e2e46d] + LinearAlgebra v1.11.0
+  [56ddb016] + Logging v1.11.0
+  [d6f4376e] + Markdown v1.11.0
+  [a63ad114] + Mmap v1.11.0
+  [de0858da] + Printf v1.11.0
+  [3fa0cd96] + REPL v1.11.0
+  [9a3f8284] + Random v1.11.0
+  [ea8e919c] + SHA v0.7.0
+  [9e88b42a] + Serialization v1.11.0
+  [6462fe0b] + Sockets v1.11.0
+  [2f01184e] + SparseArrays v1.11.0
+  [f489334b] + StyledStrings v1.11.0
+  [fa267f1f] + TOML v1.0.3
+  [cf7118a7] + UUIDs v1.11.0
+  [4ec0a83e] + Unicode v1.11.0
+  [e66e0078] + CompilerSupportLibraries_jll v1.1.1+0
+  [4536629a] + OpenBLAS_jll v0.3.27+1
+  [bea87d4a] + SuiteSparse_jll v7.7.0+0
+  [83775a58] + Zlib_jll v1.2.13+1
+  [8e850b90] + libblastrampoline_jll v5.11.0+0
+        Info Packages marked with ⌅ have new versions available but compatibility constraints restrict them from upgrading. To see why use `status --outdated -m`
+Precompiling project...
+    655.2 ms  ✓ DataValueInterfaces
+    739.0 ms  ✓ Unicode
+    747.1 ms  ✓ EnumX
+    814.0 ms  ✓ LaTeXStrings
+    811.5 ms  ✓ Reexport
+    929.0 ms  ✓ Zlib_jll
+    999.4 ms  ✓ InverseFunctions
+    920.3 ms  ✓ ExprTools
+   1105.5 ms  ✓ OrderedCollections
+   1166.3 ms  ✓ Serialization
+   1279.6 ms  ✓ FunctionWrappers
+   1393.5 ms  ✓ EnzymeCore
+    650.7 ms  ✓ IteratorInterfaceExtensions
+   1688.5 ms  ✓ Combinatorics
+    893.4 ms  ✓ ConstructionBase
+   1002.4 ms  ✓ Statistics
+    731.9 ms  ✓ DataAPI
+    920.7 ms  ✓ Adapt
+    699.2 ms  ✓ FastClosures
+    871.1 ms  ✓ Mmap
+   1023.7 ms  ✓ CompilerSupportLibraries_jll
+   2382.2 ms  ✓ Format
+   1215.1 ms  ✓ SuiteSparse_jll
+    960.2 ms  ✓ CompositionsBase
+   2374.3 ms  ✓ DocStringExtensions
+    888.1 ms  ✓ Future
+    898.1 ms  ✓ StaticArraysCore
+   1012.2 ms  ✓ Requires
+   2173.9 ms  ✓ IrrationalConstants
+   1155.2 ms  ✓ LoggingExtras
+   1155.4 ms  ✓ Compat
+    774.8 ms  ✓ TableTraits
+   1139.0 ms  ✓ InverseFunctions → InverseFunctionsDatesExt
+    822.1 ms  ✓ ConstructionBase → ConstructionBaseLinearAlgebraExt
+   1608.4 ms  ✓ StructTypes
+   2386.6 ms  ✓ Crayons
+    924.1 ms  ✓ EnzymeCore → AdaptExt
+   1012.4 ms  ✓ GPUArraysCore
+   1463.4 ms  ✓ Preferences
+   1095.1 ms  ✓ ArrayInterface
+    868.5 ms  ✓ CompositionsBase → CompositionsBaseInverseFunctionsExt
+    822.1 ms  ✓ Compat → CompatLinearAlgebraExt
+   1360.5 ms  ✓ LogExpFunctions
+    795.3 ms  ✓ ArrayInterface → ArrayInterfaceGPUArraysCoreExt
+    771.7 ms  ✓ ArrayInterface → ArrayInterfaceStaticArraysCoreExt
+    878.6 ms  ✓ PrecompileTools
+   1084.2 ms  ✓ JLLWrappers
+   1257.3 ms  ✓ FiniteDiff
+   2193.5 ms  ✓ Tables
+   1154.0 ms  ✓ LogExpFunctions → LogExpFunctionsInverseFunctionsExt
+   1082.9 ms  ✓ CommonSolve
+   4244.0 ms  ✓ MacroTools
+   1488.2 ms  ✓ SciMLPublic
+   3727.3 ms  ✓ Distributed
+   1971.7 ms  ✓ MuladdMacro
+   1830.8 ms  ✓ FastPower
+   2266.9 ms  ✓ ADTypes
+   2244.9 ms  ✓ BinaryHeaps
+   1495.3 ms  ✓ SciMLStructures
+   1076.8 ms  ✓ TruncatedStacktraces
+   1993.6 ms  ✓ SciMLLogging
+   3068.4 ms  ✓ RecipesBase
+   2133.3 ms  ✓ FastBroadcast
+   1985.3 ms  ✓ Ghostscript_jll
+    882.9 ms  ✓ ADTypes → ADTypesEnzymeCoreExt
+   1545.0 ms  ✓ FunctionWrappersWrappers
+    852.0 ms  ✓ ADTypes → ADTypesConstructionBaseExt
+   2143.8 ms  ✓ Setfield
+   4572.6 ms  ✓ ConcreteStructs
+   3690.5 ms  ✓ RuntimeGeneratedFunctions
+   2040.1 ms  ✓ DifferentiationInterface
+   2599.5 ms  ✓ MaybeInplace
+   4877.2 ms  ✓ FindFirstFunctions
+   2393.1 ms  ✓ PreallocationTools
+   1118.5 ms  ✓ RespecializeParams
+   3577.9 ms  ✓ Accessors
+   7364.7 ms  ✓ SparseArrays
+    808.7 ms  ✓ DifferentiationInterface → DifferentiationInterfaceGPUArraysCoreExt
+    801.7 ms  ✓ FindFirstFunctions → FindFirstFunctionsEnzymeCoreExt
+    968.6 ms  ✓ DifferentiationInterface → DifferentiationInterfaceFiniteDiffExt
+    805.9 ms  ✓ PreallocationTools → PreallocationToolsEnzymeCoreExt
+    824.2 ms  ✓ Adapt → AdaptSparseArraysExt
+    846.3 ms  ✓ ArrayInterface → ArrayInterfaceSparseArraysExt
+    895.0 ms  ✓ Statistics → SparseArraysExt
+    909.5 ms  ✓ FiniteDiff → FiniteDiffSparseArraysExt
+   1073.8 ms  ✓ Accessors → LinearAlgebraExt
+   1006.1 ms  ✓ DifferentiationInterface → DifferentiationInterfaceSparseArraysExt
+   1107.1 ms  ✓ MaybeInplace → MaybeInplaceSparseArraysExt
+   4638.1 ms  ✓ Latexify
+   2831.1 ms  ✓ SymbolicIndexingInterface
+   1572.6 ms  ✓ Latexify → SparseArraysExt
+  14504.5 ms  ✓ StyledStrings
+  11306.5 ms  ✓ Parsers
+   6503.0 ms  ✓ SciMLOperators
+   1723.8 ms  ✓ SciMLOperators → SciMLOperatorsSparseArraysExt
+   7250.6 ms  ✓ RootedTrees
+   6317.0 ms  ✓ RecursiveArrayTools
+   6791.1 ms  ✓ StringManipulation
+   1673.0 ms  ✓ RecursiveArrayTools → RecursiveArrayToolsStatisticsExt
+   1664.4 ms  ✓ RecursiveArrayTools → RecursiveArrayToolsFastBroadcastExt
+   1719.0 ms  ✓ RecursiveArrayTools → RecursiveArrayToolsTablesExt
+   1811.9 ms  ✓ RecursiveArrayTools → RecursiveArrayToolsSparseArraysExt
+  10073.2 ms  ✓ JSON3
+  23537.7 ms  ✓ Polynomials
+  14735.4 ms  ✓ SciMLBase
+   5228.0 ms  ✓ BSeries
+   2362.6 ms  ✓ SciMLBase → SciMLBaseDifferentiationInterfaceExt
+   2810.2 ms  ✓ SciMLBase → SciMLBaseSparseArraysExt
+   4193.4 ms  ✓ SciMLJacobianOperators
+  56455.0 ms  ✓ REPL
+  30358.3 ms  ✓ PrettyTables
+   2218.6 ms  ✓ SymbolicIndexingInterface → SymbolicIndexingInterfacePrettyTablesExt
+   8651.8 ms  ✓ TimerOutputs
+   9930.1 ms  ✓ NonlinearSolveBase
+   2232.0 ms  ✓ NonlinearSolveBase → NonlinearSolveBaseSparseArraysExt
+   3265.7 ms  ✓ BracketingNonlinearSolve
+   3278.6 ms  ✓ DiffEqBase
+   1528.1 ms  ✓ DiffEqBase → DiffEqBaseSparseArraysExt
+   5076.2 ms  ✓ OrdinaryDiffEqCore
+   3514.2 ms  ✓ OrdinaryDiffEqCore → OrdinaryDiffEqCoreSparseArraysExt
+   4616.9 ms  ✓ OrdinaryDiffEqExplicitRK
+  121 dependencies successfully precompiled in 137 seconds. 8 already precompiled.
+Status `D:\pep-rk-arena\julia_verify\Project.toml`
+  [ebb8d67c] BSeries v0.1.72
+  [2b5f629d] DiffEqBase v7.23.3
+  [0f8b85d8] JSON3 v1.14.4
+  [9286f039] OrdinaryDiffEqExplicitRK v2.3.3
+  [47965b36] RootedTrees v2.27.2
+Status `D:\pep-rk-arena\julia_verify\Manifest.toml`
+  [47edcb42] ADTypes v1.25.1
+  [7d9f7c33] Accessors v0.1.46
+  [79e6a3ab] Adapt v4.8.1
+  [4fba245c] ArrayInterface v7.31.0
+  [ebb8d67c] BSeries v0.1.72
+  [b2a6c25c] BinaryHeaps v1.1.0
+  [70df07ce] BracketingNonlinearSolve v1.17.0
+  [861a8166] Combinatorics v1.1.0
+  [38540f10] CommonSolve v0.2.14
+  [34da2185] Compat v4.18.1
+  [a33af91c] CompositionsBase v0.1.2
+  [2569d6c7] ConcreteStructs v0.2.10
+  [187b0558] ConstructionBase v1.6.1
+  [a8cc5b0e] Crayons v4.2.0
+  [9a962f9c] DataAPI v1.16.0
+  [e2d170a0] DataValueInterfaces v1.0.0
+  [2b5f629d] DiffEqBase v7.23.3
+  [a0c0ee7d] DifferentiationInterface v0.7.22
+  [ffbed154] DocStringExtensions v0.10.2
+  [4e289a0a] EnumX v1.0.7
+  [f151be2c] EnzymeCore v0.8.31
+  [e2ba6199] ExprTools v0.1.11
+  [7034ab61] FastBroadcast v2.0.0
+  [9aa1b823] FastClosures v0.3.2
+  [a4df4552] FastPower v1.5.3
+  [64ca27bc] FindFirstFunctions v3.4.2
+  [6a86dc24] FiniteDiff v2.33.1
+  [1fa38f19] Format v1.3.7
+  [069b7b12] FunctionWrappers v1.1.3
+  [77dc65aa] FunctionWrappersWrappers v1.13.1
+  [46192b85] GPUArraysCore v0.2.2
+  [3587e190] InverseFunctions v0.1.18
+  [92d709cd] IrrationalConstants v0.2.7
+  [82899510] IteratorInterfaceExtensions v1.0.0
+  [692b3bcd] JLLWrappers v1.8.0
+  [0f8b85d8] JSON3 v1.14.4
+  [b964fa9f] LaTeXStrings v1.4.1
+⌅ [23fbe1c1] Latexify v0.16.18
+  [2ab3a3ac] LogExpFunctions v1.0.6
+  [e6f89c97] LoggingExtras v1.3.0
+  [1914dd2f] MacroTools v0.5.17
+  [bb5d69b7] MaybeInplace v0.1.9
+  [46d2c3a1] MuladdMacro v0.2.8
+  [be0214bd] NonlinearSolveBase v2.59.1
+⌅ [bac558e1] OrderedCollections v1.8.2
+  [bbf590c4] OrdinaryDiffEqCore v4.23.5
+  [9286f039] OrdinaryDiffEqExplicitRK v2.3.3
+⌅ [69de0a69] Parsers v2.8.11
+⌅ [f27b6e38] Polynomials v3.2.13
+  [d236fae5] PreallocationTools v1.7.3
+⌅ [aea7be01] PrecompileTools v1.2.1
+  [21216c6a] Preferences v1.6.1
+  [08abe8d2] PrettyTables v3.5.1
+⌅ [3cdcf5f2] RecipesBase v1.3.4
+  [731186ca] RecursiveArrayTools v4.8.0
+  [189a3867] Reexport v1.2.2
+  [ae029012] Requires v1.3.1
+  [9fe22ead] RespecializeParams v1.3.1
+  [47965b36] RootedTrees v2.27.2
+  [7e49a35a] RuntimeGeneratedFunctions v0.5.28
+  [0bca4576] SciMLBase v3.63.7
+  [19f34311] SciMLJacobianOperators v0.1.21
+  [a6db7da4] SciMLLogging v2.1.1
+  [c0aeaf25] SciMLOperators v1.31.0
+  [431bcebd] SciMLPublic v1.3.1
+  [53ae85a6] SciMLStructures v1.10.7
+  [efcf1570] Setfield v1.2.0
+  [1e83bf80] StaticArraysCore v1.4.5
+  [10745b16] Statistics v1.11.5
+  [892a3eda] StringManipulation v0.6.1
+  [856f2bd8] StructTypes v1.11.1
+  [2efcf032] SymbolicIndexingInterface v0.3.59
+  [3783bdb8] TableTraits v1.0.1
+  [bd369af6] Tables v1.14.0
+  [a759f4b9] TimerOutputs v1.2.3
+  [781d530d] TruncatedStacktraces v1.4.0
+  [61579ee1] Ghostscript_jll v10.8.0+0
+  [56f22d72] Artifacts v1.11.0
+  [2a0f44e3] Base64 v1.11.0
+  [ade2ca70] Dates v1.11.0
+  [8ba89e20] Distributed v1.11.0
+  [9fa8497b] Future v1.11.0
+  [b77e0a4c] InteractiveUtils v1.11.0
+  [8f399da3] Libdl v1.11.0
+  [37e2e46d] LinearAlgebra v1.11.0
+  [56ddb016] Logging v1.11.0
+  [d6f4376e] Markdown v1.11.0
+  [a63ad114] Mmap v1.11.0
+  [de0858da] Printf v1.11.0
+  [3fa0cd96] REPL v1.11.0
+  [9a3f8284] Random v1.11.0
+  [ea8e919c] SHA v0.7.0
+  [9e88b42a] Serialization v1.11.0
+  [6462fe0b] Sockets v1.11.0
+  [2f01184e] SparseArrays v1.11.0
+  [f489334b] StyledStrings v1.11.0
+  [fa267f1f] TOML v1.0.3
+  [cf7118a7] UUIDs v1.11.0
+  [4ec0a83e] Unicode v1.11.0
+  [e66e0078] CompilerSupportLibraries_jll v1.1.1+0
+  [4536629a] OpenBLAS_jll v0.3.27+1
+  [bea87d4a] SuiteSparse_jll v7.7.0+0
+  [83775a58] Zlib_jll v1.2.13+1
+  [8e850b90] libblastrampoline_jll v5.11.0+0
+Info Packages marked with ⌅ have new versions available but compatibility constraints restrict them from upgrading. To see why use `status --outdated -m`

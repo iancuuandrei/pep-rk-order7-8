@@ -1,0 +1,1247 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{cite}
+\usepackage{microtype}
+\usepackage{forest}
+\usepackage[hidelinks]{hyperref}
+
+\graphicspath{{figures/}}
+\captionsetup{font=small,labelfont=bf}
+\numberwithin{equation}{section}
+
+\forestset{rooted tree/.style={
+    for tree={grow'=90,s sep=4pt,l=9pt,l sep=4pt,parent anchor=center,child anchor=center},
+    before typesetting nodes={for tree={circle,fill,minimum width=3.4pt,inner sep=0pt}},
+    before computing xy={for tree={l=9pt}}}}
+\DeclareDocumentCommand\rt{o}{\Forest{rooted tree [#1]}}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\one}{\mathbf 1}
+\newcommand{\leaf}{\bullet}
+\newcommand{\mg}{\ast}
+\newcommand{\R}{\mathbb R}
+\newcommand{\order}{\mathcal O}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Istab}{I_{\mathrm{stab}}}
+\newcommand{\lean}[1]{\texttt{#1}}
+\input{tables/values}
+
+\title{Explicit pseudo-energy-preserving Runge--Kutta methods\\ of energy order seven and eight}
+\author{Andrei Iancu}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+An explicit Runge--Kutta method cannot conserve the energy of every Hamiltonian system, but the order $q$ to which it
+conserves energy may exceed its classical order $p$.  Such pseudo-energy-preserving (PEP) methods were introduced by
+Barrios de Le\'on, Ketcheson and Ranocha, who constructed explicit examples with $q\le6$.  We study the cases $q=7$ and
+$q=8$.  The conditions for PEP order $q$ are written as one equation for each free tree with at most $q+1$ vertices that
+is not superfluous, and we describe how linear relations among the elementary weights of a method make these equations
+dependent.  This shows which simplifying assumptions are useful.  For $q=7$, each of $C(2)$ and $D(1)$ alone costs more
+parameters than the number of equations it removes, whereas both together remove more than half of the equations; $D(1)$
+and $D(2)$ together are impossible for explicit methods.  For classical order two we find a one-parameter deformation of
+the pair $C(2)$, $D(1)$ that leaves $\val{eq:deformed:7}$ instead of $\val{eq:beyond:7}$ equations for $q=7$ and
+$\val{eq:deformed:8}$ instead of $\val{eq:beyond:8}$ for $q=8$.  We construct methods with $q=7$ and six stages ($p=2$) or
+eight stages ($3\le p\le6$), and with $q=8$ and eight stages ($p=2$) or ten stages ($p=4,5$).  For all of these
+minimal-stage classes except PEP(8,6,7), and for $\val{lean:classes}$ classes in total, the existence of an exact solution near
+a computed tableau is proved with the Krawczyk operator and verified in Lean~4.  We also explain why numerical searches for methods
+with fewer stages return residuals as small as $10^{-9}$ where no method is found: the iterates approximate two-derivative
+Runge--Kutta methods.  In numerical tests the methods with $p=2$ have the smallest energy errors at a given cost, but their
+solution errors are those of a second-order method; the methods with $p\ge4$ are comparable to classical methods of order
+seven and eight.
+\end{abstract}
+
+\noindent\textbf{Keywords:} Runge--Kutta methods, energy preservation, Hamiltonian systems, B-series, free trees,
+simplifying assumptions, Krawczyk operator
+
+\smallskip
+\noindent\textbf{MSC (2020):} 65L05, 65L06, 65P10, 37M15, 65G30
+
+% =====================================================================================================================
+\section{Introduction}
+
+The flow of a Hamiltonian system
+\begin{equation}\label{eq:ham}
+  \dot y=J\nabla H(y),\qquad J^T=-J,
+\end{equation}
+conserves the energy $H$.  Runge--Kutta methods can inherit this property for polynomial Hamiltonians of a given degree
+\cite{CMMOQW09}, and implicit integrators that conserve the energy of every system \eqref{eq:ham} are known: discrete
+gradient methods \cite{MQR99}, the average vector field method \cite{QM08}, and continuous-stage Runge--Kutta methods
+\cite{Hairer10,Miyatake14,MiyatakeButcher16}.  An explicit Runge--Kutta method does not conserve the energy in general.
+One may correct it after each step by projection \cite[Section~IV.4]{HLW06} or relaxation
+\cite{Ketcheson19,RanochaKetcheson20,RSDPK20}.
+
+Barrios de Le\'on, Ketcheson and Ranocha \cite{BKR25} take a different route.  They accept a small energy error and ask for
+explicit methods with
+\[
+  H(y_{n+1})=H(y_n)+\order(h^{q+1})
+\]
+for every Hamiltonian system, where $q$ is larger than the classical order $p$.  A method with $s$ stages and these
+properties is denoted by PEP($s,p,q$), and $q$ is called its PEP order.  In \cite{BKR25} the conditions on the coefficients
+are derived from the characterisation of energy-preserving B-series in \cite{CMOQ10}, and methods with $q\le6$ are found by
+numerical search: PEP(2,2,3), PEP(3,2,4), PEP(4,2,5), PEP(5,2,6), PEP(6,3,6), PEP(7,4,6) and PEP(7,5,6).
+
+Pseudo-symplectic methods \cite{AubryChartier98,CLMR10,CCRL17,Stepanov23} follow a related idea, but the two notions
+differ.  If a method of classical order $p$ is pseudo-symplectic of order $q$, then by backward error analysis its modified
+vector field is Hamiltonian up to terms of order $h^q$, with a modified Hamiltonian that differs from $H$ by $\order(h^p)$.
+The energy error is then of size $h^p$, and it does not grow as long as the non-Hamiltonian terms are negligible.  A method of
+PEP order $q$ has no $h^p$ term in the energy error, but the error may grow linearly in time, like $t\,h^q$.
+
+This paper continues \cite{BKR25} to $q=7$ and $q=8$.  The number of conditions grows from $\val{eq:pep:6}$ for $q=6$ to
+$\val{eq:pep:7}$ and $\val{eq:pep:8}$, and the question is how to organise them.  For classical order conditions Butcher's
+simplifying assumptions do this \cite{Butcher64,HNW93,Butcher16}.  We ask which of them are useful for energy
+preservation, why, and whether there are others.
+
+Section~\ref{sec:trees} states the conditions.  Expanding $H(y_1)$ in elementary Hamiltonians gives one scalar equation
+$E(T)=0$ for every free tree $T$ that is not superfluous.  Section~\ref{sec:relations} contains the main tool, a formula
+for $E(r\mg r')$ when $r$ and $r'$ are linear combinations of rooted trees that are merged at their roots
+(Theorem~\ref{thm:product}).  It shows that a relation among the stage vectors, such as $C(2)$, removes equations only in
+combination with a dual relation among the weights, such as $D(1)$.  In Section~\ref{sec:order2} we determine a
+modification of $C(2)$ and $D(1)$ that holds at all stages of an explicit method.  The resulting class has classical order
+two, contains PEP(2,2,3), PEP(3,2,4), PEP(4,2,5) and PEP(5,2,6) of \cite{BKR25}, and yields PEP(6,2,7) and PEP(8,2,8).
+Section~\ref{sec:order4} treats $p\ge3$, where stages of weight zero are needed.  Section~\ref{sec:limit} describes a limit in which
+explicit methods degenerate to two-derivative methods and in which the residual of the order conditions tends to zero
+although no method is present.  Section~\ref{sec:stability} relates the PEP order to stability on the imaginary axis.
+Section~\ref{sec:methods} describes the computation of the methods and the proofs of existence, and
+Section~\ref{sec:tests} contains numerical tests.  The coefficients of six methods are given in
+Appendix~\ref{app:coefficients}.
+
+A classical method of order $q$ has PEP order at least $q$.  Orders seven and eight need at least nine and eleven stages
+\cite{Butcher65,Butcher85}, and these numbers are attained \cite{CooperVerner72,HNW93}.  PEP methods are
+therefore of interest for $s\le8$ if $q=7$ and for $s\le10$ if $q=8$.
+
+Several theorems below have also been checked with the proof assistant Lean~4 \cite{MouraUllrich21} and its library
+Mathlib \cite{Mathlib20}.  All proofs in the text are complete and do not refer to these formalisations.  The names of
+the formal statements are given in parentheses for readers who want to compare.
+
+% =====================================================================================================================
+\section{Energy conditions and free trees}\label{sec:trees}
+
+\subsection{Notation}
+An explicit Runge--Kutta method with $s$ stages is given by a strictly lower triangular matrix $A=(a_{ij})$ and weights
+$b\in\R^s$; the nodes are $c=A\one$ with $\one=(1,\dots,1)^T$.  Hence $c_1=0$ and $c_2=a_{21}$.  For vectors $x,y\in\R^s$ we
+write $x\cdot y$ for the componentwise product, $x^k$ for componentwise powers, and $b^Tx$ for the inner product.
+Throughout, methods are \emph{consistent}, that is, $b^T\one=1$.
+
+We use the standard notation for trees \cite{HNW93,HLW06,Butcher72}.  The rooted tree with one vertex is $\leaf$, and
+$\tau=[\tau_1,\dots,\tau_k]$ is obtained by joining the roots of $\tau_1,\dots,\tau_k$ to a new root.  The number of vertices is
+$|\tau|$ and $\sigma(\tau)$ is the number of automorphisms of $\tau$ that fix the root.  We write $[\tau^k]$ for $k$ equal
+branches.  The elementary differentials of $f$ are
+$F(\leaf)=f$ and $F([\tau_1,\dots,\tau_k])=f^{(k)}\bigl(F(\tau_1),\dots,F(\tau_k)\bigr)$.  For a Runge--Kutta method we put
+\begin{equation}\label{eq:phi}
+  \varphi(\leaf)=\one,\qquad \varphi([\tau_1,\dots,\tau_k])=A\varphi(\tau_1)\cdot\ldots\cdot A\varphi(\tau_k),\qquad
+  u(\tau)=b^T\varphi(\tau),
+\end{equation}
+so that $\varphi(\tau)\in\R^s$ contains the elementary weights of the stages, and
+\begin{equation}\label{eq:bseries}
+  y_1=y_0+\sum_\tau \frac{h^{|\tau|}}{\sigma(\tau)}\,u(\tau)\,F(\tau)(y_0).
+\end{equation}
+For example $u([\leaf^{k}])=b^Tc^{k}$ and $u([[\leaf]])=b^TAc$.  The method has classical order $p$ if and only if
+$u(\tau)=1/\gamma(\tau)$ for $|\tau|\le p$, with the density $\gamma$.  Finally let
+\[
+  \pi(\leaf)=1,\qquad \pi([\tau_1,\dots,\tau_k])=u(\tau_1)\cdots u(\tau_k).
+\]
+
+The following definition is that of \cite{BKR25}.
+
+\begin{definition}
+A Runge--Kutta method has \emph{PEP order} $q$ if $H(y_1)=H(y_0)+\order(h^{q+1})$ for every system \eqref{eq:ham} with
+sufficiently smooth $H$.  It is a PEP($s,p,q$) method if it has $s$ stages and classical order $p$.
+\end{definition}
+
+\subsection{Expansion of the energy}
+Let $H(\leaf)=H$ and $H([\tau_1,\dots,\tau_k])=H^{(k)}\bigl(F(\tau_1),\dots,F(\tau_k)\bigr)$ be the elementary Hamiltonians
+of \eqref{eq:ham}, where $f=J\nabla H$.
+
+\begin{lemma}\label{lem:expansion}
+The numerical solution \eqref{eq:bseries} satisfies
+\[
+  H(y_1)=\sum_\tau\frac{h^{|\tau|-1}}{\sigma(\tau)}\,\pi(\tau)\,H(\tau)(y_0).
+\]
+\end{lemma}
+\begin{proof}
+Insert $y_1-y_0=\sum_\tau h^{|\tau|}u(\tau)F(\tau)/\sigma(\tau)$ into the Taylor series
+$H(y_1)=\sum_k\frac1{k!}H^{(k)}(y_1-y_0,\dots,y_1-y_0)$.  Let $\tau$ have pairwise different branches $\tau_1,\dots,\tau_r$ with
+multiplicities $m_1,\dots,m_r$ and $k=m_1+\dots+m_r$.  The multilinear form $H(\tau)$ is obtained from
+$k!/(m_1!\cdots m_r!)$ ordered choices, each with the factor $\prod_j(h^{|\tau_j|}u(\tau_j)/\sigma(\tau_j))^{m_j}$.  The claim
+follows from $\sigma(\tau)=\prod_jm_j!\,\sigma(\tau_j)^{m_j}$ and $\sum_jm_j|\tau_j|=|\tau|-1$.
+\end{proof}
+
+The terms of this series are not independent.  The next lemma is the only place where the Hamiltonian structure enters.
+
+\begin{lemma}\label{lem:shift}
+Let $T$ be a tree without a distinguished root, and let $\tau_v$ and $\tau_w$ be the rooted trees obtained by choosing the
+adjacent vertices $v$ and $w$ as the root.  Then $H(\tau_w)=-H(\tau_v)$.
+\end{lemma}
+\begin{proof}
+Removing the edge between $v$ and $w$ splits $T$ into $\rho=[\rho_1,\dots,\rho_k]$ with root $v$ and
+$\theta=[\theta_1,\dots,\theta_l]$ with root $w$.  Let $g_\rho$ be the vector with
+$g_\rho^Tx=H^{(k+1)}(F(\rho_1),\dots,F(\rho_k),x)$ for all $x$, and define $g_\theta$ in the same way.
+Since $f=J\nabla H$, we have $F(\rho)=Jg_\rho$ and $F(\theta)=Jg_\theta$.  Hence
+$H(\tau_v)=g_\rho^TF(\theta)=g_\rho^TJg_\theta$ and $H(\tau_w)=g_\theta^TJg_\rho$, and these numbers add to zero
+because $J$ is skew-symmetric.
+\end{proof}
+
+A \emph{free tree} is a tree without a root.  Choose a vertex $v_0$ of the free tree $T$, let $\tau_v$ be the rooted tree
+obtained from $T$ with $v$ as the root, and let $d(v,w)$ be the distance of two vertices.  Lemma~\ref{lem:shift} gives
+\begin{equation}\label{eq:sign}
+  H(\tau_v)=(-1)^{d(v,v_0)}H(T),\qquad H(T):=H(\tau_{v_0}).
+\end{equation}
+All rooted trees that belong to the same free tree have, up to the sign, the same elementary Hamiltonian, and we collect
+their coefficients.  For adjacent vertices $v,w$ let $T_{v\to w}$ be the component of $T\setminus\{v\}$ that contains $w$, with
+root $w$, and put
+\begin{equation}\label{eq:E}
+  E(T)=\sum_{v\in T}(-1)^{d(v,v_0)}\prod_{w\sim v}u(T_{v\to w})=\sum_{v\in T}(-1)^{d(v,v_0)}\,\pi(\tau_v).
+\end{equation}
+A different choice of $v_0$ changes at most the common sign of $E(T)$ and $H(T)$.
+
+If an automorphism $\kappa$ of $T$ moves one vertex by an odd distance, it moves every vertex by an odd distance, because
+$d(v,\kappa v)\equiv d(v,w)+d(w,\kappa w)+d(\kappa w,\kappa v)\equiv d(w,\kappa w)\pmod2$ in a tree.  Then
+\eqref{eq:sign} gives $H(T)=-H(T)$, so $H(T)=0$ for every system.  Such trees are called \emph{superfluous}
+\cite[Section~VI.7]{HLW06}; they are the trees with an automorphism that interchanges the two ends of an edge, since every
+automorphism of a tree fixes its centre, which is a vertex or an edge.  The simplest one is the
+path with two vertices.  For superfluous trees $E(T)=0$ holds for every method, for the same reason.
+
+\begin{theorem}\label{thm:free}
+A consistent Runge--Kutta method has PEP order $q$ if and only if $E(T)=0$ for all free trees $T$ with
+$3\le|T|\le q+1$ vertices that are not superfluous.
+\end{theorem}
+\begin{proof}
+Let $T$ be a free tree and let $\tau$ be a rooted tree.  The group $\Aut T$ acts transitively on the vertices $v$ with
+$\tau_v=\tau$, and the stabiliser of such a vertex has $\sigma(\tau)$ elements.  Hence there are
+$|\Aut T|/\sigma(\tau)$ of them.  With Lemma~\ref{lem:expansion} and \eqref{eq:sign} we obtain
+\begin{equation}\label{eq:energyseries}
+  H(y_1)-H(y_0)=\sum_{|T|\ge2}h^{|T|-1}\,\frac{E(T)}{|\Aut T|}\,H(T)(y_0).
+\end{equation}
+Superfluous trees contribute nothing, so the condition is sufficient.
+
+For the converse we construct, for a given tree $T$ that is not superfluous, a polynomial Hamiltonian with
+$H(T)(0)\neq0$ and $H(T')(0)=0$ for all other free trees $T'$.  Take one canonical pair $(q_e,p_e)$ for every edge $e$ of $T$
+and $\dot q_e=\partial H/\partial p_e$, $\dot p_e=-\partial H/\partial q_e$.  Orient the edges of $T$ away from $v_0$.  For
+an edge $e=(v,w)$ oriented from $v$ to $w$, put $z_{v,e}=q_e$ and $z_{w,e}=p_e$, and let
+\[
+  H(y)=\sum_{v\in T}\ \prod_{e\ni v}z_{v,e}.
+\]
+Every coordinate occurs in exactly one of these monomials, and there exactly once.  Now expand $H(T')(0)$.  It is a sum
+over all ways to attach coordinates to the pairs (vertex $x$ of $T'$, edge of $T'$ at $x$).  The factor of a vertex $x$ is the
+derivative of $H$ at $0$ with respect to the attached coordinates; it equals $1$ if these are exactly the
+coordinates of one monomial, which determines a vertex $\kappa(x)$ of $T$, and it vanishes otherwise.  The factor
+of an edge of $T'$ is the entry of $J$ for its two coordinates; it is different from zero only if they are $q_e$ and $p_e$ for
+one edge $e$ of $T$.  The nonzero terms therefore correspond to the graph homomorphisms $\kappa:T'\to T$ that map the edges at
+each vertex $x$ bijectively to the edges at $\kappa(x)$.  Such a $\kappa$ is an isomorphism:  its image is closed under
+taking neighbours, so $\kappa$ is surjective, and if $\kappa(x)=\kappa(x')$ with $x\ne x'$, then the path from $x$ to $x'$
+would be mapped to a closed walk without backtracking, which does not exist in a tree.  Hence $H(T')(0)=0$ if $T'$ is not
+isomorphic to $T$.  For $T'=T$ with root $v_0$, the edge factor is $+1$ if $\kappa$ respects the orientation of the edge and
+$-1$ otherwise.  The edges whose orientation is reversed are those on the path from $v_0$ to $\kappa(v_0)$, so
+\[
+  H(T)(0)=\sum_{\kappa\in\Aut T}(-1)^{d(v_0,\kappa v_0)}=|\Aut T|,
+\]
+because all distances are even if $T$ is not superfluous.  For this system \eqref{eq:energyseries} reduces to
+$H(y_1)-H(y_0)=E(T)\,h^{|T|-1}$ if $y_0=0$.  If the method has PEP order $q$ and $|T|\le q+1$, then $E(T)=0$.
+\end{proof}
+
+The idea of collecting rooted trees with the same free tree is not new.  For exact conservation it underlies the results
+of \cite{FHP04,CFM06,CMOQ10,CHV10}.  In \cite{BKR25} the conditions are formulated for the coefficients of
+the modified vector field and are then translated with the substitution law.  The formulation \eqref{eq:E} avoids this step, since it uses
+the weights $u(\tau)$ of the numerical solution directly.  (For $p\ge2$ and $q\le8$ the equivalence of both formulations is
+the Lean theorem \lean{energyOrder\_iff\_freeTrees\_2}.)
+
+\begin{table}[t]
+\centering\small
+\caption{Number of conditions.  The column ``new conditions'' counts the free trees with $q+1$ vertices that are not
+superfluous.  The total includes $b^T\one=1$.  The last column counts the equations that remain, besides $b^T\one=1$ and
+$b^Tc=\frac12$, under the assumption \eqref{eq:pair} of Section~\ref{sec:order2}.}\label{tab:conditions}
+\input{tables/conditions}
+\end{table}
+
+Table~\ref{tab:conditions} lists the number of conditions.  PEP order $7$ requires $\val{eq:beyond:7}$ equations besides
+$b^T\one=1$, and PEP order $8$ requires $\val{eq:beyond:8}$, compared with $\val{eq:classical:7}$ and
+$\val{eq:classical:8}$ conditions for classical orders $7$ and $8$.  If the method is also to have classical order
+$p=3$, $4$ or $5$, then $1$, $2$ or $7$ further equations are needed.
+
+\subsection{Quadrature conditions}
+The simplest free trees are the stars.
+
+\begin{theorem}\label{thm:quadrature}
+A consistent method of PEP order $q$ satisfies
+\begin{equation}\label{eq:B}
+  b^Tc^{k-1}=\frac1k,\qquad k=1,\dots,q.
+\end{equation}
+\end{theorem}
+\begin{proof}
+Let $T$ be the star with a centre and $k$ leaves, $2\le k\le q$, and let $v_0$ be the centre.  All branches at the centre
+are single vertices, which gives the term $u(\leaf)^k=1$.  At a leaf the only branch is $[\leaf^{k-1}]$, so
+each of the $k$ leaves contributes $-u([\leaf^{k-1}])=-b^Tc^{k-1}$.  Hence $E(T)=1-k\,b^Tc^{k-1}$.
+(\lean{energyOrder\_implies\_quadrature})
+\end{proof}
+
+This has a direct explanation.  For $H(q,p)=p+g(q)$ the equations of motion are $\dot q=1$, $\dot p=-g'(q)$, so $q$ is integrated
+exactly and $p$ by the quadrature formula of the method:
+\[
+  H(y_1)-H(y_0)=\int_0^hg'(q_0+t)\,dt-h\sum_{i=1}^sb_i\,g'(q_0+c_ih).
+\]
+Energy conservation to order $q$ for these systems means exactly that the quadrature formula has order $q$, and the
+stars are the only free trees whose elementary Hamiltonian does not vanish for them.
+
+A quadrature formula of order $q$ with $\nu$ distinct nodes of nonzero weight satisfies $2\nu\ge q$, and
+$2\nu-1\ge q$ if one of the nodes is $0$.  (Otherwise apply it to $\prod(x-c_i)^2$ or to $x\prod_{c_i\ne0}(x-c_i)^2$.)  This is a weak
+restriction on $s$.  Its practical value is that \eqref{eq:B} is linear in $b$, so that the weights can be
+eliminated.
+
+% =====================================================================================================================
+\section{Relations between the conditions}\label{sec:relations}
+
+\subsection{Merging two trees at the root}
+Butcher's simplifying assumptions reduce the number of classical order conditions because they express the elementary weight of
+one tree by those of others.  To see what they do to $E(T)$ we extend $\varphi$, $u$ and $\pi$ linearly to linear combinations of
+rooted trees.  For $\tau=[\tau_1,\dots,\tau_k]$ and $\rho=[\rho_1,\dots,\rho_l]$ let
+\[
+  \tau\mg\rho=[\tau_1,\dots,\tau_k,\rho_1,\dots,\rho_l]
+\]
+be the tree obtained by identifying the two roots, and extend this product bilinearly.  Then
+$|\tau\mg\rho|=|\tau|+|\rho|-1$, $\varphi(\tau\mg\rho)=\varphi(\tau)\cdot\varphi(\rho)$ and
+$\pi(\tau\mg\rho)=\pi(\tau)\pi(\rho)$.  We write $E(\tau)$ for the functional \eqref{eq:E} of the underlying free tree with
+$v_0$ equal to the root of $\tau$; it is also extended linearly.  Finally we define vectors $w(\tau),G(\tau)\in\R^s$ recursively by
+\begin{equation}\label{eq:wG}
+  w(\leaf)=0,\qquad G(\tau)=\pi(\tau)\,b-A^Tw(\tau),\qquad
+  w([\tau_1,\dots,\tau_k])=\sum_{i=1}^kG(\tau_i)\cdot\prod_{j\ne i}A\varphi(\tau_j),
+\end{equation}
+where the product is componentwise.  For instance $G(\leaf)=b$ and
+\begin{equation}\label{eq:wexamples}
+  w([\leaf^k])=k\,b\cdot c^{k-1},\qquad w([[\leaf]])=G([\leaf])=b-A^Tb .
+\end{equation}
+It follows from the definition that $w(\tau\mg\rho)=w(\tau)\cdot\varphi(\rho)+w(\rho)\cdot\varphi(\tau)$.
+
+\begin{theorem}\label{thm:product}
+For all linear combinations $r$, $r'$ of rooted trees,
+\begin{equation}\label{eq:product}
+  E(r\mg r')=\pi(r)\,\pi(r')-w(r)^T\varphi(r')-w(r')^T\varphi(r).
+\end{equation}
+\end{theorem}
+\begin{proof}
+Both sides are bilinear, so we may take rooted trees.  Consider first a rooted tree $\tau=[\tau_1,\dots,\tau_k]$ whose root is
+joined by an edge to the root of another tree $\rho$, and let
+\[
+  S(\tau;Y)\quad\text{with}\quad Y=\varphi(\rho)
+\]
+be the part of the sum \eqref{eq:E} that comes from the vertices $v$ of $\tau$, with the sign $+1$ at the root of $\tau$.  We
+claim that $S(\tau;Y)=G(\tau)^TY$.  The root of $\tau$ has the branches $\tau_1,\dots,\tau_k$ and $\rho$ and contributes
+$\pi(\tau)\,b^TY$.  The vertices of $\tau_i$ see, beyond the root of $\tau_i$, the tree $[\rho,\tau_j\,(j\ne i)]$, for which
+$\varphi=AY\cdot\prod_{j\ne i}A\varphi(\tau_j)$.  By induction on $|\tau|$,
+\begin{align*}
+  S(\tau;Y)&=\pi(\tau)\,b^TY-\sum_iS\Bigl(\tau_i;\,AY\cdot\prod_{j\ne i}A\varphi(\tau_j)\Bigr)\\
+  &=\pi(\tau)\,b^TY-\sum_iG(\tau_i)^T\Bigl(AY\cdot\prod_{j\ne i}A\varphi(\tau_j)\Bigr)
+  =\pi(\tau)\,b^TY-w(\tau)^TAY=G(\tau)^TY.
+\end{align*}
+In $\tau\mg\tau'$ the common root contributes $\pi(\tau)\pi(\tau')$.  The vertices of the branch $\tau_i$ of $\tau$ contribute
+$-S(\tau_i;Y_i)$ with $Y_i=\varphi(\tau')\cdot\prod_{j\ne i}A\varphi(\tau_j)$.  Their sum over $i$ is $-w(\tau)^T\varphi(\tau')$,
+and the branches of $\tau'$ contribute $-w(\tau')^T\varphi(\tau)$ in the same way.  (\lean{epair\_bilin})
+\end{proof}
+
+Formula \eqref{eq:product} explains the role of simplifying assumptions.  Suppose that the stage vectors satisfy a linear
+relation $\varphi(r)=0$.  Then the last term of \eqref{eq:product} vanishes, but the equations for the trees in
+$r\mg\tau$ still contain $w(r)^T\varphi(\tau)$, a new number for every $\tau$.  Only if also $w(r)=0$ and $\pi(r)=0$ do we obtain
+\[
+  E(r\mg\tau)=0\qquad\text{for all rooted trees }\tau,
+\]
+that is, a linear dependence between energy conditions for every $\tau$.  The vector $w(r)$ depends on the weights through $A^Tb$.
+A relation of type $C$ between the stages thus needs a companion of type $D$.
+
+\subsection{The assumptions \texorpdfstring{$C(2)$}{C(2)} and \texorpdfstring{$D(1)$}{D(1)}}\label{sec:C2D1}
+We recall
+\[
+  C(2):\ Ac=\tfrac12c^2,\qquad D(1):\ A^Tb=b\cdot(\one-c),\qquad D(2):\ A^T(b\cdot c)=\tfrac12\,b\cdot(\one-c^2).
+\]
+An explicit method cannot satisfy $C(2)$ at the second stage unless $c_2=0$, because $(Ac)_2=0$.  Consider
+\begin{equation}\label{eq:r2}
+  r=[[\leaf]]-\tfrac12[\leaf,\leaf].
+\end{equation}
+Then $\varphi(r)=Ac-\frac12c^2$ is the defect of $C(2)$, $\pi(r)=b^Tc-\frac12$ vanishes for $q\ge2$, and by \eqref{eq:wexamples}
+\[
+  w(r)=b-A^Tb-b\cdot c=:d
+\]
+is the defect of $D(1)$.  Theorem~\ref{thm:product} becomes
+\begin{equation}\label{eq:c2d1}
+  E([[\leaf]]\mg\tau)-\tfrac12E([\leaf,\leaf]\mg\tau)=-d^T\varphi(\tau)-w(\tau)^T\bigl(Ac-\tfrac12c^2\bigr).
+\end{equation}
+Every free tree with a \emph{pendant path}, that is, with a vertex $y$ of degree two next to a leaf $z$, has the form
+$[[\leaf]]\mg\tau$ for some $\tau$, where the root is the other neighbour of $y$.  With $C(2)$ and $D(1)$ the right-hand side
+of \eqref{eq:c2d1} is zero except for the contribution of stage $2$, and the pendant path can be replaced by two leaves.  With
+$C(2)$ alone the numbers $d^T\varphi(\tau)$ remain, and with $D(1)$ alone the numbers $w(\tau)^T(Ac-\frac12c^2)$.
+
+\begin{table}[t]
+\centering\small
+\caption{Effect of simplifying assumptions on the conditions for PEP($s,p,q$) other than $b^T\one=1$.  ``Left'' is the
+number of independent equations that remain, ``net'' is the number of removed equations minus the number of conditions
+imposed on $A$ and $b$.  $C(2)$ is imposed on stages $3,\dots,s$ and $C(3)$ on stages $4,\dots,s$ with $b_2=b_3=0$; $D(2)$ alone does not
+include $D(1)$.}\label{tab:collapse}
+\input{tables/collapse}
+\end{table}
+
+Table~\ref{tab:collapse} shows the effect.  For each assumption, the remaining functions $E(T)$ (and the additional classical conditions) were evaluated in quadruple precision at random points of
+the set defined by the assumption, with $c_2$ fixed, and the entry ``left'' is the rank of the resulting matrix.  These ranks are numerical results, not proofs.  For $q=7$ and $s=7$, the assumption $C(2)$ imposes five conditions and removes three equations, and $D(1)$ imposes
+seven and removes five.  Together they impose twelve conditions and remove
+twenty-one equations.  For $q=8$ the gain is $\val{net:C(2)+D(1):(10,4,8)}$ in the case of PEP(10,4,8), whereas $C(2)$ alone is nearly neutral.  A few of the remaining equations disappear if also
+$b_2=0$ is prescribed, which is necessary by Corollary~\ref{cor:b2} below.
+The assumption $C(3)$, which is useful for classical methods of high order, does not pay here.
+
+The combination $D(1)$, $D(2)$ does not appear in the table for the following reason.
+
+\begin{theorem}\label{thm:d1d2}
+There is no explicit Runge--Kutta method with $b^T\one=1$, $b^Tc=\frac12$, $D(1)$ and $D(2)$.
+\end{theorem}
+\begin{proof}
+We show by downward induction that $c_j=1$ for every stage $j$ with $b_j\ne0$.  Let $b_j\neq0$ and assume that this is known for
+all $i>j$ with $b_i\ne0$.  Then $b_ic_ia_{ij}=b_ia_{ij}$ for all $i>j$, since either $b_i=0$ or $c_i=1$.  The method is explicit, so
+the $j$th components of $D(1)$ and $D(2)$ are sums over $i>j$ only, and
+\[
+  b_j(1-c_j)=\sum_{i>j}b_ia_{ij}=\sum_{i>j}b_ic_ia_{ij}=\tfrac12\,b_j(1-c_j^2).
+\]
+Hence $(1-c_j)^2=0$.  (For the last stage with $b_j\neq0$ both sums are zero.)  It follows that $b^Tc=b^T\one=1$, which contradicts
+$b^Tc=\frac12$.  (\lean{d1\_d2\_empty\_explicit\_rk})
+\end{proof}
+
+The reason is that explicit methods have no equations from below: the last active stage must sit at $c=1$, and then $D(1)$ and $D(2)$
+impose two different values on the same sum for the stage before it, and so on.  Classical methods of high order avoid this by
+requiring $D(1)$ only, or by relaxing the conditions at some stages.
+
+\subsection{Relations that fail at one stage}
+The relation \eqref{eq:r2} fails at stage $2$.  The next theorem describes the price.
+
+\begin{theorem}\label{thm:onestage}
+Let a consistent method have PEP order $q$, and let $r$ be a linear combination of rooted trees with at most $m$ vertices, $2m\le
+q$.  If $\varphi(r)=\delta e_j$ with $\delta\ne0$, then $b_j=0$, and either $c_j=1$ or $\pi(r)=0$ and $w(r)_j=0$.
+\end{theorem}
+\begin{proof}
+Let $r_k=r\mg[\leaf^k]$ for $k=0,1,2$.  Then $\varphi(r_k)=\delta c_j^ke_j$ and $\pi(r_k)=\pi(r)$, and by the product rule for
+$w$ and \eqref{eq:wexamples}
+$w(r_k)=w(r)\cdot c^k+k\,\delta\, b_jc_j^{k-1}e_j$.  The trees in $r\mg r_k$ have at most $2m+k-1\le q+1$ vertices, so
+Theorem~\ref{thm:product} gives
+\[
+  0=E(r\mg r_k)=\pi(r)^2-2\delta c_j^k\,w(r)_j-k\,\delta^2b_jc_j^{k-1},\qquad k=0,1,2.
+\]
+From $k=0$ and $k=1$ we get $\delta b_j=2w(r)_j(1-c_j)$.  Inserting this and $\pi(r)^2=2\delta w(r)_j$ into the equation for $k=2$
+gives
+\[
+  2\delta w(r)_j\bigl(1-c_j^2-2c_j(1-c_j)\bigr)=2\delta w(r)_j(1-c_j)^2=0 .
+\]
+Hence $w(r)_j=0$ or $c_j=1$.  In both cases $b_j=0$, and $w(r)_j=0$ implies $\pi(r)=0$.
+\end{proof}
+
+\begin{corollary}\label{cor:b2}
+If an explicit method of PEP order $q\ge6$ with $c_2\ne0$ satisfies $C(2)$ at all stages except the second, then $b_2=0$.  If moreover
+$c_2\ne1$, then $D(1)$ holds in the second column.
+\end{corollary}
+\begin{proof}
+Apply the theorem to \eqref{eq:r2}, where $m=3$, $\varphi(r)=-\frac12c_2^2e_2$ and $w(r)=d$.
+\end{proof}
+
+For $q=7,8$ a method with $C(2)$ thus needs at least one stage of weight zero; such stages are sometimes called
+\emph{invisible}.  The next result shows that $D(1)$ is then not an additional assumption for the smallest numbers of stages.
+
+\begin{theorem}\label{thm:c2forces}
+Let an explicit method of PEP order $q\ge6$ satisfy $C(2)$ at the stages $3,\dots,s$, with $c_2\notin\{0,1\}$.  If $s\le q$ and the
+nodes are pairwise distinct, then $D(1)$ holds.
+\end{theorem}
+\begin{proof}
+By Corollary~\ref{cor:b2} we have $b_2=0$ and $d_2=0$.  Take $\tau=[\leaf^k]$ with $0\le k\le q-2$ in \eqref{eq:c2d1}.  All trees have at
+most $q+1$ vertices, so the left-hand side vanishes.  On the right, $w(\tau)_2=k\,b_2c_2^{k-1}=0$, and therefore
+\[
+  d^Tc^k=0,\qquad k=0,\dots,q-2.
+\]
+These are $q-1$ equations for the $s-1\le q-1$ numbers $d_j$, $j\neq2$, with distinct nodes.  The Vandermonde matrix has
+full column rank, hence $d=0$.
+\end{proof}
+
+If two nodes coincide, say $c_j=c_s$, the equations $d^Tc^k=0$ permit $d=\kappa(e_j-e_s)$ with $\kappa\neq0$.  Methods of this kind exist: PEP(8,6,7) in
+Table~\ref{tab:methods} satisfies $C(2)$ at the stages $3,\dots,8$, and its last stage has the same node as stage
+$\val{tie:PEP(8,6,7)}$.
+
+\begin{theorem}\label{thm:order4}
+An explicit method that satisfies \eqref{eq:B} for $k\le4$, $D(1)$, and $C(2)$ at all stages $i$ with $b_i\ne0$ has classical
+order at least $4$.
+\end{theorem}
+\begin{proof}
+Four of the eight order conditions are contained in \eqref{eq:B}.  By assumption $b\cdot Ac=\frac12b\cdot c^2$.  Together with $D(1)$ this gives
+\begin{align*}
+  b^TAc&=b^T\bigl((\one-c)\cdot c\bigr)=\tfrac12-\tfrac13=\tfrac16, &
+  b^T(c\cdot Ac)&=\tfrac12b^Tc^3=\tfrac18,\\
+  b^TAc^2&=b^T\bigl((\one-c)\cdot c^2\bigr)=\tfrac13-\tfrac14=\tfrac1{12},&
+  b^TA^2c&=b^T\bigl((\one-c)\cdot Ac\bigr)=\tfrac12\bigl(\tfrac13-\tfrac14\bigr)=\tfrac1{24}. \qedhere
+\end{align*}
+\end{proof}
+
+The hypothesis holds in particular if $b_2=0$ and $C(2)$ holds at the stages $3,\dots,s$.  In this class $p=4$ costs nothing, and $p=3$ does not occur.  (\lean{c2\_d1\_implies\_order4})
+
+\subsection{Two consequences for the weights}
+Quadrature formulas of Lobatto type are symmetric, and one might try to prescribe
+\begin{equation}\label{eq:symmetric}
+  c_{s+1-i}=1-c_i,\qquad b_{s+1-i}=b_i,\qquad i=1,\dots,s .
+\end{equation}
+For explicit methods with $b_2=0$ and $D(1)$ this wastes a stage.
+
+\begin{theorem}\label{thm:symmetric}
+Let an explicit method satisfy \eqref{eq:symmetric}, $b_2=0$ and $D(1)$.  Then $b_{s-1}=0$ and $b_sa_{s,s-1}=0$, and the numerical
+solution can be computed with $s-1$ stages.
+\end{theorem}
+\begin{proof}
+By symmetry $b_{s-1}=b_2=0$.  The column $s-1$ of $A$ has only one entry below the diagonal, so $D(1)$ reads
+$b_sa_{s,s-1}=b_{s-1}(1-c_{s-1})=0$.  If $b_s\ne0$, then $a_{s,s-1}=0$, and stage $s-1$ is used neither by the last stage nor by
+the weights.  If $b_s=0$, the last stage is not used.
+(\lean{symquad\_c2\_d1\_dead\_stage}, \lean{symquad\_c2\_d1\_reducible})
+\end{proof}
+
+In the second case $a_{s,s-1}$ need not vanish.  An example is the six-stage tableau with
+\[
+  a_{21}=\tfrac12,\quad a_{43}=1,\quad a_{51}=\tfrac12,\quad a_{65}=1,\qquad b=(0,0,\tfrac12,\tfrac12,0,0)^T,
+\]
+all other $a_{ij}$ being zero.  Its nodes are $c=(0,\frac12,0,1,\frac12,1)^T$, and \eqref{eq:symmetric}, $b_2=0$, $D(1)$ and $b^Tc=\frac12$ hold, but
+$a_{65}=1$; here $b_6=0$ and the sixth stage is the one that can be removed.  (\lean{symquad\_last\_weight\_needed})
+
+\begin{theorem}\label{thm:positive}
+Let an explicit method of PEP order $q\ge7$ satisfy $D(1)$ and $C(2)$ at the stages $3,\dots,s$, and let $c_2\ne0$.  Then
+\[
+  \sum_{i=3}^sb_i\,a_{i2}^2=0 .
+\]
+In particular, if all weights are nonnegative, then $b_i=0$ for every stage $i$ with $a_{i2}\ne0$, and $b_3=0$ if $c_3\neq0$.
+\end{theorem}
+\begin{proof}
+With $r$ from \eqref{eq:r2} we have $\pi(r)=0$ and $w(r)=0$, hence $G(r)=0$.  By Corollary~\ref{cor:b2}, $b_2=0$ and
+$u(r)=-\frac12c_2^2b_2=0$.  Let $\rho=[\leaf,r]$, that is, $\rho=[\leaf,[[\leaf]]]-\frac12[\leaf,[\leaf,\leaf]]$.
+Then $\pi(\rho)=u(r)=0$ and
+\[
+  w(\rho)=G(\leaf)\cdot A\varphi(r)+G(r)\cdot A\varphi(\leaf)=b\cdot A\varphi(r),\qquad
+  w([\rho])=G(\rho)=-A^T\bigl(b\cdot A\varphi(r)\bigr).
+\]
+The trees in $r\mg[\rho]$ have at most $3+6-1=8\le q+1$ vertices.  Theorem~\ref{thm:product} yields
+\[
+  0=E(r\mg[\rho])=-w([\rho])^T\varphi(r)=b^T\bigl(A\varphi(r)\bigr)^2=\frac{c_2^4}4\sum_{i=3}^sb_ia_{i2}^2 .
+\]
+The last assertion follows because $C(2)$ at stage $3$ reads $a_{32}c_2=\frac12c_3^2$.
+\end{proof}
+
+Methods with nonnegative weights therefore need a second invisible stage.
+
+\subsection{General relations}
+Nothing in Theorem~\ref{thm:product} is special to $C(2)$.  The following observation will be used in Sections~\ref{sec:order2}
+and~\ref{sec:methods}.
+
+\begin{proposition}\label{prop:relation}
+Let a method have PEP order $q$, and let $r$ be a linear combination of rooted trees with at most $m$ vertices and
+$\varphi(r)=0$.
+\begin{itemize}
+\item[(a)] If $2m\le q+2$, then $\pi(r)=0$.
+\item[(b)] If in addition the vectors $\varphi(\tau)$ with $|\tau|\le q+2-m$ span $\R^s$, then $w(r)=0$, and
+$E(r\mg\tau)=0$ for all rooted trees $\tau$ of any size.
+\end{itemize}
+\end{proposition}
+\begin{proof}
+(a) The trees in $r\mg r$ have at most $2m-1\le q+1$ vertices, so $0=E(r\mg r)=\pi(r)^2$.  (b) For $|\tau|\le q+2-m$ we have
+$0=E(r\mg\tau)=\pi(r)\pi(\tau)-w(r)^T\varphi(\tau)=-w(r)^T\varphi(\tau)$.  Hence $w(r)$ is orthogonal to $\R^s$, and
+\eqref{eq:product} gives the last statement.
+\end{proof}
+
+A relation among the stage vectors of a PEP method therefore automatically has its companion, and it makes the conditions dependent far beyond
+the trees that were used to find it.  For $s=8$ and $q=7$ there are seven vectors $\varphi(\tau)$ with $2\le|\tau|\le4$, all with vanishing first
+component, so that one relation among them imposes a single condition on $A$.  The methods PEP(8,3,7) and PEP(8,4,7) in Table~\ref{tab:methods}
+satisfy neither $C(2)$ nor $D(1)$ at any stage $\ge2$, but they have exactly one such relation; the defects of $\pi(r)=0$ and $w(r)=0$ are below
+$\val{rel:defect:PEP(8,3,7)}$ and $\val{rel:defect:PEP(8,4,7)}$, the accuracy of the coefficients.
+
+% =====================================================================================================================
+\section{Methods of classical order two}\label{sec:order2}
+
+\subsection{A deformation of \texorpdfstring{$C(2)$ and $D(1)$}{C(2) and D(1)}}
+The difficulty with $C(2)$ is the second stage, where $(Ac)_2=0\ne\frac12c_2^2$.  We therefore replace $\frac12x^2$ by a
+polynomial $P$ with $Ac=P(c)$ at \emph{all} stages.  For a relation of the form
+\begin{equation}\label{eq:rP}
+  r_P=[[\leaf]]-p_1[\leaf]-p_2[\leaf,\leaf],\qquad P(x)=p_1x+p_2x^2,
+\end{equation}
+we have, if $b^Tc=\frac12$,
+\begin{equation}\label{eq:rPdata}
+  \varphi(r_P)=Ac-P(c),\qquad \pi(r_P)=\tfrac12-P(1),\qquad w(r_P)=b\cdot\bigl(\one-P'(c)\bigr)-A^Tb .
+\end{equation}
+Terms $x^k$ with $k\ge3$ would correspond to trees $[\leaf^k]$ with more vertices than $[[\leaf]]$ and are of no use for
+eliminating trees.  The first stage is no restriction, the second one requires $P(c_2)=0$, and $\pi(r_P)=0$
+requires $P(1)=\frac12$.  This leaves a single polynomial,
+\[
+  P(x)=\frac{x(x-c_2)}{2(1-c_2)},\qquad 1-P'(x)=\frac{1-\frac12c_2-x}{1-c_2},
+\]
+and leads to the assumption
+\begin{equation}\label{eq:pair}
+  \boxed{\;Ac=\frac{c\cdot(c-c_2\one)}{2(1-c_2)},\qquad
+  A^Tb=\frac{b\cdot(c_s\one-c)}{1-c_2},\qquad c_s=1-\frac{c_2}2\;}
+\end{equation}
+with $c_2\notin\{0,1\}$.  The value of $c_s$ is not a separate condition if $b_s\ne0$: the last column of an explicit $A$ is zero, so
+$\one-P'(c)$ must vanish at the last stage.  For $c_2\to0$ we recover $C(2)$, $D(1)$ and $c_s=1$.
+
+\begin{theorem}\label{thm:pendant}
+If $b^T\one=1$, $b^Tc=\frac12$ and \eqref{eq:pair} hold, then, for every rooted tree $\tau$,
+\begin{equation}\label{eq:pendant}
+  E([[\leaf]]\mg\tau)=\frac{1}{2(1-c_2)}\,E([\leaf,\leaf]\mg\tau)-\frac{c_2}{2(1-c_2)}\,E([\leaf]\mg\tau).
+\end{equation}
+\end{theorem}
+\begin{proof}
+By \eqref{eq:rPdata}, $\varphi(r_P)=0$, $\pi(r_P)=0$ and $w(r_P)=0$.  Theorem~\ref{thm:product} gives $E(r_P\mg\tau)=0$.
+(\lean{DeformedC2D1.pendant\_path})
+\end{proof}
+
+In words: a pendant path at a vertex $x$ of $T$ may be replaced by two leaves at $x$ or by one leaf at $x$, with the fixed coefficients
+$p_2$ and $p_1$.  This is illustrated by
+\[
+  E\Bigl(\vcenter{\hbox{\rt[[][][[]]]}}\Bigr)=p_2\,E\Bigl(\vcenter{\hbox{\rt[[][][][]]}}\Bigr)
+  +p_1\,E\Bigl(\vcenter{\hbox{\rt[[][][]]}}\Bigr).
+\]
+
+\begin{remark}
+The condition $b^Tc=\frac12$ follows from $b^T\one=1$ and \eqref{eq:pair} unless $c_2=2$: multiplying the second equation of \eqref{eq:pair} by
+$\one$ gives $b^Tc=b^TA\one=1-p_1-2p_2\,b^Tc$, where $p_1=-c_2p_2$ and $p_2=1/(2(1-c_2))$, that is,
+$(2-c_2)\,b^Tc=\frac12(2-c_2)$.  Similarly $b^Tc^2=\frac13$: evaluating $b^TAc$ by rows and by columns gives
+$\frac12p_1+p_2\,b^Tc^2=\frac12-\frac12p_1-2p_2\,b^Tc^2$, hence $3p_2\,b^Tc^2=\frac12-p_1=p_2$.
+\end{remark}
+
+\begin{corollary}\label{cor:pair}
+Let an explicit method satisfy $b^T\one=1$, $b^Tc=\frac12$ and \eqref{eq:pair}, and let $q\ge4$.  It has PEP order $q$ if and
+only if
+\begin{itemize}
+\item[(a)] $b^Tc^{k-1}=1/k$ for $k=4,\dots,q$, and
+\item[(b)] $E(T)=0$ for all free trees with at most $q+1$ vertices that are neither superfluous nor stars and have no vertex of degree two
+next to a leaf.
+\end{itemize}
+For $q=6$, $7$, $8$ these are $3+\val{eq:irr:6}$, $4+\val{eq:irr:7}$ and $5+\val{eq:irr:8}$ equations.
+\end{corollary}
+\begin{proof}
+Necessity follows from Theorems~\ref{thm:free} and~\ref{thm:quadrature}.  Conversely, let $T$ be a free tree with at most $q+1$ vertices and a
+pendant path.  By \eqref{eq:pendant}, $E(T)$ is a combination of $E(T_1)$ and $E(T_2)$, where $T_1$ has one vertex less than $T$, and $T_2$
+has as many vertices as $T$ but one more leaf.  Since the number of leaves is bounded, the process ends with trees without pendant paths.
+These are superfluous, listed in (b), or stars; for stars $E(T)=1-k\,b^Tc^{k-1}$ vanishes by (a), by $b^Tc=\frac12$ and by
+$b^Tc^2=\frac13$ from the remark (if $c_2=2$, the last computation in the remark still applies because $b^Tc=\frac12$ is assumed).
+The number of trees in (b) was counted by enumeration; there are none with fewer than seven vertices.
+(\lean{DeformedC2D1.energyOrder\_6\_iff}, \lean{DeformedC2D1.energyOrder\_7\_iff}, \lean{DeformedC2D1.energyOrder\_8\_iff})
+\end{proof}
+
+The smallest trees in (b) are
+\[
+  \vcenter{\hbox{\rt[[][][][[][]]]}}\quad\text{and}\quad\vcenter{\hbox{\rt[[[][]][[][]]]}}\qquad(7\text{ vertices}),\qquad
+  \vcenter{\hbox{\rt[[][][][][[][]]]}}\,,\quad\vcenter{\hbox{\rt[[][][][[[][]]]]}}\quad\text{and}\quad
+  \vcenter{\hbox{\rt[[][[][]][[][]]]}}\qquad(8\text{ vertices}).
+\]
+All fourteen equations for $q=8$ are written out in Appendix~\ref{app:equations}.
+
+The remaining question is why one should not do this for higher classical order.
+
+\begin{proposition}\label{prop:order2}
+A method with $b^T\one=1$, $b^Tc=\frac12$ and \eqref{eq:pair}, $c_2\neq0$, has classical order exactly $2$.
+\end{proposition}
+\begin{proof}
+With $b^Tc^2=\frac13$ we get
+\[
+  b^TAc=b^TP(c)=\frac{\frac13-\frac12c_2}{2(1-c_2)}=\frac16-\frac{c_2}{12(1-c_2)}\ne\frac16.
+\]
+(\lean{DeformedC2D1.not\_hasOrder\_3})
+\end{proof}
+
+\subsection{Parametrisation}
+The assumption \eqref{eq:pair} is easy to satisfy.
+
+\begin{theorem}\label{thm:param}
+Let $s\ge3$, $c_2\notin\{0,1\}$ and $c_s=1-\frac12c_2$.  Choose $c_3,\dots,c_{s-1}$, numbers $a_{ij}$ for $3\le j<i\le s-1$, and weights with
+$b_s\ne0$ and $b^Tc^{k-1}=1/k$ for $k=1,2,3$.  Put $a_{21}=c_2$ and
+\begin{align}
+  a_{i2}&=\frac1{c_2}\Bigl(P(c_i)-\sum_{j=3}^{i-1}a_{ij}c_j\Bigr),\qquad a_{i1}=c_i-\sum_{j=2}^{i-1}a_{ij},&&i=3,\dots,s-1,\label{eq:rows}\\
+  a_{sj}&=\frac1{b_s}\Bigl(b_j\bigl(1-P'(c_j)\bigr)-\sum_{i=j+1}^{s-1}b_ia_{ij}\Bigr),&&j=1,\dots,s-1.\label{eq:lastrow}
+\end{align}
+Then $A\one=c$ and \eqref{eq:pair} hold.  All methods with \eqref{eq:pair}, $b^T\one=1$, $b^Tc=\frac12$ and $b_s\neq0$ are obtained in this way.
+\end{theorem}
+\begin{proof}
+The equations $Ac=P(c)$ and $A\one=c$ hold in rows $1$ and $2$ because $P(0)=P(c_2)=0$, and in rows $3,\dots,s-1$ by \eqref{eq:rows}.
+The equation for $A^Tb$ holds in columns $1,\dots,s-1$ by \eqref{eq:lastrow} and in column $s$ by the choice of $c_s$.  Only
+the last row of $A\one=c$ and $Ac=P(c)$ is left.  Summing the equation for $A^Tb$ over all columns gives
+\[
+  b^TA\one=b^T\bigl(\one-P'(c)\bigr)=1-p_1-p_2=\tfrac12=b^Tc .
+\]
+Since rows $1,\dots,s-1$ of $A\one=c$ hold and $b_s\ne0$, the last row holds as well.  In the same way
+\[
+  b^TAc=b^T\bigl(c-c\cdot P'(c)\bigr)=\tfrac12-\tfrac12p_1-\tfrac23p_2=\tfrac12p_1+\tfrac13p_2=b^TP(c),
+\]
+where we used $p_1+p_2=\frac12$, and the last row of $Ac=P(c)$ follows.  Conversely, \eqref{eq:rows} and \eqref{eq:lastrow} are necessary, and
+so is $b^Tc^2=\frac13$ by the remark above.
+\end{proof}
+
+If $s\le q$, the weights are determined by \eqref{eq:B} for $k\le s$, and there remain $s-2$ nodes and $\binom{s-3}2$ coefficients as
+parameters, and $q-s$ quadrature conditions and the trees of Corollary~\ref{cor:pair}(b) as equations; for $s>q$ there are $s-q$ free weights
+in addition.  Counting gives the following numbers.
+\begin{center}\small
+\begin{tabular}{lccccccc}
+\toprule
+$(s,q)$ & $(4,5)$ & $(5,6)$ & $(6,7)$ & $(7,7)$ & $(7,8)$ & $(8,8)$ & $(9,8)$\\
+\midrule
+parameters & $2$ & $4$ & $7$ & $11$ & $11$ & $16$ & $23$\\
+equations & $1$ & $3$ & $6$ & $5$ & $15$ & $14$ & $14$\\
+\bottomrule
+\end{tabular}
+\end{center}
+We therefore expect methods of this class with $s=6$ for $q=7$ and with $s=8$ for $q=8$, but not with fewer stages.
+
+\begin{example}
+For $s=2$ and $s=3$ we recover PEP(2,2,3) and PEP(3,2,4) of \cite{BKR25}: if $s=2$, then $c_2=1-\frac12c_2$, that is, $c_2=\frac23$ and
+$b=(\frac14,\frac34)^T$.  For $s=4$ and $q=5$ there are no trees in Corollary~\ref{cor:pair}(b), and the only equation is that the quadrature
+formula with nodes $0,c_2,c_3,1-\frac12c_2$ has order $5$.  The condition $\int_0^1x(x-c_2)(x-c_3)(x-1+\frac12c_2)\,dx=0$ is linear in
+$c_3$ and gives
+\[
+  c_3=\frac{6-25c_2+20c_2^2}{10(1-c_2)(1-3c_2)},\qquad c_4=1-\frac{c_2}2 .
+\]
+This is a one-parameter family of PEP(4,2,5) methods; the method in \cite{BKR25} is the member with $c_2=\frac1{10}$, $c_3=\frac{37}{63}$ and
+$c_4=\frac{19}{20}$.  (In the tableau printed in \cite{BKR25} the last two nodes are interchanged; the row sums show the order given here.)
+\end{example}
+
+\begin{example}\label{ex:526}
+For $s=5$ and $q=6$ the solutions form a curve.  The method PEP(5,2,6) in \cite{BKR25} is given by decimal numbers; it satisfies \eqref{eq:pair} to
+the accuracy of the printed digits.  The curve contains a point with rational coefficients:
+\begin{gather*}
+  a_{21}=\tfrac13,\quad a_{31}=-\tfrac{103477}{30000},\quad a_{32}=\tfrac{51359}{10000},\quad
+  a_{41}=-\tfrac{60662801}{7590000},\quad a_{42}=\tfrac{3156531}{290000},\quad a_{43}=-\tfrac{57918}{36685},\\
+  a_{51}=-\tfrac{331140355}{2031555408},\quad a_{52}=\tfrac{1499803905}{1486638832},\quad a_{53}=-\tfrac{6000000}{305291903},\quad
+  a_{54}=\tfrac{4500000}{631180711},\\
+  b=\bigl(\tfrac{50591}{498410},\ \tfrac{29591}{59682},\ \tfrac{234375}{184070656},\ -\tfrac{78125}{19460448},\
+  \tfrac{9341}{23040}\bigr)^T,\qquad c=\bigl(0,\tfrac13,\tfrac{253}{150},\tfrac{197}{150},\tfrac56\bigr)^T .
+\end{gather*}
+Inserting these fractions into $E(T)=0$ for all free trees with at most seven vertices is a finite computation in rational arithmetic and proves that
+a PEP(5,2,6) method exists.  Two nodes lie outside $[0,1]$ and the largest coefficient is about $\val{rational:max}$, so we do
+not recommend it for computations.
+\end{example}
+
+For $q=7$ and $q=8$ we found no closed form.  Section~\ref{sec:methods} describes numerical solutions and a proof that exact ones
+exist nearby.
+
+% =====================================================================================================================
+\section{Classical order three and higher}\label{sec:order4}
+
+For $p\ge3$ the parameter $c_2$ of \eqref{eq:pair} must vanish, and we return to $C(2)$ and $D(1)$.  Then $C(2)$ fails at stage $2$, and
+the right-hand side of \eqref{eq:c2d1} contains this stage.  The following theorem lists the additional equations.
+
+\begin{theorem}\label{thm:invisible}
+Let an explicit method with $b^T\one=1$ and $c_2\neq0$ satisfy $D(1)$, $b_2=0$ and $C(2)$ at the stages $3,\dots,s$, and let $q\ge4$.  It has PEP order $q$ if
+and only if
+\begin{itemize}
+\item[(a)] $b^Tc^{k-1}=1/k$ for $k=1,\dots,q$,
+\item[(b)] $E(T)=0$ for the trees of Corollary~\ref{cor:pair}(b), and
+\item[(c)] $\displaystyle\sum_{i=3}^sa_{i2}\,w(\rho)_i=0$ for all rooted trees $\rho$ with $2\le|\rho|\le q-2$.
+\end{itemize}
+\end{theorem}
+\begin{proof}
+Assume (a), which is necessary by Theorem~\ref{thm:quadrature}.  In \eqref{eq:c2d1} we have $d=0$ and $Ac-\frac12c^2=-\frac12c_2^2e_2$, hence
+\begin{equation}\label{eq:w2}
+  E([[\leaf]]\mg\tau)=\tfrac12E([\leaf,\leaf]\mg\tau)+\tfrac12c_2^2\,w(\tau)_2 .
+\end{equation}
+We compute $w(\tau)_2$.  Since $\varphi(\rho)_1=0$ for $\rho\ne\leaf$, we have $(A\varphi(\rho))_2=c_2\varphi(\rho)_1=0$ for $\rho\neq\leaf$ and
+$(A\varphi(\leaf))_2=c_2$.  If $\tau$ has two or more branches different from $\leaf$, every term of $w(\tau)_2$ contains a factor zero.  If
+$\tau=[\leaf^k]$, then $w(\tau)_2=k\,b_2c_2^{k-1}=0$.  If $\tau=[\rho,\leaf^{k}]$ with $\rho\ne\leaf$, only the term with $G(\rho)$ is left, and
+\[
+  w(\tau)_2=c_2^{k}\,G(\rho)_2=c_2^{k}\bigl(\pi(\rho)b_2-(A^Tw(\rho))_2\bigr)=-c_2^{k}\sum_{i=3}^sa_{i2}\,w(\rho)_i .
+\]
+So (c) is equivalent to $w(\tau)_2=0$ for all $\tau$ with $|\tau|\le q-1$.  If the method has PEP order $q$, both $E$ in \eqref{eq:w2} vanish for
+$|\tau|\le q-1$, and (c) follows.  Conversely, if (c) holds, a pendant path can be replaced by two leaves, with the factor $\frac12$, in all trees
+with at most $q+1$ vertices, and the reduction in the proof of Corollary~\ref{cor:pair} applies with $p_1=0$, $p_2=\frac12$.
+\end{proof}
+
+Condition (c) contains the equations
+\begin{equation}\label{eq:moments}
+  \sum_{i=3}^sb_ic_i^{k}\,a_{i2}=0,\qquad k=0,\dots,q-4,
+\end{equation}
+which belong to $\rho=[\leaf^{k+1}]$; for $k=0$ this is $D(1)$ in the second column.  On the other hand $a_{32}=c_3^2/(2c_2)\neq0$ if $c_3\ne0$.  If also $b_3\ne0$,
+the numbers $b_ia_{i2}$ are therefore a nontrivial solution of a homogeneous Vandermonde system with $q-3$ equations, and this requires at least $q-2$ different
+nodes $c_i$, $i\ge3$, with $b_ia_{i2}\ne0$.
+
+It is cheaper to spend a second invisible stage.  Let $b_2=b_3=0$ and $a_{i2}=0$ for $i\ge4$, so that stage $2$ is used by stage $3$ only.  Then
+(c) reduces to $w(\rho)_3=0$ for $|\rho|\le q-2$.  The computation in the proof of Theorem~\ref{thm:invisible} can be repeated: since
+$b_3=0$,
+\[
+  w([\rho_1,\dots,\rho_k])_3=-\sum_i\ \Bigl(\sum_{l\ge4}a_{l3}\,w(\rho_i)_l\Bigr)\prod_{j\ne i}(A\varphi(\rho_j))_3 ,
+\]
+and it is sufficient that $\sum_{l\ge4}a_{l3}w(\rho)_l=0$ for $|\rho|\le q-3$.  Each invisible stage in such a chain lowers the size of the trees
+in (c) by one.  All methods with $q=8$ and $p\ge4$ in Section~\ref{sec:methods} have $b_2=b_3=0$, and Theorem~\ref{thm:positive} shows that $b_3=0$ is
+unavoidable if the weights are to be nonnegative and $c_3\neq0$.  In some of them, for example in PEP(10,4,8) and PEP(11,4,8), $C(2)$ is violated also at the third stage.  They are not covered by
+Theorem~\ref{thm:invisible}, but \eqref{eq:c2d1} shows in the same way that only the numbers $w(\tau)_2$ and $w(\tau)_3$ enter.  By Theorem~\ref{thm:order4} all these methods have classical order at least four.  If the conditions for PEP order $7$ or $8$ hold, one
+further condition suffices for $p=5$ and two suffice for $p=6$ (\lean{Collapse.c2d1\_p\_q}).
+
+% =====================================================================================================================
+\section{A limit without a method}\label{sec:limit}
+
+In numerical searches for PEP(7,3,7), PEP(7,4,7) and PEP(9,4,8) we obtained many approximate solutions with residuals between $10^{-6}$ and
+$10^{-9}$ that did not improve in higher precision.  All of them had a small $c_2$.  This section explains them.
+
+Let $a_{21}=c_2\ne0$.  We introduce new variables for the coefficients that belong to the first two stages,
+\begin{equation}\label{eq:newvars}
+  \delta_i=c_2a_{i2},\quad a_{i1}'=a_{i1}+a_{i2}\quad(3\le i\le s),\qquad \varepsilon=c_2b_2,\quad b_1'=b_1+b_2,
+\end{equation}
+and keep $a_{ij}$ and $b_j$ for $j\ge3$.  If $\delta_i$ and $\varepsilon$ stay bounded while $c_2\to0$, then $a_{i2}$ and $b_2$ grow like $1/c_2$.
+The two first stages then form a difference quotient,
+\[
+  \frac{\varepsilon}{c_2}\Bigl(f\bigl(y_0+c_2hf(y_0)\bigr)-f(y_0)\Bigr)\ \longrightarrow\ h\,\varepsilon\,f'(y_0)f(y_0),
+\]
+and the method approaches one that uses the derivative $f'(y_0)f(y_0)$.
+
+\begin{theorem}\label{thm:limit}
+In the variables \eqref{eq:newvars} every elementary weight $u(\tau)$ is a polynomial, also in $c_2$.  Its value at $c_2=0$ is the elementary weight
+of the two-derivative method
+\begin{equation}\label{eq:twoderiv}
+\begin{aligned}
+  Y_i&=y_0+h\Bigl(a_{i1}'f(y_0)+\sum_{j=3}^{i-1}a_{ij}f(Y_j)\Bigr)+h^2\delta_i\,f'(y_0)f(y_0),\qquad i=3,\dots,s,\\
+  y_1&=y_0+h\Bigl(b_1'f(y_0)+\sum_{j=3}^{s}b_jf(Y_j)\Bigr)+h^2\varepsilon\,f'(y_0)f(y_0).
+\end{aligned}
+\end{equation}
+\end{theorem}
+\begin{proof}
+We have $\varphi(\leaf)_1=1$ and $\varphi(\tau)_1=0$ for $\tau\ne\leaf$.  Hence $\varphi(\leaf)_2=1$,
+$\varphi([\leaf^k])_2=c_2^k$, and $\varphi(\tau)_2=0$ for all other trees.  For $i\ge3$ the first two stages contribute to
+$(A\varphi(\tau))_i$ the amount
+\[
+  a_{i1}\varphi(\tau)_1+a_{i2}\varphi(\tau)_2=
+  \begin{cases}a_{i1}',&\tau=\leaf,\\ \delta_i\,c_2^{k-1},&\tau=[\leaf^k],\ k\ge1,\\0&\text{otherwise,}\end{cases}
+\]
+and the same formula with $b_1'$ and $\varepsilon$ holds for $b^T\varphi(\tau)$.  All expressions are polynomials.  For $c_2=0$ the second case is left only
+for $k=1$, where $\delta_i$ is multiplied by the elementary differential $F([\leaf])=f'f$ with the factor $h^2$.  These are the elementary weights of
+\eqref{eq:twoderiv}.
+\end{proof}
+
+\begin{corollary}\label{cor:nearmiss}
+Suppose that a method of the form \eqref{eq:twoderiv} satisfies the conditions for classical order $p$ and PEP order $q$.  Then there are explicit
+Runge--Kutta methods with $s$ stages whose residuals in these conditions are $\order(c_2)$ as $c_2\to0$, with coefficients of size $\order(1/c_2)$.  The
+infimum of the residual over all explicit methods with $s$ stages is therefore zero, whether or not a PEP($s,p,q$) method exists.
+\end{corollary}
+\begin{proof}
+Fix the variables \eqref{eq:newvars} and let $c_2\to0$.  The residuals are polynomials in $c_2$ that vanish at $c_2=0$.
+\end{proof}
+
+Two-derivative methods with one evaluation of $f'f$ have $s-1$ evaluations of $f$ and were studied in \cite{KastlungerWanner72,ChanTsai10}.  In our situation they are easy to find: for
+$c_2\to0$ the class \eqref{eq:pair} turns into \eqref{eq:twoderiv} with
+\begin{equation}\label{eq:limitclass}
+\begin{gathered}
+  \delta_i=\tfrac12c_i^2-\sum_{j=3}^{i-1}a_{ij}c_j,\qquad a_{i1}'=c_i-\sum_{j=3}^{i-1}a_{ij}\qquad(3\le i\le s-1),\qquad c_s=1,\\
+  a_{sj}=\frac1{b_s}\Bigl(b_j(1-c_j)-\sum_{i=j+1}^{s-1}b_ia_{ij}\Bigr)\quad(3\le j\le s-1),\\
+  \delta_s=\frac1{b_s}\Bigl(\varepsilon-\sum_{i=3}^{s-1}b_i\delta_i\Bigr),\qquad
+  a_{s1}'=\frac1{b_s}\Bigl(b_1'-2\varepsilon-\sum_{i=3}^{s-1}b_ia_{i1}'\Bigr).
+\end{gathered}
+\end{equation}
+By Proposition~\ref{prop:order2} the obstruction to $p\ge3$ disappears at $c_2=0$, and by the argument of Theorem~\ref{thm:order4} such methods have classical order at
+least four.  No stage has to be invisible, because $\varphi([[\leaf]])$ and $\varphi([\leaf,\leaf])$ vanish at the second stage for $c_2=0$.  This explains why the
+derivative $f'f$ is worth a stage.
+
+As an example take $s=7$ and
+\begin{gather*}
+  c_3=0.213857869773057554,\quad c_4=0.383170971902681259,\quad c_5=0.664928059573179750,\\
+  c_6=0.855424179870835930,\quad a_{43}=0.366860431554251757,\quad a_{53}=-0.542774391201626290,\\
+  a_{54}=0.856069387195868976,\quad a_{63}=0.696551367406994062,\quad a_{64}=-0.373496934262880657,\\
+  a_{65}=0.528584113767353805,
+\end{gather*}
+where $b_3,\dots,b_7$, $\varepsilon$ and $b_1'$ follow from \eqref{eq:B}.  With \eqref{eq:limitclass} this is, up to the rounding of the coefficients, a method \eqref{eq:twoderiv} of
+order $(p,q)=(4,7)$ with six evaluations of $f$ and one of $f'f$.  Table~\ref{tab:limit} shows the explicit seven-stage methods obtained from it (computed with 36 digits of
+these numbers).  The residual, that is, the largest defect of all conditions for classical order $4$ and PEP order $7$, decreases exactly like
+$\val{limit:slope}\,c_2$, and the largest coefficient grows like $\val{limit:size}/c_2$.  Already for $c_2=10^{-6}$ the residual is
+$\val{limit:res:6}$, while the coefficients have the moderate size $\val{limit:big:6}$; for $c_2=10^{-2}$ the tableau looks perfectly ordinary.
+
+\begin{table}[t]
+\centering\small
+\caption{Explicit seven-stage methods near a two-derivative method of order $(4,7)$: residual of the conditions for PEP(7,4,7) and size of the
+coefficients.}\label{tab:limit}
+\input{tables/limit}
+\end{table}
+
+Our searches with $(s,p,q)=(7,3,7)$, $(7,4,7)$ and $(9,4,8)$ produced $\val{census:near}$ approximate solutions, $\val{census:below}$ of them with a residual below
+$10^{-8}$, with $|c_2|$ between $\val{census:c2lo}$ and $\val{census:c2hi}$.  In the variables \eqref{eq:newvars}, Newton's method with $c_2=0$ converged to a solution of
+the limit system for $\val{census:limit}$ of them.  They are approximations of two-derivative methods.  None of the $\val{census:near}$ led to an explicit Runge--Kutta method.  A
+residual near rounding level in double precision is thus no evidence for the existence of a method, unless the coefficients stay bounded while the residual tends to zero in higher
+precision.  (If a sequence of methods has bounded coefficients and residuals tending to zero, a subsequence converges to a method.)
+
+% =====================================================================================================================
+\section{Stability on the imaginary axis}\label{sec:stability}
+
+Let $R(z)=1+\sum_{k=1}^s\beta_kz^k$ with $\beta_k=b^TA^{k-1}\one$ be the stability function and
+\[
+  \Istab=\sup\{Y\ge0:\ |R(iy)|\le1\text{ for }|y|\le Y\}
+\]
+the imaginary stability boundary.  Hamiltonian problems, in particular semidiscretisations of wave equations, have purely imaginary spectra after
+linearisation, so $\Istab$ limits the step size.  Many methods of high order have $\Istab=0$.  For PEP methods the PEP order determines how
+closely $|R(iy)|$ follows the value $1$.
+
+\begin{theorem}\label{thm:stability}
+Let a method have PEP order $q$ and put $m=\lceil(q+1)/2\rceil$.  Then
+\begin{equation}\label{eq:amplification}
+  |R(iy)|^2=1+d\,y^{2m}+\order(y^{2m+2}),\qquad
+  d=\sum_{j+k=2m}(-1)^{m-j}\beta_j\beta_k ,
+\end{equation}
+where $\beta_0=1$ and $\beta_k=0$ for $k>s$.
+If $d<0$, then $\Istab>0$.  If $d>0$, then $\Istab=0$.
+\end{theorem}
+\begin{proof}
+Apply the method to the harmonic oscillator $H=\frac12(q^2+p^2)$.  With $z=q+ip$ the system is $\dot z=-iz$ and the numerical solution satisfies
+$z_1=R(-ih)z_0$, hence $H(y_1)=|R(ih)|^2H(y_0)$.  PEP order $q$ implies $|R(iy)|^2-1=\order(y^{q+1})$.  But
+$|R(iy)|^2=R(iy)R(-iy)$ is a polynomial in $y^2$, so its first nonconstant term has an even exponent $\ge q+1$, that is, at least $2m$.  The coefficient of
+$y^{2m}$ in $R(iy)R(-iy)$ is $\sum_{j+k=2m}\beta_j\beta_k\,i^{j}(-i)^{k}$ with $i^{j}(-i)^{k}=(-1)^{k}i^{2m}=(-1)^{k+m}=(-1)^{m-j}$, since $j+k$ is even.  The sign
+of $d$ decides whether $|R(iy)|$ is smaller or larger than $1$ for small $y\neq0$.
+\end{proof}
+
+For $q=7$ and $q=8$ the leading term
+is $d\,y^8$ and $d\,y^{10}$.  The deviation from $1$ is thus very small, and one inequality for the coefficients, $d<0$, ensures stability near the origin.  In the same way
+a small positive $d$ makes a method with $\Istab=0$ usable for long times, because the amplification per step is only $\frac12d\,y^{2m}$.
+
+% =====================================================================================================================
+\section{Construction of methods and proofs of existence}\label{sec:methods}
+
+\subsection{Numerical solution of the conditions}
+The equations were solved with the Levenberg--Marquardt method \cite{More78} with exact derivatives, in double precision first and then in double-double and quadruple
+precision.  The weights enter $E(T)$ for the stars linearly and were eliminated by \eqref{eq:B}; where $b$ was kept as an unknown, variable projection \cite{GolubPereyra73}
+was used.  For $p=2$ we solved the equations of Corollary~\ref{cor:pair} in the parameters of Theorem~\ref{thm:param}, for $p\ge4$ the equations of
+Section~\ref{sec:order4}, and in both cases, for comparison, also the full system without any assumption.  Starting values were random.  The full system led to the methods PEP(8,3,7) and PEP(8,6,7) listed below, whose structure was recognised only afterwards.
+
+A second source are classical methods.  A classical method of order $8$ satisfies all conditions for PEP order $8$, and if only $p=4$ is required, it lies on a manifold of
+PEP($s,4,8$) methods.  We moved along this manifold in the direction that reduces the influence of one stage, by letting two stages approach each other or by letting the
+weight and the column of one stage tend to zero, until the stage could be removed.  In this way we obtained PEP(11,4,8) from the twelve-stage method DOP853 \cite{HNW93}, and
+PEP(10,4,8) from PEP(11,4,8).
+
+The solutions of all these systems come in families.  Within each family we increased $\Istab/s$ and reduced the largest coefficient by moving in the tangent space
+and correcting with Newton's method.  Finally the coefficients were refined with 60 or more digits, or with 32 digits in some cases.  At solutions with $q=8$ the Jacobian
+is often singular, for a reason explained in the proof of Theorem~\ref{thm:existence}, and Newton's method converges only linearly unless the system is modified as described there.
+
+\subsection{Methods}
+Table~\ref{tab:methods} lists one method for each triple $(s,p,q)$.  Since the solutions form families, a choice is necessary; we selected methods with a large value of $\Istab/s$ and moderate
+coefficients.  The values of $\Istab/s$ are not maximal.  For PEP(6,2,7), PEP(7,2,7) and PEP(8,4,7), for instance, we also found methods with $\Istab/s=\val{alt:istab:PEP(6,2,7)}$, $\val{alt:istab:PEP(7,2,7)}$ and
+$\val{alt:istab:PEP(8,4,7)}$, whose largest coefficients are $\val{alt:coef:PEP(6,2,7)}$, $\val{alt:coef:PEP(7,2,7)}$ and $\val{alt:coef:PEP(8,4,7)}$; the last one is the second PEP(8,4,7) method in Table~\ref{tab:certificates}.  The column ``residual'' contains the
+largest defect of all conditions for classical order $p$ and PEP order $q$, evaluated with 80 digits from the stored coefficients.  The orders are exactly those given in the table as far as we can test: some condition of classical order $p+1$ is violated in all cases, and for the methods with $q=7$ the largest defect in the
+conditions for PEP order $8$ lies between $\val{order+1:PEP(6,2,7)}$ and $\val{order+1:PEP(8,5,7)}$.
+
+\begin{table}[t]
+\centering\footnotesize
+\caption{Methods found in this work.  $d$ is the coefficient in \eqref{eq:amplification}.  The last column states how the existence of an exact method has been proved:
+``Lean'' by Theorem~\ref{thm:leancert} for a method that agrees with the listed one to the accuracy of its coefficients (the methods with $p=2$ and $s\le8$ are also covered by Theorem~\ref{thm:existence}); ``interval'' by Theorem~\ref{thm:existence}; ``(Lean)'' by
+Theorem~\ref{thm:leancert} for another method with the same $(s,p,q)$; ``--'' means that there is only the numerical evidence of the column ``residual''.  Structure: $C(2)$ is understood
+without the stages $2$ (and $3$) of weight zero.}\label{tab:methods}
+\input{tables/methods}
+\end{table}
+
+As a second, independent test, all $\val{methods}$ tableaux were analysed with the Julia package BSeries.jl \cite{KetchesonRanocha23}.  It computes the modified equation of a Runge--Kutta method and a basis of the
+energy-preserving combinations of trees.  In 256-bit arithmetic the distance of the modified equations from this space, up to order $q$, was at most
+$\val{jl:ep}$, and the defect of the classical conditions at most $\val{jl:cl}$.
+
+The minimal numbers of stages that we found are $6$ for $p=2$ and $8$ for $3\le p\le6$ if $q=7$, and $8$ for $p=2$, $10$ for $p=4,5$ and $11$ for $p=6,7$ if $q=8$.  For $p\ge3$ and $q=7$, and for $p=4,5$ and
+$q=8$, one stage is saved compared with the best classical methods of order $q$; for $p=2$ three stages are saved.  Eleven stages for $q=8$ are also
+sufficient for classical order eight, so PEP(11,6,8) and PEP(11,7,8) are listed only for completeness.  PEP(11,6,8) has $d>0$ and therefore $\Istab=0$.
+
+The new methods have small coefficients.  No coefficient in Table~\ref{tab:methods} exceeds $\val{coef:PEP(11,4,8)}$ in absolute value, and in most rows the maximum is below $1.5$, while it is at least $\val{baselines:coefmin}$ in the $\val{baselines:distinct}$ classical methods of order $7$ and $8$ with which we
+compared (Figure~\ref{fig:cfl}(b)).
+
+\subsection{Existence of exact methods}
+A small residual does not prove that an exact solution exists, as Section~\ref{sec:limit} shows.  We use the following classical criterion of Krawczyk \cite{Krawczyk69,Rump10}.
+
+\begin{theorem}\label{thm:krawczyk}
+Let $F:\R^n\to\R^n$, $z\in\R^n$, $\delta>0$ and $B=\{x:\ \|x-z\|_\infty\le\delta\}$.  Let $Y\in\R^{n\times n}$, $\kappa<1$ and $\rho_1,\dots,\rho_n\le\kappa$ be such that for all
+$x,x'\in B$ there is a matrix $S$ with
+\begin{equation}\label{eq:slope}
+  F(x)-F(x')=S(x-x'),\qquad \sum_{k=1}^n|(I-YS)_{ik}|\le\rho_i,\quad i=1,\dots,n .
+\end{equation}
+If
+\begin{equation}\label{eq:kraw}
+  |(YF(z))_i|+\rho_i\,\delta\le\delta,\qquad i=1,\dots,n,
+\end{equation}
+then $F$ has exactly one zero in $B$.
+\end{theorem}
+\begin{proof}
+Let $\Phi(x)=x-YF(x)$.  By \eqref{eq:slope}, $\Phi(x)-\Phi(x')=(I-YS)(x-x')$, so $|(\Phi(x)-\Phi(x'))_i|\le\rho_i\|x-x'\|_\infty$ and $\Phi$ is a contraction on $B$ with constant $\kappa$.  For
+$x\in B$ we have $\Phi(x)-z=(\Phi(x)-\Phi(z))-YF(z)$, and \eqref{eq:kraw} gives $\|\Phi(x)-z\|_\infty\le\delta$.  So $\Phi$ maps the closed ball $B$ into itself and has a unique fixed point $x^*$ by Banach's
+theorem.  Then $YF(x^*)=0$.  Since the norm of $I-YS$ is smaller than one, $YS$ is invertible, hence $Y$ is invertible and $F(x^*)=0$.  Conversely, every zero is a fixed point.
+(\lean{krawczyk})
+\end{proof}
+
+If $F$ is continuously differentiable, one can take $S=\int_0^1F'(x'+t(x-x'))\,dt$, and an interval evaluation of $F'$ on $B$ encloses all these matrices.  The matrix $Y$ is an approximate inverse
+of $F'(z)$ and need not be exact.  All inequalities can be verified with outward rounding.
+
+\begin{theorem}\label{thm:existence}
+There exist methods PEP(6,2,7), PEP(7,2,7), PEP(8,2,8) and PEP(9,2,8).  They satisfy \eqref{eq:pair} and differ from the methods of Table~\ref{tab:methods} by at most $\val{iv:distance:max}$ in
+every coefficient.
+\end{theorem}
+\begin{proof}
+We use the parametrisation of Theorem~\ref{thm:param} with \eqref{eq:B} for $k\le\min(s,q)$.  By Corollary~\ref{cor:pair} it remains to solve $b^Tc^{k-1}=1/k$ for $s<k\le q$ and $E(T)=0$ for the trees in
+(b).  These are $n=\val{iv:n:PEP(6,2,7)}$, $\val{iv:n:PEP(7,2,7)}$, $\val{iv:n:PEP(8,2,8)}$ and $\val{iv:n:PEP(9,2,8)}$ equations for $7$, $11$, $16$ and $23$ parameters.  We fix all but $n$ of the parameters at
+decimal numbers close to those of the numerical solution and apply Theorem~\ref{thm:krawczyk} to the remaining square system with
+$\delta=\val{iv:radius}$.
+
+For PEP(8,2,8) this does not work directly, because the Jacobian is singular at every solution.  The reason is the following.  By \eqref{eq:pair} the vectors $\varphi(\tau)$ with $|\tau|\le5$ are spanned by
+$\one,c,c^2,c^3,c^4,Ac^2,Ac^3,c\cdot Ac^2$ and $A^2c^2$.  Except for $\one$ they have a vanishing first component.  If $s=8$, these eight vectors lie in a space of dimension seven, so there is a
+combination $r\neq0$ of trees with $2\le|\tau|\le5$ and $\varphi(r)=0$.  By Theorem~\ref{thm:product}
+\begin{equation}\label{eq:square}
+  E(r\mg r)=\pi(r)^2 .
+\end{equation}
+The trees in $r\mg r$ have at most nine vertices.  By \eqref{eq:pendant} the left-hand side is a combination of the $E(T)$ for the trees in (b) and for stars and superfluous trees, which vanish.  One combination of the equations is
+therefore a square, and its derivative vanishes at every solution.  We replace one equation $E(T^*)=0$ by $\pi(r)=0$.  A zero of the new system satisfies $E(r\mg r)=0$ by \eqref{eq:square}, and if $T^*$ occurs in the
+reduced form of $r\mg r$ with a nonzero coefficient, then $E(T^*)=0$ follows.  The interval evaluation confirms that the enclosure of this coefficient does not contain zero.
+
+The inequalities \eqref{eq:slope} and \eqref{eq:kraw} were verified in interval arithmetic with 260 bits and outward rounding, with derivatives computed by forward differentiation.  The largest value of $\kappa$ is
+$\val{iv:kappa:max}$.  The enclosures of $b_s$ and $c_2$ on the box do not contain zero.  The stated distance is an upper bound for the difference between the box and the stored coefficients.  By
+Proposition~\ref{prop:order2} the classical order is $2$.  For the two methods with $q=7$ there is a tree with nine vertices for which the enclosure of $E(T)$ does not contain zero, so their PEP order is exactly $7$.
+\end{proof}
+
+For $\val{lean:certs}$ methods across $\val{lean:classes}$ classes $(s,p,q)$, including the minimal-stage methods with $p=2$, PEP(8,3,7), PEP(10,4,8) and PEP(10,5,8), the existence proof was carried out completely inside Lean.
+
+\begin{theorem}\label{thm:leancert}
+For each row of Table~\ref{tab:certificates} there is an explicit Runge--Kutta method with real coefficients that has exactly classical order $p$ and has PEP order at least $q$.  Its coefficients differ by at most $2^{-124}\approx5\cdot10^{-38}$ from the rational numbers in the corresponding certificate.  For $q=7$ the PEP order is exactly $7$, and for the three methods with $p=2$ the assumption \eqref{eq:pair} holds with $c_2\neq0$.
+\end{theorem}
+\begin{proof}
+All certificates reduce the conditions to a square polynomial system and verify the hypotheses of Theorem~\ref{thm:krawczyk} over the integers: every number is a multiple of $2^{-128}$, and the equations are made homogeneous in the scaling factor, so there is no rounding and bounds for the slopes are propagated together with the values.  The evaluation is carried out by the kernel of Lean, and the conditions for order $p+1$, and for PEP order $8$ if $q=7$, are shown to be violated on the whole box.
+
+Two certificate formats are used.  For the $\val{lean:certs:krawczyk}$ methods in the class $C(2)$, $D(1)$ with $b_2=0$ where the reduced conditions have full Jacobian rank (the methods with $s=8,9$ and $p\ge4$ for $q=7$, and the two twelve-stage methods for $q=8$), relations like \eqref{eq:w2} reduce the order conditions to $18$, $19$ or $20$ equations (including $b^T\one=1$) for $q=7$ and $p=4$, $5$ or $6$, and to $38$, $39$ or $40$ equations for $q=8$ (fewer when $C(3)$ also holds).  The rational dependence of all remaining conditions on these is verified in exact arithmetic, and soundness is proved from the definitions (\lean{KrawczykCert.sound}).
+
+For the remaining $\val{lean:certs:rel}$ methods, the order conditions are dependent on the tableau or lack $C(2)$ and $D(1)$: the three methods with $p=2$ satisfying \eqref{eq:pair}, the unstructured PEP(8,3,7) method with one exact stage relation of order four, and the rank-deficient ten- and eleven-stage methods of PEP order $8$.  Here the linear relations between the stage functions are added as equations and their coefficients as unknowns, while the dependent free-tree conditions are omitted and recovered by a verified derivation from Theorem~\ref{thm:product} (\lean{IsExactRel.mul}, \lean{IsRel.mul}).  One redundant component of each exact relation is omitted as well.  The augmented system is square and nonsingular, and soundness is proved by \lean{RelCert.sound\_deformed} for $p=2$, \lean{RelCert.sound} for PEP(8,3,7), and \lean{RelCert.sound\_class} for the ten- and eleven-stage methods of PEP order $8$ (which also impose $C(2)$, $D(1)$, $b_2=b_3=0$ and $a_{i2}=0$ for $i\ge4$).
+\end{proof}
+
+\begin{table}[t]
+\centering\footnotesize
+\caption{Methods whose existence is proved in Lean.  For the $\val{lean:certs:rel}$ certificates that use stage relations (the methods with $p\le3$ and those with $s=10,11$), ``unknowns'' includes the coefficients of the relations.  ``Distance'' is the largest difference between a coefficient of the certificate and the method in Table~\ref{tab:methods}, if both belong to the same method.}\label{tab:certificates}
+\input{tables/certificates}
+\end{table}
+
+We state precisely what has been formalised.  In Lean, PEP order $q$ is defined through the modified equation, as in \cite{BKR25}: the terms of order $2,\dots,q$ of the modified vector field lie in the space of energy-preserving combinations of
+trees.  That this is equivalent to $H(y_1)=H(y_0)+\order(h^{q+1})$ for all Hamiltonian systems is a result about B-series \cite{CMOQ10,CHV10,FHP04} that has not been formalised; for the reader of this paper it is contained in Theorem~\ref{thm:free} together with the equivalence
+mentioned after it.  The formal library comprises $\val{lean:decls}$ declarations ($\val{lean:theorems}$ theorems in $\val{lean:modules}$ modules); an audit in Lean checks that there are no unproved assumptions (\lean{sorry}), no compiled evaluation (\lean{native\_decide}), and no axioms beyond the three standard axioms of Lean.  Theorem~\ref{thm:existence}, on the other hand,
+relies on the interval arithmetic of a program library (and covers PEP(9,2,8), which has no Lean certificate, in addition to the three smaller methods with $p=2$).
+
+\subsection{What is not proved}\label{sec:open}
+For the four classes marked ``--'' in Table~\ref{tab:methods}, namely PEP(8,6,7), PEP(11,5,8), PEP(11,6,8) and PEP(11,7,8), we have no existence proof.  The evidence is a residual between $10^{-71}$ and $10^{-32}$ together with moderate coefficients, in contrast to the
+situation of Section~\ref{sec:limit}.  In particular, none of our PEP(8,6,7) methods satisfies $D(1)$ or \eqref{eq:pair}, so none of the verified reductions in Lean applies to it.  For the five classes marked ``(Lean)'' in Table~\ref{tab:methods}, namely PEP(8,4,7), PEP(9,5,7), PEP(10,4,8), PEP(10,5,8) and PEP(11,4,8), Theorem~\ref{thm:leancert} proves the existence of an exact method of the stated orders, but for a different tableau than the one selected in Table~\ref{tab:methods}.  For PEP(10,4,8) and PEP(10,5,8), the two certificates named \texttt{algebra} certify stored tableaux that satisfy $a_{i2}=0$ for $i\ge4$ directly, whereas the other two certify members of the corresponding $a_{i2}=0$ ($i\ge4$) gauge; that gauge transformation itself is not formalised in Lean.  Stability intervals $\Istab/s$ and coefficient sizes are properties of the numerical tableaux and are not formalised in Lean.
+
+We have no lower bounds for the number of stages.  We did not find PEP(7,3,7), PEP(7,4,7) or PEP(9,4,8), and the parameter counts within the classes considered here are negative.  For $s=q=7$ with $C(2)$ and $D(1)$,
+$\val{nogo:starts}$ starting values gave no residual below $\val{nogo:best}$.  This is numerical evidence and not a proof that such methods do not exist.  By Theorem~\ref{thm:c2forces}, a PEP(7,3,7) method that satisfies $C(2)$ at stages $3,\dots,7$ and has distinct
+nodes and $c_2\ne1$ must also satisfy $D(1)$, but methods without $C(2)$, or with repeated nodes, are not covered.
+
+% =====================================================================================================================
+\section{Numerical tests}\label{sec:tests}
+
+We compare the methods of Table~\ref{tab:methods} with the classical fourth-order method RK(4,4), with PEP(6,3,6) and PEP(7,4,6) from \cite{BKR25}, and with classical methods of order seven and eight: a nine-stage method of order $7$ by Butcher based on the Lobatto nodes, the seventh-order method of the pair Verner~7(6) and the eighth-order method of the pair Verner~8(7) \cite{Verner10}, the eleven-stage method of Cooper and Verner \cite{CooperVerner72}, and the eighth-order method of DOP853
+\cite{HNW93}.  The coefficients of the classical methods were taken from the collection in DifferentialEquations.jl \cite{RackauckasNie17} and, for DOP853, from \cite{HNW93}.  All methods are used with constant step size.  As in \cite{BKR25} we take
+\[
+  h=s\,h_0,
+\]
+so that all methods need the same number of evaluations of $f$ for the same $h_0$.  Unless stated otherwise, the computations are in double precision.
+
+\subsection{Convergence}
+The first problem is a nonseparable system with two degrees of freedom,
+\begin{equation}\label{eq:nonsep}
+  H=\tfrac12\bigl(q_1^2+q_2^2+p_1^2+p_2^2\bigr)+\tfrac14(q_1p_2-q_2p_1)^2+\tfrac13q_1^2p_1+\tfrac15q_1q_2p_2+\tfrac12\sin(q_1p_1+q_2),
+\end{equation}
+with initial values $(q_1,q_2,p_1,p_2)=(0.6,-0.4,0.5,0.3)$.  It is neither separable nor polynomial, so that no elementary Hamiltonian is expected to vanish for structural reasons.
+
+\begin{table}[t]
+\centering\footnotesize
+\caption{Errors at $T=2$ for \eqref{eq:nonsep}, computed with 50 digits, and experimental orders of convergence (EOC).}\label{tab:convergence}
+\input{tables/convergence_a}
+
+\medskip
+\input{tables/convergence_b}
+\end{table}
+
+Table~\ref{tab:convergence} shows the errors at $T=2$, computed with 50 digits; the error of the reference solution is about $\val{conv:ref}$.  The solution converges with order $p$ in all cases.  The energy error of PEP(6,2,7), PEP(8,4,7) and
+PEP(8,2,8) converges with order $q$.  For PEP(10,4,8) the rates are irregular, because the energy error at $T=2$ is a sum of contributions of different sign that nearly cancel.  On the interval $[0,1]$, halving the step from $1/16$ to $1/128$ gives the rates \val{jl:eoc:PEP(10,4,8)}
+for this method, in an independent implementation with OrdinaryDiffEq.jl \cite{RackauckasNie17}.
+
+\subsection{Errors at a given cost}
+Figure~\ref{fig:nonsep} shows the errors for \eqref{eq:nonsep} at $T=50$ against the number of evaluations of $f$.  Figure~\ref{fig:hhbbm} shows the energy error for two further problems.  The H\'enon--Heiles system \cite{HenonHeiles64}
+\[
+  H=\tfrac12\bigl(p_x^2+p_y^2+x^2+y^2\bigr)+x^2y-\tfrac13y^3,\qquad (x,y,p_x,p_y)=(0.1,-0.5,0,0),
+\]
+is integrated to $T=200$; the initial values are those of \cite{QM08,BKR25}.  The initial energy is exactly the critical value $\frac16$, for which the equipotential line is a triangle.  The motion is chaotic at this energy, and an energy error of the wrong sign
+permits the numerical solution to leave the triangle.  The third problem is the Benjamin--Bona--Mahony (BBM) equation \cite{BBM72}
+\[
+  u_t+u_x+uu_x-u_{xxt}=0,\qquad u(x,0)=\frac{3(c-1)}{\cosh^2(Kx)},\quad K=\tfrac12\sqrt{1-1/c},\quad c=1.2,
+\]
+on $[-90,90]$ with periodic boundary conditions.  As in \cite{BKR25} we use the Fourier collocation method in the form $u_t=-(I-D_2)^{-1}D_1(u+\frac12u^2)$, here with $128$ points, which conserves the discrete
+energy $\int(\frac12u^2+\frac16u^3)\,dx$, and integrate to $T=40$.  Table~\ref{tab:errors} contains the numbers for one step size and a larger set of methods.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig1_work_precision_nonsep4d}
+\caption{Nonseparable system \eqref{eq:nonsep}, $T=50$: errors against the number of evaluations of $f$.  Classical methods are drawn in grey with broken lines.}\label{fig:nonsep}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig2_work_precision_hh_bbm}
+\caption{Energy error against the number of evaluations of $f$.  Missing points in (a) at $1200$ evaluations: the solution became unbounded.}\label{fig:hhbbm}
+\end{figure}
+
+\begin{table}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\caption{Errors at the final time for a fixed number of evaluations of $f$.  For the BBM equation $\val{bbm:s:Vern8:960}$ is the error of the space discretisation.}\label{tab:errors}
+\input{tables/errors}
+\end{table}
+
+PEP(6,2,7) has the smallest energy error of all methods in Table~\ref{tab:errors} for the first three problems.  In the nonseparable problem with $6400$ evaluations it is $\val{ns:e:PEP(6,2,7):6400}$, compared with $\val{ns:e:Vern8:6400}$ for Verner~8(7) and $\val{ns:e:PEP(6,3,6):6400}$ for PEP(6,3,6).  This holds
+for all numbers of evaluations in Figure~\ref{fig:hhbbm}(a) and, until rounding errors dominate, in Figure~\ref{fig:nonsep}(a).  An exception is the BBM equation with the largest step size, where Verner~8(7) is better ($\val{bbm:e:Vern8:240}$ compared with $\val{bbm:e:PEP(6,2,7):240}$ at $240$ evaluations).
+
+The errors of the solution give a different picture.  The methods with $p=2$ have large errors, for example $\val{ns:s:PEP(6,2,7):6400}$ for PEP(6,2,7) compared with $\val{ns:s:RK(4,4):6400}$ for RK(4,4) and $\val{ns:s:Vern8:6400}$ for Verner~8(7) in the nonseparable problem.  The error is mostly a phase
+error along the level set of the energy, but it is there, and for an accurate solution these methods should not be used.  Conversely, PEP order $q>p$ cannot be seen in the solution error over such time intervals.
+
+For $p\ge4$ the energy errors are not noticeably smaller than those of the best classical methods of order seven and eight at the same cost.  PEP(11,4,8) is close to Verner~8(7) for the nonseparable problem
+($\val{ns:e:PEP(11,4,8):6400}$ and $\val{ns:e:Vern8:6400}$) but not for the H\'enon--Heiles system ($\val{hh:e:PEP(11,4,8):4800}$ and $\val{hh:e:Vern8:4800}$); PEP(8,4,7) has larger energy errors than Verner~7(6) in all three problems of Table~\ref{tab:errors}.  The smaller number of
+stages is compensated by larger error constants.  Compared with the earlier methods PEP(6,3,6) and PEP(7,4,6), the energy errors of PEP(8,4,7) and PEP(10,4,8) are smaller by factors between about $7$ and $1500$ in Table~\ref{tab:errors}.
+
+In the H\'enon--Heiles problem with $1200$ evaluations, that is, $h=s/6$, the numerical solution leaves the triangle and becomes unbounded for PEP(6,3,6), PEP(8,5,7), PEP(9,4,7), PEP(10,5,8), PEP(11,4,8), Butcher's method of order $7$ and the method of Cooper and Verner.  For the other step sizes this
+did not happen.  The solution errors at $T=200$ are of size one for all methods and all step sizes because of the chaotic motion, so we do not show them.
+
+\subsection{Long time intervals}
+Figure~\ref{fig:long} shows the growth of the energy error for \eqref{eq:nonsep} up to $T=500$ and for the H\'enon--Heiles system up to $T=1000$.  We plot
+\[
+  \max_{t_n\le t}|H(y_n)-H(y_0)|,
+\]
+because the error itself oscillates and changes its sign.  With $h_0=\frac1{32}$ and $h_0=\frac1{12}$ the steps are large, between $\frac18$ and $1.08$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig4_long_time_drift}
+\caption{Largest energy error up to time $t$ with equal cost for all methods.  The grey lines have slope one.}\label{fig:long}
+\end{figure}
+
+The error grows approximately linearly for all methods; the exponents fitted to the curves lie between $\val{grow:nonsep_4d:min}$ and $\val{grow:nonsep_4d:max}$ in (a) and between $\val{grow:henon_heiles:min}$ and $\val{grow:henon_heiles:max}$ in (b).  This is what one expects from a sum of local errors
+of size $\order(h^{q+1})$ without cancellation:  PEP methods reduce the rate of the drift, but they do not remove it.  At the end of the interval the largest error of PEP(6,2,7) is $\val{long:nonsep_4d:PEP(6,2,7)}$ in (a) and $\val{long:henon_heiles:PEP(6,2,7)}$ in (b), compared with
+$\val{long:nonsep_4d:Vern8}$ and $\val{long:henon_heiles:Vern8}$ for Verner~8(7).  PEP(11,4,8) is comparable to Verner~8(7), and PEP(8,4,7) and PEP(10,4,8) are comparable to Verner~7(6) and DOP853, or somewhat worse.
+
+A slow energy drift also influences the global error.  For periodic orbits and relative equilibria the solution error of energy-preserving methods grows only linearly in time, whereas it grows quadratically for general methods \cite{DuranSanzSerna98}.  A method of
+PEP order $q$ follows the linear growth as long as $t\,h^{q}\ll h^p$.
+
+\subsection{Step size limits for a wave equation}
+To test the stability on nonlinear waves we consider
+\[
+  u_t=-(1-\tfrac1{20}\partial_{xx})^{-1}\partial_x\bigl(u+\tfrac14u^2\bigr),\qquad u(x,0)=\tfrac12\exp\bigl(-\tfrac12(x-10)^2\bigr),
+\]
+on $[0,20]$ with periodic boundary conditions and $64$ Fourier modes, up to $T=20$.  The linear part has the spectral radius $\val{wave:rho}$ and imaginary eigenvalues.  By bisection we determined the largest $h$ for which $|u|$ stays below $5$.  Figure~\ref{fig:cfl}(a) shows
+$h_{\max}/s$, the largest time step per evaluation of $f$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig3_cfl_and_cleanliness}
+\caption{(a) Largest stable step size per stage for the dispersive wave equation.  (b) Imaginary stability boundary per stage and largest coefficient of the methods in Table~\ref{tab:methods} and of
+$\val{baselines:distinct}$ classical methods of order $7$ and $8$.}\label{fig:cfl}
+\end{figure}
+
+RK(4,4) allows the largest step per stage.  Among the methods of high order, PEP(7,2,7) with $\val{wave:PEP(7,2,7)}$, PEP(11,4,8) with $\val{wave:PEP(11,4,8)}$ and PEP(8,3,7) with $\val{wave:PEP(8,3,7)}$ allow larger steps than DOP853 with $\val{wave:DOP853}$ and Verner~8(7) with $\val{wave:Vern8}$.  These are the three
+methods with the largest $\Istab/s$ in Table~\ref{tab:methods}; PEP(10,5,8), whose $\Istab/s$ is less than half as large, does not have this advantage.  The limits agree only roughly with $\Istab$ divided by the spectral radius.  For PEP(6,2,7) the observed limit is larger than this quotient, since
+$|R(iy)|$ exceeds $1$ only slightly beyond $\Istab$ and the instability does not develop before $T=20$.  The same holds for the classical methods with $\Istab=0$ in Figure~\ref{fig:cfl}(b).
+
+\subsection{A noncanonical system}
+The theory of PEP order assumes that $J$ is constant.  The Lotka--Volterra system
+\[
+  \dot u_1=u_1(1-u_2),\qquad \dot u_2=u_2(u_1-1),\qquad u(0)=(1,2)^T,
+\]
+conserves $u_1+u_2-\log u_1-\log u_2$ but has a structure matrix that depends on $u$.  Lemma~\ref{lem:shift} fails, and it was already observed in \cite{BKR25} that the invariant then converges only with the classical order.  The last column of Table~\ref{tab:errors} confirms this for $T=200$: the methods with
+$p=2$ have the largest errors, up to $\val{lv:PEP(8,2,8)}$, and DOP853 has the smallest one, $\val{lv:DOP853}$.  In \cite{BKR25} a higher PEP order was nevertheless found to be of some benefit for this problem in comparisons among methods of low order.  Compared with classical methods
+of order seven and eight we see no advantage.
+
+% =====================================================================================================================
+\section{Conclusions}
+
+The conditions for PEP order $q$ are linear combinations of products of elementary weights, one for each free tree that is not superfluous.  Theorem~\ref{thm:product} describes how relations among the stages act on them.  It explains why $C(2)$ and
+$D(1)$ are useful only together, why one of them implies the other for few stages, and why explicit methods with $C(2)$ need invisible stages.  Giving up classical order three permits a relation that holds at all stages.  The
+corresponding assumption \eqref{eq:pair} contains the known PEP methods of order two and extends them to $q=7$ with six and $q=8$ with eight stages.
+
+Which method should be used?  If only the energy matters, for a canonical Hamiltonian system, PEP(6,2,7) was the most efficient method in nearly all of our tests.  At the costs of Table~\ref{tab:errors} its energy error was smaller than that of the best classical method by a factor
+between $4$ and $11$.  If the solution matters as well, the methods with $p=4,5$ are a compromise, but in our tests they had no clear advantage over
+good classical methods of order seven or eight.  Their error constants have not been optimised.  In the class of Section~\ref{sec:order4} there are free parameters that could be used for this purpose, and we consider this the most promising
+practical question.
+
+On the theoretical side the main open problem is to find lower bounds for the number of stages.  Is there a PEP(7,3,7) or a PEP(9,4,8) method?  Theorems~\ref{thm:onestage}--\ref{thm:positive} restrict the possible structure, but they do not exclude such methods, and Section~\ref{sec:limit} shows that arguments based on the size of residuals cannot decide the
+question.  The two-derivative methods found there are of interest themselves if the product $f'(y)f(y)$ is available at low cost.
+
+\section*{Acknowledgements}
+This work was produced almost entirely by autonomous AI agents powered by large language models (Anthropic Claude,
+Google Gemini and OpenAI GPT), orchestrated by the author across solver implementation, algebraic derivations, Lean~4
+formalisation, independent Julia verification and manuscript drafting.  Rather than relying on unverified AI output,
+the workflow enforces machine-checked verification: self-contained proofs in this paper, 18 exact real-existence
+certificates checked by the Lean~4 kernel without unproved assumptions or compiled evaluation, independent 80-digit
+numerical verification and 256-bit cross-checks with BSeries.jl.  The author takes responsibility for orchestrating,
+publishing and maintaining the repository and welcomes independent expert scrutiny of the mathematical statements and
+formalisation.
+
+\section*{Data availability}
+The coefficients of all methods of Table~\ref{tab:methods} with at least 32 digits, the programs that produce the figures
+and tables of this paper, the interval verification of Theorem~\ref{thm:existence}, the Julia cross-checks and the Lean~4
+formalisation are publicly available at \url{https://github.com/iancuuandrei/pep-rk-order7-8}.
+
+\appendix
+% =====================================================================================================================
+\section{The remaining equations for \texorpdfstring{$q\le8$}{q <= 8}}\label{app:equations}
+
+Table~\ref{tab:surviving} contains the free trees of Corollary~\ref{cor:pair}(b) and the equations $E(T)=0$, simplified with \eqref{eq:B}.  The first two are needed for $q=6$, the first five for $q=7$ and all fourteen for $q=8$.  The
+drawings show one choice of the root.  The equations hold for every method with \eqref{eq:B}, without any simplifying assumption.  As an example we derive the first one.  The root $x$ has three leaves and a neighbour $y$ with two leaves.  With $v_0=x$, the vertex $x$
+contributes $u(\leaf)^3u([\leaf,\leaf])=\frac13$, each of its three leaves $-u([\leaf,\leaf,[\leaf,\leaf]])=-b^T(c^2\cdot Ac^2)$, the vertex $y$ contributes $-u([\leaf^3])=-\frac14$, and each leaf of $y$ contributes
+$+u([\leaf,[\leaf^3]])=b^T(c\cdot Ac^3)$.
+
+\begin{table}[ht]
+\centering\footnotesize
+\caption{Trees and equations of Corollary~\ref{cor:pair}(b).}\label{tab:surviving}
+\input{tables/surviving}
+\end{table}
+
+\section{Coefficients}\label{app:coefficients}
+
+Tables~\ref{tab:627}--\ref{tab:1148} contain the nonzero coefficients of six methods, rounded to 25 significant digits.  With the rounded coefficients all order conditions are satisfied to better than $10^{-20}$.  The nodes $c_i$ are the row sums of $A$ and are
+listed for convenience.
+
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{PEP(6,2,7): $\Istab=\val{ISTAB:PEP(6,2,7)}$.}\label{tab:627}
+\input{tables/butcher_6_2_7}
+\end{table}
+
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{PEP(8,4,7): $\Istab=\val{ISTAB:PEP(8,4,7)}$.}\label{tab:847}
+\input{tables/butcher_8_4_7}
+\end{table}
+
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{PEP(8,5,7): $\Istab=\val{ISTAB:PEP(8,5,7)}$.  The nodes $c_2$ and $c_3$ lie outside $[0,1]$.}\label{tab:857}
+\input{tables/butcher_8_5_7}
+\end{table}
+
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{PEP(8,2,8): $\Istab=\val{ISTAB:PEP(8,2,8)}$.}\label{tab:828}
+\input{tables/butcher_8_2_8}
+\end{table}
+
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{PEP(10,4,8): $\Istab=\val{ISTAB:PEP(10,4,8)}$.}\label{tab:1048}
+\input{tables/butcher_10_4_8}
+\end{table}
+
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{PEP(11,4,8): $\Istab=\val{ISTAB:PEP(11,4,8)}$.}\label{tab:1148}
+\input{tables/butcher_11_4_8}
+\end{table}
+
+\clearpage
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}

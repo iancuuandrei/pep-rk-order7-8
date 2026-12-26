@@ -1,0 +1,2 @@
+# Preserve exact byte-for-byte contents of SHA-256-locked referee files across Windows, Linux, and macOS
+referee/** -text

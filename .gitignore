@@ -1,0 +1,82 @@
+# Virtual environments & Python caches
+.venv/
+.venv_cuda/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Lean 4 build cache (3.5 GB; run `lake exe cache get && lake build` in lean_proofs/)
+lean_proofs/.lake/
+
+# Paper build tools, temporary TeX files, and external reference paper
+paper/.tools/
+paper/_reference_orig_2407_15365.tex
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.log
+paper/*.out
+paper/*.toc
+paper/*.fls
+paper/*.fdb_latexmk
+
+# Solver build directories, binaries, pools, and raw logs
+solvers/rust_pep/target/
+solvers/rust_pep/logs/
+solvers/cpp_pep/build/
+solvers/cpp_pep/pool/
+solvers/cpp_pep/logs/
+solvers/homotopy/logs/
+solvers/homotopy/pools/
+solvers/homotopy/*.dll
+solvers/homotopy/*.so
+solvers/algebra/logs/
+solvers/algebra/tmp/
+solvers/algebra/*.exe
+
+# Bulk raw candidate dumps (~110 MB, 11,600+ files; full archive attached to GitHub Release v1.0.0);
+# retain the 18 Lean certificate sources, key Rust report hits/near-misses, and C++ index/near-miss tables directly in Git
+results/raw/*
+!results/raw/algebra/
+!results/raw/cpp_pep/
+!results/raw/homotopy/
+!results/raw/rust_pep/
+results/raw/algebra/*
+results/raw/cpp_pep/*
+results/raw/homotopy/*
+results/raw/rust_pep/*
+!results/raw/rust_pep/g1_8_4_7_c2d1_000001_hit.json
+!results/raw/homotopy/PEP_8_4_7_multistart_D1C2_manifold_opt_f4ecbc598f.json
+!results/raw/cpp_pep/PEP_8_5_7_cpp_60ab672648.json
+!results/raw/homotopy/PEP_8_5_7_multistart_D1C2_manifold_opt_4a1ff9efff.json
+!results/raw/rust_pep/fine94_9_4_7_c2d1_000029_hit.json
+!results/raw/rust_pep/g1_9_5_7_c2d1_000004_hit.json
+!results/raw/algebra/PEP_9_6_7_C2D1_family_f4dd3c7f27.json
+!results/raw/rust_pep/cont124_12_4_8_c2d1_000000_hit.json
+!results/raw/rust_pep/g1_12_4_8_c3d1_000021_hit.json
+!results/raw/homotopy/PEP_6_2_7_free_multistart_manifold_opt_4c491ff23e.json
+!results/raw/homotopy/PEP_7_2_7_free_multistart_manifold_opt_1ed4de86bd.json
+!results/raw/homotopy/PEP_8_2_8_lift_deflated_manifold_opt_a766a8d9e7.json
+!results/raw/homotopy/PEP_8_3_7_free_lift_deflated_manifold_opt_085892627b.json
+!results/raw/homotopy/PEP_10_4_8_lift_deflated_manifold_opt_14894cd814.json
+!results/raw/algebra/PEP_10_4_8_C2D1_kernel3_walk_from_rust_3d45d85805.json
+!results/raw/cpp_pep/PEP_10_5_8_cpp_fc40be4051.json
+!results/raw/algebra/PEP_10_5_8_C2D1_kernel3_walk_from_rust_7e5b31ea81.json
+!results/raw/rust_pep/sweep114_11_4_8_c2d1_000014_hit.json
+!results/raw/rust_pep/cont83_8_3_7_free_000000_hit.json
+!results/raw/rust_pep/fine84_8_4_7_c2d1_000069_hit.json
+!results/raw/rust_pep/cont95_9_5_7_c2d1_000081_hit.json
+!results/raw/rust_pep/final104_10_4_8_c2d1_000000_hit.json
+!results/raw/rust_pep/final105_10_5_8_c2d1_000009_hit.json
+!results/raw/rust_pep/long737_7_3_7_free_000013_hit.json
+!results/raw/rust_pep/long747_7_4_7_free_000000_hit.json
+!results/raw/rust_pep/final948_9_4_8_c2d1_000000_hit.json
+!results/raw/cpp_pep/index.tsv
+!results/raw/cpp_pep/relabelled.tsv
+!results/raw/cpp_pep/near_misses.jsonl
+!results/raw/cpp_pep/referee_checks.jsonl
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.tmp

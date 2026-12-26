@@ -1,0 +1,136 @@
+clean build of the project (Mathlib from its cache), LEAN_NUM_THREADS=2, started 2026-12-26 07:47:30
+✔ [56/78] Built PepRK.Tree (4.1s)
+✔ [61/78] Built PepRK.EPCert (5.8s)
+✔ [324/356] Built PepRK.Table (24s)
+✔ [333/362] Built PepRK.TableSync (4.6s)
+✔ [762/776] Built PepRK.TableCheck (54s)
+✔ [1860/1874] Built PepRK.ModEqCheck (102s)
+✔ [6681/6773] Built PepRK.Normal (6.8s)
+✔ [6683/6773] Built PepRK.Contraction (220s)
+✔ [6685/6773] Built PepRK.Arith (4.2s)
+✔ [6687/6773] Built PepRK.Basic (219s)
+✔ [6689/6773] Built PepRK.RootedTrees (27s)
+✔ [6691/6773] Built PepRK.Theorems (16s)
+✔ [6693/6773] Built PepRK.Reduction (24s)
+✔ [6695/6773] Built PepRK.FreeTree (15s)
+✔ [6696/6773] Built PepRK.Eval (20s)
+✔ [6699/6773] Built PepRK.Poly (16s)
+✔ [6700/6773] Built PepRK.Calibration (20s)
+✔ [6703/6773] Built PepRK.RelData (25s)
+✔ [6705/6773] Built PepRK.Bridge (14s)
+✔ [6707/6773] Built PepRK.Collapse (106s)
+✔ [6709/6773] Built PepRK.Krawczyk (38s)
+✔ [6710/6773] Built PepRK.BridgeCheck (111s)
+✔ [6711/6773] Built PepRK.Collapse8C3 (117s)
+✔ [6712/6773] Built PepRK.Collapse8C2 (127s)
+✔ [6717/6773] Built PepRK.Certs.PEP_9_6_7 (27s)
+✔ [6718/6773] Built PepRK.Certs.PEP_9_5_7 (36s)
+✔ [6719/6773] Built PepRK.Collapse8 (127s)
+✔ [6720/6773] Built PepRK.Certs.PEP_9_4_7_maxstab (36s)
+✔ [6721/6773] Built PepRK.Certs.PEP_8_5_7_maxstab (35s)
+✔ [6722/6773] Built PepRK.Certs.PEP_8_5_7 (35s)
+✔ [6723/6773] Built PepRK.Certs.PEP_8_4_7_maxstab (36s)
+✔ [6724/6773] Built PepRK.Relation (18s)
+✔ [6726/6773] Built PepRK.Certs.PEP_8_4_7 (36s)
+✔ [6735/6773] Built PepRK.Certs.PEP_12_6_8_c3d1 (38s)
+✔ [6736/6773] Built PepRK.RelArith (18s)
+✔ [6737/6773] Built PepRK.Certs.PEP_12_4_8 (46s)
+✔ [6740/6773] Built PepRK.RelReduction (17s)
+✔ [6743/6773] Built PepRK.CollapseRel (114s)
+✔ [6745/6773] Built PepRK.Deformed (155s)
+✔ [6747/6773] Built PepRK.RelCert (128s)
+✔ [6749/6773] Built PepRK.CollapseRel11 (179s)
+✔ [6750/6773] Built PepRK.Certs.PEP_10_5_8_algebra (38s)
+✔ [6751/6773] Built PepRK.Certs.PEP_10_5_8 (34s)
+✔ [6752/6773] Built PepRK.Certs.PEP_10_4_8_algebra (28s)
+✔ [6753/6773] Built PepRK.Certs.PEP_10_4_8 (30s)
+✔ [6754/6773] Built PepRK.Certs.PEP_8_3_7 (43s)
+✔ [6755/6773] Built PepRK.Certs.PEP_7_2_7 (27s)
+✔ [6757/6773] Built PepRK.Certs.PEP_8_2_8 (64s)
+✔ [6765/6773] Built PepRK.Certs.PEP_6_2_7 (29s)
+✔ [6767/6773] Built PepRK.Certs.PEP_11_4_8 (26s)
+ℹ [6769/6773] Built PepRK.Audit (99s)
+info: PepRK/Audit.lean:47:0: 3873 declarations (2089 theorems) in 50 modules use only the axioms [Quot.sound, Classical.choice, propext]
+info: PepRK/Audit.lean:64:0: 'PepRK.RTree.key_eq_iff_iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PepRK/Audit.lean:65:0: 'PepRK.substitute_modified' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PepRK/Audit.lean:66:0: 'PepRK.eq_modified' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PepRK/Audit.lean:67:0: 'PepRK.Table.tables_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PepRK/Audit.lean:68:0: 'PepRK.Table.tables_scalars' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PepRK/Audit.lean:69:0: 'PepRK.card_UTree' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PepRK/Audit.lean:70:0: 'PepRK.tables_annihilator_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PepRK/Audit.lean:71:0: 'PepRK.tables_annihilator_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PepRK/Audit.lean:72:0: 'PepRK.tables_rows_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PepRK/Audit.lean:73:0: 'PepRK.finrank_EPspan' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PepRK/Audit.lean:74:0: 'PepRK.Table.tables_substitute_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PepRK/Audit.lean:75:0: 'PepRK.Table.tables_modEq_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PepRK/Audit.lean:76:0: 'PepRK.hasOrder_iff_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PepRK/Audit.lean:77:0: 'PepRK.hasEnergyOrder_iff_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PepRK/Audit.lean:81:0: 'PepRK.rk_2_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PepRK/Audit.lean:82:0: 'PepRK.rk_4_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PepRK/Audit.lean:83:0: 'PepRK.dopri_6_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PepRK/Audit.lean:84:0: 'PepRK.ps_3_2_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PepRK/Audit.lean:85:0: 'PepRK.pep_2_2_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PepRK/Audit.lean:86:0: 'PepRK.pep_3_2_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PepRK/Audit.lean:87:0: 'PepRK.pep_4_2_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PepRK/Audit.lean:91:0: 'PepRK.d1_d2_empty_explicit_rk' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PepRK/Audit.lean:92:0: 'PepRK.d1_d2_except_one_column_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PepRK/Audit.lean:93:0: 'PepRK.c2_d1_implies_order4' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PepRK/Audit.lean:94:0: 'PepRK.symquad_c2_d1_dead_stage' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PepRK/Audit.lean:95:0: 'PepRK.symquad_c2_d1_reducible' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PepRK/Audit.lean:96:0: 'PepRK.symquad_last_weight_needed' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PepRK/Audit.lean:97:0: 'PepRK.quadrature_iff_bushy' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PepRK/Audit.lean:98:0: 'PepRK.bushy_implies_quadrature' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PepRK/Audit.lean:99:0: 'PepRK.energyOrder_implies_quadrature' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PepRK/Audit.lean:103:0: 'PepRK.krawczyk' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PepRK/Audit.lean:104:0: 'PepRK.reduction_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PepRK/Audit.lean:105:0: 'PepRK.KrawczykCert.existsUnique_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PepRK/Audit.lean:106:0: 'PepRK.KrawczykCert.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PepRK/Audit.lean:107:0: 'PepRK.Certs.PEP_8_4_7.exists_method' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PepRK/Audit.lean:108:0: 'PepRK.Certs.PEP_8_4_7_maxstab.exists_method' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PepRK/Audit.lean:109:0: 'PepRK.Certs.PEP_8_5_7.exists_method' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PepRK/Audit.lean:110:0: 'PepRK.Certs.PEP_8_5_7_maxstab.exists_method' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PepRK/Audit.lean:111:0: 'PepRK.Certs.PEP_9_4_7_maxstab.exists_method' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PepRK/Audit.lean:112:0: 'PepRK.Certs.PEP_9_5_7.exists_method' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PepRK/Audit.lean:113:0: 'PepRK.Certs.PEP_9_6_7.exists_method' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PepRK/Audit.lean:114:0: 'PepRK.Certs.PEP_12_4_8.exists_method' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PepRK/Audit.lean:115:0: 'PepRK.Certs.PEP_12_6_8_c3d1.exists_method' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PepRK/Audit.lean:119:0: 'PepRK.epair_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PepRK/Audit.lean:120:0: 'PepRK.epair_bilin' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PepRK/Audit.lean:121:0: 'PepRK.energyOrder_iff_freeTrees_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PepRK/Audit.lean:122:0: 'PepRK.energyOrder_iff_freeTrees_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PepRK/Audit.lean:126:0: 'PepRK.IsExactRel.mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PepRK/Audit.lean:127:0: 'PepRK.IsRel.mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PepRK/Audit.lean:128:0: 'PepRK.energyOrder_iff_freeTrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PepRK/Audit.lean:129:0: 'PepRK.energyOrder_of_derivation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PepRK/Audit.lean:130:0: 'PepRK.epair_of_converse' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PepRK/Audit.lean:131:0: 'PepRK.DeformedC2D1.exactRel' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PepRK/Audit.lean:132:0: 'PepRK.deformed_of_exactRel' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PepRK/Audit.lean:133:0: 'PepRK.DeformedC2D1.not_hasOrder_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PepRK/Audit.lean:134:0: 'PepRK.DeformedC2D1.energyOrder_6_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PepRK/Audit.lean:135:0: 'PepRK.DeformedC2D1.energyOrder_7_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PepRK/Audit.lean:136:0: 'PepRK.DeformedC2D1.energyOrder_8_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PepRK/Audit.lean:137:0: 'PepRK.relReduction_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PepRK/Audit.lean:138:0: 'PepRK.Collapse.col2_rel_4_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PepRK/Audit.lean:139:0: 'PepRK.Collapse.col2_rel_5_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PepRK/Audit.lean:140:0: 'PepRK.Collapse.col2_rel11_4_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PepRK/Audit.lean:144:0: 'PepRK.RelCert.existsUnique_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PepRK/Audit.lean:145:0: 'PepRK.RelCert.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PepRK/Audit.lean:146:0: 'PepRK.RelCert.sound_deformed' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PepRK/Audit.lean:147:0: 'PepRK.RelCert.sound_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PepRK/Audit.lean:148:0: 'PepRK.Certs.PEP_6_2_7.exists_method' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PepRK/Audit.lean:149:0: 'PepRK.Certs.PEP_7_2_7.exists_method' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PepRK/Audit.lean:150:0: 'PepRK.Certs.PEP_8_2_8.exists_method' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PepRK/Audit.lean:151:0: 'PepRK.Certs.PEP_8_3_7.exists_method' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PepRK/Audit.lean:152:0: 'PepRK.Certs.PEP_10_4_8.exists_method' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PepRK/Audit.lean:153:0: 'PepRK.Certs.PEP_10_4_8_algebra.exists_method' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PepRK/Audit.lean:154:0: 'PepRK.Certs.PEP_10_5_8.exists_method' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PepRK/Audit.lean:155:0: 'PepRK.Certs.PEP_10_5_8_algebra.exists_method' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PepRK/Audit.lean:156:0: 'PepRK.Certs.PEP_11_4_8.exists_method' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [6771/6773] Built PepRK (48s)
+Build completed successfully (6773 jobs).
+
+real	31m33.723s
+user	0m0.061s
+sys	0m0.031s
+lake exit code: 0
+finished 2026-12-26 08:19:05

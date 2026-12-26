@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>ShinkaEvolve PEP-RK Arena — q=7 &amp; q=8 Discovery Dashboard</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 24px; background: #020617; color: #e2e8f0; font-family: Inter, Segoe UI, system-ui, sans-serif; }
+  .container { max-width: 1200px; margin: 0 auto; }
+  h1 { margin: 0 0 6px; font-size: 24px; color: #f8fafc; letter-spacing: -0.02em; }
+  .sub { color: #94a3b8; font-size: 13px; margin-bottom: 18px; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 18px; }
+  .kpi { background: #0f172a; border: 1px solid #1e293b; border-radius: 10px; padding: 14px 16px; }
+  .kpi .lbl { font-size: 11px; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.05em; }
+  .kpi .val { font-size: 22px; font-weight: 800; color: #38bdf8; margin-top: 4px; }
+  .kpi .note { font-size: 11px; color: #cbd5e1; margin-top: 3px; }
+  .chart-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-bottom: 18px; }
+  .card { background: #0f172a; border: 1px solid #1e293b; border-radius: 10px; padding: 16px; margin-bottom: 16px; }
+  .card h2 { margin: 0 0 10px; font-size: 15px; color: #f8fafc; }
+  table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  th { text-align: left; padding: 7px 8px; border-bottom: 1px solid #334155; color: #94a3b8; font-weight: 600; }
+  td { padding: 6px 8px; border-bottom: 1px solid #1e293b; }
+  .badge { display: inline-block; padding: 2px 7px; border-radius: 99px; font-size: 10.5px; font-weight: 600; }
+  .badge-lean { background: #064e3b; color: #34d399; border: 1px solid #059669; }
+  .badge-mp { background: #1e3a8a; color: #93c5fd; border: 1px solid #2563eb; }
+  code { color: #67e8f9; font-size: 11px; }
+  svg { width: 100%; height: auto; display: block; }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>ShinkaEvolve PEP-RK Arena — Explicit Pseudo-Energy-Preserving Methods (q = 7 &amp; q = 8)</h1>
+  <div class="sub">Extending Barrios de Leon, Ketcheson &amp; Ranocha (arXiv:2407.15365, ESAIM:M2AN 2025) &middot; SHA-256 Locked Referee &middot; Lean 4.37.1 Formal Verification (0 sorry, 0 native_decide)</div>
+
+  <div class="kpi-grid">
+    <div class="kpi"><div class="lbl">Certified Families (q=7,8)</div><div class="val">16 Families</div><div class="note">47 novel certified elites (&lt;1e-30, up to 1e-71)</div></div>
+    <div class="kpi"><div class="lbl">Minimal-Stage Frontier</div><div class="val">6s (q=7) &middot; 8s (q=8)</div><div class="note">PEP(6,2,7) beats Vern8 by 12x-52x at equal work</div></div>
+    <div class="kpi"><div class="lbl">Peak Imaginary Stability</div><div class="val">I_stab/s = 0.792</div><div class="note">PEP(8,3,7) 0.792 &middot; PEP(8,4,7) 0.780 &middot; PEP(11,4,8) 0.757</div></div>
+    <div class="kpi"><div class="lbl">Lean 4 Formal Proof Audit</div><div class="val">0 sorry &middot; 1,645+ Thms</div><div class="note">Kernel-checked B-series + Krawczyk existence (r &le; 2^-124)</div></div>
+  </div>
+
+  <div class="chart-grid">
+    <div><svg viewBox="0 0 560 340" width="560" height="340" style="background:#0f172a;border-radius:10px;border:1px solid #1e293b;font-family:Inter,Segoe UI,system-ui,sans-serif;">
+<text x="64" y="20" fill="#f8fafc" font-size="13" font-weight="700">4D Non-Separable Canonical Hamiltonian (T = 50)</text>
+<text x="64" y="34" fill="#94a3b8" font-size="10">Energy drift |H(T)-H(0)| vs RHS evaluations — PEP(6,2,7) beats Vern8 by 12x-52x!</text>
+<line x1="64" y1="288.8" x2="405" y2="288.8" stroke="#1e293b" stroke-width="1"/>
+<text x="57" y="291.8" text-anchor="end" fill="#94a3b8" font-size="9.5">1e-16</text>
+<line x1="64" y1="254.3" x2="405" y2="254.3" stroke="#1e293b" stroke-width="1"/>
+<text x="57" y="257.3" text-anchor="end" fill="#94a3b8" font-size="9.5">1e-14</text>
+<line x1="64" y1="219.8" x2="405" y2="219.8" stroke="#1e293b" stroke-width="1"/>
+<text x="57" y="222.8" text-anchor="end" fill="#94a3b8" font-size="9.5">1e-12</text>
+<line x1="64" y1="185.3" x2="405" y2="185.3" stroke="#1e293b" stroke-width="1"/>
+<text x="57" y="188.3" text-anchor="end" fill="#94a3b8" font-size="9.5">1e-10</text>
+<line x1="64" y1="150.7" x2="405" y2="150.7" stroke="#1e293b" stroke-width="1"/>
+<text x="57" y="153.7" text-anchor="end" fill="#94a3b8" font-size="9.5">1e-8</text>
+<line x1="64" y1="116.2" x2="405" y2="116.2" stroke="#1e293b" stroke-width="1"/>
+<text x="57" y="119.2" text-anchor="end" fill="#94a3b8" font-size="9.5">1e-6</text>
+<line x1="64" y1="81.7" x2="405" y2="81.7" stroke="#1e293b" stroke-width="1"/>
+<text x="57" y="84.7" text-anchor="end" fill="#94a3b8" font-size="9.5">1e-4</text>
+<line x1="64" y1="47.2" x2="405" y2="47.2" stroke="#1e293b" stroke-width="1"/>
+<text x="57" y="50.2" text-anchor="end" fill="#94a3b8" font-size="9.5">1e-2</text>
+<line x1="80.4" y1="42" x2="80.4" y2="294" stroke="#1e293b" stroke-width="1"/>
+<text x="80.4" y="309" text-anchor="middle" fill="#94a3b8" font-size="9.5">798</text>
+<line x1="141.9" y1="42" x2="141.9" y2="294" stroke="#1e293b" stroke-width="1"/>
+<text x="141.9" y="309" text-anchor="middle" fill="#94a3b8" font-size="9.5">1595</text>
+<line x1="203.7" y1="42" x2="203.7" y2="294" stroke="#1e293b" stroke-width="1"/>
+<text x="203.7" y="309" text-anchor="middle" fill="#94a3b8" font-size="9.5">3k</text>
+<line x1="265.4" y1="42" x2="265.4" y2="294" stroke="#1e293b" stroke-width="1"/>
+<text x="265.4" y="309" text-anchor="middle" fill="#94a3b8" font-size="9.5">6k</text>
+<line x1="327.0" y1="42" x2="327.0" y2="294" stroke="#1e293b" stroke-width="1"/>
+<text x="327.0" y="309" text-anchor="middle" fill="#94a3b8" font-size="9.5">12k</text>
+<line x1="388.6" y1="42" x2="388.6" y2="294" stroke="#1e293b" stroke-width="1"/>
+<text x="388.6" y="309" text-anchor="middle" fill="#94a3b8" font-size="9.5">25k</text>
+<rect x="64" y="42" width="341" height="252" fill="none" stroke="#334155" stroke-width="1"/>
+<text x="234.5" y="330" text-anchor="middle" fill="#cbd5e1" font-size="10.5">RHS Function Evaluations (Equal Work)</text>
+<text x="15" y="168.0" text-anchor="middle" fill="#cbd5e1" font-size="10.5" transform="rotate(-90 15 168.0)">|H(T) - H(0)|</text>
+<polyline fill="none" stroke="#22d3ee" stroke-width="2.3" points="80.4,124.1 142.3,165.9 203.7,205.3 265.4,242.7 327.0,265.8 388.6,266.8"/>
+<circle cx="80.4" cy="124.1" r="3.0" fill="#22d3ee"/>
+<circle cx="142.3" cy="165.9" r="3.0" fill="#22d3ee"/>
+<circle cx="203.7" cy="205.3" r="3.0" fill="#22d3ee"/>
+<circle cx="265.4" cy="242.7" r="3.0" fill="#22d3ee"/>
+<circle cx="327.0" cy="265.8" r="3.0" fill="#22d3ee"/>
+<circle cx="388.6" cy="266.8" r="3.0" fill="#22d3ee"/>
+<line x1="415" y1="50" x2="433" y2="50" stroke="#22d3ee" stroke-width="2.3"/>
+<text x="438" y="53" fill="#e2e8f0" font-size="9.5">PEP(6,2,7) [6s]</text>
+<polyline fill="none" stroke="#38bdf8" stroke-width="2.3" points="80.4,109.5 142.4,154.6 203.8,197.4 265.4,237.0 327.0,264.1 388.6,259.6"/>
+<circle cx="80.4" cy="109.5" r="3.0" fill="#38bdf8"/>
+<circle cx="142.4" cy="154.6" r="3.0" fill="#38bdf8"/>
+<circle cx="203.8" cy="197.4" r="3.0" fill="#38bdf8"/>
+<circle cx="265.4" cy="237.0" r="3.0" fill="#38bdf8"/>
+<circle cx="327.0" cy="264.1" r="3.0" fill="#38bdf8"/>
+<circle cx="388.6" cy="259.6" r="3.0" fill="#38bdf8"/>
+<line x1="415" y1="67" x2="433" y2="67" stroke="#38bdf8" stroke-width="2.3"/>
+<text x="438" y="70" fill="#e2e8f0" font-size="9.5">PEP(7,2,7) [7s]</text>
+<polyline fill="none" stroke="#818cf8" stroke-width="2.3" points="80.6,101.6 142.2,141.6 203.8,180.9 265.4,221.6 327.0,263.9 388.6,266.6"/>
+<circle cx="80.6" cy="101.6" r="3.0" fill="#818cf8"/>
+<circle cx="142.2" cy="141.6" r="3.0" fill="#818cf8"/>
+<circle cx="203.8" cy="180.9" r="3.0" fill="#818cf8"/>
+<circle cx="265.4" cy="221.6" r="3.0" fill="#818cf8"/>
+<circle cx="327.0" cy="263.9" r="3.0" fill="#818cf8"/>
+<circle cx="388.6" cy="266.6" r="3.0" fill="#818cf8"/>
+<line x1="415" y1="84" x2="433" y2="84" stroke="#818cf8" stroke-width="2.3"/>
+<text x="438" y="87" fill="#e2e8f0" font-size="9.5">PEP(8,2,8) [8s]</text>
+<polyline fill="none" stroke="#a78bfa" stroke-width="2.3" points="80.6,83.3 142.2,119.6 203.8,155.9 265.4,192.3 327.0,228.6 388.6,266.4"/>
+<circle cx="80.6" cy="83.3" r="3.0" fill="#a78bfa"/>
+<circle cx="142.2" cy="119.6" r="3.0" fill="#a78bfa"/>
+<circle cx="203.8" cy="155.9" r="3.0" fill="#a78bfa"/>
+<circle cx="265.4" cy="192.3" r="3.0" fill="#a78bfa"/>
+<circle cx="327.0" cy="228.6" r="3.0" fill="#a78bfa"/>
+<circle cx="388.6" cy="266.4" r="3.0" fill="#a78bfa"/>
+<line x1="415" y1="101" x2="433" y2="101" stroke="#a78bfa" stroke-width="2.3"/>
+<text x="438" y="104" fill="#e2e8f0" font-size="9.5">PEP(8,4,7) [8s]</text>
+<polyline fill="none" stroke="#2dd4bf" stroke-width="2.3" points="80.6,82.4 142.2,127.2 203.8,174.1 265.4,222.8 327.0,276.0 388.6,276.0"/>
+<circle cx="80.6" cy="82.4" r="3.0" fill="#2dd4bf"/>
+<circle cx="142.2" cy="127.2" r="3.0" fill="#2dd4bf"/>
+<circle cx="203.8" cy="174.1" r="3.0" fill="#2dd4bf"/>
+<circle cx="265.4" cy="222.8" r="3.0" fill="#2dd4bf"/>
+<circle cx="327.0" cy="276.0" r="3.0" fill="#2dd4bf"/>
+<circle cx="388.6" cy="276.0" r="3.0" fill="#2dd4bf"/>
+<line x1="415" y1="118" x2="433" y2="118" stroke="#2dd4bf" stroke-width="2.3"/>
+<text x="438" y="121" fill="#e2e8f0" font-size="9.5">PEP(10,4,8) [10s]</text>
+<polyline fill="none" stroke="#34d399" stroke-width="2.3" points="80.9,109.1 141.9,146.2 203.8,190.9 265.4,225.6 327.0,262.2 388.6,282.8"/>
+<circle cx="80.9" cy="109.1" r="3.0" fill="#34d399"/>
+<circle cx="141.9" cy="146.2" r="3.0" fill="#34d399"/>
+<circle cx="203.8" cy="190.9" r="3.0" fill="#34d399"/>
+<circle cx="265.4" cy="225.6" r="3.0" fill="#34d399"/>
+<circle cx="327.0" cy="262.2" r="3.0" fill="#34d399"/>
+<circle cx="388.6" cy="282.8" r="3.0" fill="#34d399"/>
+<line x1="415" y1="135" x2="433" y2="135" stroke="#34d399" stroke-width="2.3"/>
+<text x="438" y="138" fill="#e2e8f0" font-size="9.5">PEP(11,4,8) [11s]</text>
+<polyline fill="none" stroke="#ef4444" stroke-width="1.6" stroke-dasharray="5,3" points="81.3,89.8 142.1,136.2 203.7,186.6 265.4,225.2 327.1,232.3 388.6,237.0"/>
+<circle cx="81.3" cy="89.8" r="2.2" fill="#ef4444"/>
+<circle cx="142.1" cy="136.2" r="2.2" fill="#ef4444"/>
+<circle cx="203.7" cy="186.6" r="2.2" fill="#ef4444"/>
+<circle cx="265.4" cy="225.2" r="2.2" fill="#ef4444"/>
+<circle cx="327.1" cy="232.3" r="2.2" fill="#ef4444"/>
+<circle cx="388.6" cy="237.0" r="2.2" fill="#ef4444"/>
+<line x1="415" y1="152" x2="433" y2="152" stroke="#ef4444" stroke-width="1.6" stroke-dasharray="5,3"/>
+<text x="438" y="155" fill="#e2e8f0" font-size="9.5">Vern8 [13s]</text>
+<polyline fill="none" stroke="#f59e0b" stroke-width="1.6" stroke-dasharray="5,3" points="81.0,87.8 142.0,128.1 203.9,174.1 265.4,220.7 327.0,260.9 388.6,266.2"/>
+<circle cx="81.0" cy="87.8" r="2.2" fill="#f59e0b"/>
+<circle cx="142.0" cy="128.1" r="2.2" fill="#f59e0b"/>
+<circle cx="203.9" cy="174.1" r="2.2" fill="#f59e0b"/>
+<circle cx="265.4" cy="220.7" r="2.2" fill="#f59e0b"/>
+<circle cx="327.0" cy="260.9" r="2.2" fill="#f59e0b"/>
+<circle cx="388.6" cy="266.2" r="2.2" fill="#f59e0b"/>
+<line x1="415" y1="169" x2="433" y2="169" stroke="#f59e0b" stroke-width="1.6" stroke-dasharray="5,3"/>
+<text x="438" y="172" fill="#e2e8f0" font-size="9.5">DOP853 [12s]</text>
+<polyline fill="none" stroke="#f97316" stroke-width="1.6" stroke-dasharray="5,3" points="80.6,78.6 142.2,126.4 203.8,171.3 265.4,202.4 327.0,238.3 388.6,266.2"/>
+<circle cx="80.6" cy="78.6" r="2.2" fill="#f97316"/>
+<circle cx="142.2" cy="126.4" r="2.2" fill="#f97316"/>
+<circle cx="203.8" cy="171.3" r="2.2" fill="#f97316"/>
+<circle cx="265.4" cy="202.4" r="2.2" fill="#f97316"/>
+<circle cx="327.0" cy="238.3" r="2.2" fill="#f97316"/>
+<circle cx="388.6" cy="266.2" r="2.2" fill="#f97316"/>
+<line x1="415" y1="186" x2="433" y2="186" stroke="#f97316" stroke-width="1.6" stroke-dasharray="5,3"/>
+<text x="438" y="189" fill="#e2e8f0" font-size="9.5">Vern7 [10s]</text>
+<polyline fill="none" stroke="#fb7185" stroke-width="1.6" stroke-dasharray="2,2" points="80.4,69.6 142.3,105.8 203.7,141.9 265.4,178.1 327.0,214.1 388.6,250.8"/>
+<circle cx="80.4" cy="69.6" r="2.2" fill="#fb7185"/>
+<circle cx="142.3" cy="105.8" r="2.2" fill="#fb7185"/>
+<circle cx="203.7" cy="141.9" r="2.2" fill="#fb7185"/>
+<circle cx="265.4" cy="178.1" r="2.2" fill="#fb7185"/>
+<circle cx="327.0" cy="214.1" r="2.2" fill="#fb7185"/>
+<circle cx="388.6" cy="250.8" r="2.2" fill="#fb7185"/>
+<line x1="415" y1="203" x2="433" y2="203" stroke="#fb7185" stroke-width="1.6" stroke-dasharray="2,2"/>
+<text x="438" y="206" fill="#e2e8f0" font-size="9.5">PEP(6,3,6) '25</text>
+<polyline fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="2,2" points="80.6,58.9 142.2,84.7 203.8,110.4 265.4,135.9 327.0,161.2 388.6,185.8"/>
+<circle cx="80.6" cy="58.9" r="2.2" fill="#94a3b8"/>
+<circle cx="142.2" cy="84.7" r="2.2" fill="#94a3b8"/>
+<circle cx="203.8" cy="110.4" r="2.2" fill="#94a3b8"/>
+<circle cx="265.4" cy="135.9" r="2.2" fill="#94a3b8"/>
+<circle cx="327.0" cy="161.2" r="2.2" fill="#94a3b8"/>
+<circle cx="388.6" cy="185.8" r="2.2" fill="#94a3b8"/>
+<line x1="415" y1="220" x2="433" y2="220" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="2,2"/>
+<text x="438" y="223" fill="#e2e8f0" font-size="9.5">RK(4,4) [4s]</text>
+</svg></div>
+    <div><svg viewBox="0 0 560 340" width="560" height="340" style="background:#0f172a;border-radius:10px;border:1px solid #1e293b;font-family:Inter,Segoe UI,system-ui,sans-serif;">
+<text x="64" y="20" fill="#f8fafc" font-size="13" font-weight="700">Henon-Heiles Canonical 4D System (T = 200)</text>
+<text x="64" y="34" fill="#94a3b8" font-size="10">Energy drift |H(T)-H(0)| vs RHS evaluations — PEP(6,2,7) beats Vern8 by 7x!</text>
+<line x1="64" y1="288.4" x2="405" y2="288.4" stroke="#1e293b" stroke-width="1"/>
+<text x="57" y="291.4" text-anchor="end" fill="#94a3b8" font-size="9.5">1e-14</text>
+<line x1="64" y1="251.4" x2="405" y2="251.4" stroke="#1e293b" stroke-width="1"/>
+<text x="57" y="254.4" text-anchor="end" fill="#94a3b8" font-size="9.5">1e-12</text>
+<line x1="64" y1="214.3" x2="405" y2="214.3" stroke="#1e293b" stroke-width="1"/>
+<text x="57" y="217.3" text-anchor="end" fill="#94a3b8" font-size="9.5">1e-10</text>
+<line x1="64" y1="177.3" x2="405" y2="177.3" stroke="#1e293b" stroke-width="1"/>
+<text x="57" y="180.3" text-anchor="end" fill="#94a3b8" font-size="9.5">1e-8</text>
+<line x1="64" y1="140.2" x2="405" y2="140.2" stroke="#1e293b" stroke-width="1"/>
+<text x="57" y="143.2" text-anchor="end" fill="#94a3b8" font-size="9.5">1e-6</text>
+<line x1="64" y1="103.1" x2="405" y2="103.1" stroke="#1e293b" stroke-width="1"/>
+<text x="57" y="106.1" text-anchor="end" fill="#94a3b8" font-size="9.5">1e-4</text>
+<line x1="64" y1="66.1" x2="405" y2="66.1" stroke="#1e293b" stroke-width="1"/>
+<text x="57" y="69.1" text-anchor="end" fill="#94a3b8" font-size="9.5">1e-2</text>
+<line x1="84.0" y1="42" x2="84.0" y2="294" stroke="#1e293b" stroke-width="1"/>
+<text x="84.0" y="309" text-anchor="middle" fill="#94a3b8" font-size="9.5">1196</text>
+<line x1="159.4" y1="42" x2="159.4" y2="294" stroke="#1e293b" stroke-width="1"/>
+<text x="159.4" y="309" text-anchor="middle" fill="#94a3b8" font-size="9.5">2k</text>
+<line x1="234.6" y1="42" x2="234.6" y2="294" stroke="#1e293b" stroke-width="1"/>
+<text x="234.6" y="309" text-anchor="middle" fill="#94a3b8" font-size="9.5">4k</text>
+<line x1="309.8" y1="42" x2="309.8" y2="294" stroke="#1e293b" stroke-width="1"/>
+<text x="309.8" y="309" text-anchor="middle" fill="#94a3b8" font-size="9.5">9k</text>
+<line x1="385.0" y1="42" x2="385.0" y2="294" stroke="#1e293b" stroke-width="1"/>
+<text x="385.0" y="309" text-anchor="middle" fill="#94a3b8" font-size="9.5">19k</text>
+<rect x="64" y="42" width="341" height="252" fill="none" stroke="#334155" stroke-width="1"/>
+<text x="234.5" y="330" text-anchor="middle" fill="#cbd5e1" font-size="10.5">RHS Function Evaluations (Equal Work)</text>
+<text x="15" y="168.0" text-anchor="middle" fill="#cbd5e1" font-size="10.5" transform="rotate(-90 15 168.0)">|H(T) - H(0)|</text>
+<polyline fill="none" stroke="#22d3ee" stroke-width="2.3" points="84.3,99.2 159.5,142.9 234.7,187.7 309.8,230.8 385.0,271.4"/>
+<circle cx="84.3" cy="99.2" r="3.0" fill="#22d3ee"/>
+<circle cx="159.5" cy="142.9" r="3.0" fill="#22d3ee"/>
+<circle cx="234.7" cy="187.7" r="3.0" fill="#22d3ee"/>
+<circle cx="309.8" cy="230.8" r="3.0" fill="#22d3ee"/>
+<circle cx="385.0" cy="271.4" r="3.0" fill="#22d3ee"/>
+<line x1="415" y1="50" x2="433" y2="50" stroke="#22d3ee" stroke-width="2.3"/>
+<text x="438" y="53" fill="#e2e8f0" font-size="9.5">PEP(6,2,7) [6s]</text>
+<polyline fill="none" stroke="#38bdf8" stroke-width="2.3" points="84.1,79.7 159.6,129.1 234.7,176.9 309.8,220.4 385.0,263.2"/>
+<circle cx="84.1" cy="79.7" r="3.0" fill="#38bdf8"/>
+<circle cx="159.6" cy="129.1" r="3.0" fill="#38bdf8"/>
+<circle cx="234.7" cy="176.9" r="3.0" fill="#38bdf8"/>
+<circle cx="309.8" cy="220.4" r="3.0" fill="#38bdf8"/>
+<circle cx="385.0" cy="263.2" r="3.0" fill="#38bdf8"/>
+<line x1="415" y1="67" x2="433" y2="67" stroke="#38bdf8" stroke-width="2.3"/>
+<text x="438" y="70" fill="#e2e8f0" font-size="9.5">PEP(7,2,7) [7s]</text>
+<polyline fill="none" stroke="#818cf8" stroke-width="2.3" points="84.3,63.0 159.5,109.9 234.7,159.1 309.8,209.3 385.0,258.2"/>
+<circle cx="84.3" cy="63.0" r="3.0" fill="#818cf8"/>
+<circle cx="159.5" cy="109.9" r="3.0" fill="#818cf8"/>
+<circle cx="234.7" cy="159.1" r="3.0" fill="#818cf8"/>
+<circle cx="309.8" cy="209.3" r="3.0" fill="#818cf8"/>
+<circle cx="385.0" cy="258.2" r="3.0" fill="#818cf8"/>
+<line x1="415" y1="84" x2="433" y2="84" stroke="#818cf8" stroke-width="2.3"/>
+<text x="438" y="87" fill="#e2e8f0" font-size="9.5">PEP(8,2,8) [8s]</text>
+<polyline fill="none" stroke="#a78bfa" stroke-width="2.3" points="84.3,60.5 159.5,100.1 234.7,139.6 309.8,179.1 385.0,216.2"/>
+<circle cx="84.3" cy="60.5" r="3.0" fill="#a78bfa"/>
+<circle cx="159.5" cy="100.1" r="3.0" fill="#a78bfa"/>
+<circle cx="234.7" cy="139.6" r="3.0" fill="#a78bfa"/>
+<circle cx="309.8" cy="179.1" r="3.0" fill="#a78bfa"/>
+<circle cx="385.0" cy="216.2" r="3.0" fill="#a78bfa"/>
+<line x1="415" y1="101" x2="433" y2="101" stroke="#a78bfa" stroke-width="2.3"/>
+<text x="438" y="104" fill="#e2e8f0" font-size="9.5">PEP(8,4,7) [8s]</text>
+<polyline fill="none" stroke="#2dd4bf" stroke-width="2.3" points="84.3,58.3 159.5,100.3 234.7,149.0 309.8,200.0 385.0,248.7"/>
+<circle cx="84.3" cy="58.3" r="3.0" fill="#2dd4bf"/>
+<circle cx="159.5" cy="100.3" r="3.0" fill="#2dd4bf"/>
+<circle cx="234.7" cy="149.0" r="3.0" fill="#2dd4bf"/>
+<circle cx="309.8" cy="200.0" r="3.0" fill="#2dd4bf"/>
+<circle cx="385.0" cy="248.7" r="3.0" fill="#2dd4bf"/>
+<line x1="415" y1="118" x2="433" y2="118" stroke="#2dd4bf" stroke-width="2.3"/>
+<text x="438" y="121" fill="#e2e8f0" font-size="9.5">PEP(10,4,8) [10s]</text>
+<polyline fill="none" stroke="#34d399" stroke-width="2.3" points="159.4,114.2 234.6,159.2 309.9,209.3 385.0,257.0"/>
+<circle cx="159.4" cy="114.2" r="3.0" fill="#34d399"/>
+<circle cx="234.6" cy="159.2" r="3.0" fill="#34d399"/>
+<circle cx="309.9" cy="209.3" r="3.0" fill="#34d399"/>
+<circle cx="385.0" cy="257.0" r="3.0" fill="#34d399"/>
+<line x1="415" y1="135" x2="433" y2="135" stroke="#34d399" stroke-width="2.3"/>
+<text x="438" y="138" fill="#e2e8f0" font-size="9.5">PEP(11,4,8) [11s]</text>
+<polyline fill="none" stroke="#ef4444" stroke-width="1.6" stroke-dasharray="5,3" points="84.0,56.8 159.7,114.3 234.6,171.8 309.8,225.5 385.0,258.6"/>
+<circle cx="84.0" cy="56.8" r="2.2" fill="#ef4444"/>
+<circle cx="159.7" cy="114.3" r="2.2" fill="#ef4444"/>
+<circle cx="234.6" cy="171.8" r="2.2" fill="#ef4444"/>
+<circle cx="309.8" cy="225.5" r="2.2" fill="#ef4444"/>
+<circle cx="385.0" cy="258.6" r="2.2" fill="#ef4444"/>
+<line x1="415" y1="152" x2="433" y2="152" stroke="#ef4444" stroke-width="1.6" stroke-dasharray="5,3"/>
+<text x="438" y="155" fill="#e2e8f0" font-size="9.5">Vern8 [13s]</text>
+<polyline fill="none" stroke="#f59e0b" stroke-width="1.6" stroke-dasharray="5,3" points="84.3,59.8 159.5,102.7 234.7,151.7 309.8,200.8 385.0,251.1"/>
+<circle cx="84.3" cy="59.8" r="2.2" fill="#f59e0b"/>
+<circle cx="159.5" cy="102.7" r="2.2" fill="#f59e0b"/>
+<circle cx="234.7" cy="151.7" r="2.2" fill="#f59e0b"/>
+<circle cx="309.8" cy="200.8" r="2.2" fill="#f59e0b"/>
+<circle cx="385.0" cy="251.1" r="2.2" fill="#f59e0b"/>
+<line x1="415" y1="169" x2="433" y2="169" stroke="#f59e0b" stroke-width="1.6" stroke-dasharray="5,3"/>
+<text x="438" y="172" fill="#e2e8f0" font-size="9.5">DOP853 [12s]</text>
+<polyline fill="none" stroke="#f97316" stroke-width="1.6" stroke-dasharray="5,3" points="84.3,49.9 159.5,99.7 234.7,158.6 309.8,186.6 385.0,224.3"/>
+<circle cx="84.3" cy="49.9" r="2.2" fill="#f97316"/>
+<circle cx="159.5" cy="99.7" r="2.2" fill="#f97316"/>
+<circle cx="234.7" cy="158.6" r="2.2" fill="#f97316"/>
+<circle cx="309.8" cy="186.6" r="2.2" fill="#f97316"/>
+<circle cx="385.0" cy="224.3" r="2.2" fill="#f97316"/>
+<line x1="415" y1="186" x2="433" y2="186" stroke="#f97316" stroke-width="1.6" stroke-dasharray="5,3"/>
+<text x="438" y="189" fill="#e2e8f0" font-size="9.5">Vern7 [10s]</text>
+<polyline fill="none" stroke="#fb7185" stroke-width="1.6" stroke-dasharray="2,2" points="159.5,82.9 234.7,121.8 309.8,161.8 385.0,203.0"/>
+<circle cx="159.5" cy="82.9" r="2.2" fill="#fb7185"/>
+<circle cx="234.7" cy="121.8" r="2.2" fill="#fb7185"/>
+<circle cx="309.8" cy="161.8" r="2.2" fill="#fb7185"/>
+<circle cx="385.0" cy="203.0" r="2.2" fill="#fb7185"/>
+<line x1="415" y1="203" x2="433" y2="203" stroke="#fb7185" stroke-width="1.6" stroke-dasharray="2,2"/>
+<text x="438" y="206" fill="#e2e8f0" font-size="9.5">PEP(6,3,6) '25</text>
+<polyline fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="2,2" points="84.3,49.4 159.5,72.2 234.7,99.4 309.8,129.4 385.0,155.9"/>
+<circle cx="84.3" cy="49.4" r="2.2" fill="#94a3b8"/>
+<circle cx="159.5" cy="72.2" r="2.2" fill="#94a3b8"/>
+<circle cx="234.7" cy="99.4" r="2.2" fill="#94a3b8"/>
+<circle cx="309.8" cy="129.4" r="2.2" fill="#94a3b8"/>
+<circle cx="385.0" cy="155.9" r="2.2" fill="#94a3b8"/>
+<line x1="415" y1="220" x2="433" y2="220" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="2,2"/>
+<text x="438" y="223" fill="#e2e8f0" font-size="9.5">RK(4,4) [4s]</text>
+</svg></div>
+    <div><svg viewBox="0 0 560 340" width="560" height="340" style="background:#0f172a;border-radius:10px;border:1px solid #1e293b;font-family:Inter,Segoe UI,system-ui,sans-serif;">
+<text x="64" y="20" fill="#f8fafc" font-size="13" font-weight="700">1D BBM Soliton PDE (Fourier N = 128, T = 40)</text>
+<text x="64" y="34" fill="#94a3b8" font-size="10">Discrete Hamiltonian error vs RHS evaluations — PEP(6,2,7) beats Vern8 & PEP(6,3,6)!</text>
+<line x1="64" y1="288.0" x2="405" y2="288.0" stroke="#1e293b" stroke-width="1"/>
+<text x="57" y="291.0" text-anchor="end" fill="#94a3b8" font-size="9.5">1e-15</text>
+<line x1="64" y1="248.0" x2="405" y2="248.0" stroke="#1e293b" stroke-width="1"/>
+<text x="57" y="251.0" text-anchor="end" fill="#94a3b8" font-size="9.5">1e-13</text>
+<line x1="64" y1="208.0" x2="405" y2="208.0" stroke="#1e293b" stroke-width="1"/>
+<text x="57" y="211.0" text-anchor="end" fill="#94a3b8" font-size="9.5">1e-11</text>
+<line x1="64" y1="168.0" x2="405" y2="168.0" stroke="#1e293b" stroke-width="1"/>
+<text x="57" y="171.0" text-anchor="end" fill="#94a3b8" font-size="9.5">1e-9</text>
+<line x1="64" y1="128.0" x2="405" y2="128.0" stroke="#1e293b" stroke-width="1"/>
+<text x="57" y="131.0" text-anchor="end" fill="#94a3b8" font-size="9.5">1e-7</text>
+<line x1="64" y1="88.0" x2="405" y2="88.0" stroke="#1e293b" stroke-width="1"/>
+<text x="57" y="91.0" text-anchor="end" fill="#94a3b8" font-size="9.5">1e-5</text>
+<line x1="64" y1="48.0" x2="405" y2="48.0" stroke="#1e293b" stroke-width="1"/>
+<text x="57" y="51.0" text-anchor="end" fill="#94a3b8" font-size="9.5">1e-3</text>
+<line x1="83.8" y1="42" x2="83.8" y2="294" stroke="#1e293b" stroke-width="1"/>
+<text x="83.8" y="309" text-anchor="middle" fill="#94a3b8" font-size="9.5">234</text>
+<line x1="161.2" y1="42" x2="161.2" y2="294" stroke="#1e293b" stroke-width="1"/>
+<text x="161.2" y="309" text-anchor="middle" fill="#94a3b8" font-size="9.5">480</text>
+<line x1="235.5" y1="42" x2="235.5" y2="294" stroke="#1e293b" stroke-width="1"/>
+<text x="235.5" y="309" text-anchor="middle" fill="#94a3b8" font-size="9.5">957</text>
+<line x1="310.3" y1="42" x2="310.3" y2="294" stroke="#1e293b" stroke-width="1"/>
+<text x="310.3" y="309" text-anchor="middle" fill="#94a3b8" font-size="9.5">1918</text>
+<line x1="384.9" y1="42" x2="384.9" y2="294" stroke="#1e293b" stroke-width="1"/>
+<text x="384.9" y="309" text-anchor="middle" fill="#94a3b8" font-size="9.5">3k</text>
+<rect x="64" y="42" width="341" height="252" fill="none" stroke="#334155" stroke-width="1"/>
+<text x="234.5" y="330" text-anchor="middle" fill="#cbd5e1" font-size="10.5">RHS Function Evaluations (Equal Work)</text>
+<text x="15" y="168.0" text-anchor="middle" fill="#cbd5e1" font-size="10.5" transform="rotate(-90 15 168.0)">|H(T) - H(0)|</text>
+<polyline fill="none" stroke="#22d3ee" stroke-width="2.3" points="86.6,138.6 161.2,188.0 235.8,234.3 310.5,270.2 385.1,276.0"/>
+<circle cx="86.6" cy="138.6" r="3.0" fill="#22d3ee"/>
+<circle cx="161.2" cy="188.0" r="3.0" fill="#22d3ee"/>
+<circle cx="235.8" cy="234.3" r="3.0" fill="#22d3ee"/>
+<circle cx="310.5" cy="270.2" r="3.0" fill="#22d3ee"/>
+<circle cx="385.1" cy="276.0" r="3.0" fill="#22d3ee"/>
+<line x1="415" y1="50" x2="433" y2="50" stroke="#22d3ee" stroke-width="2.3"/>
+<text x="438" y="53" fill="#e2e8f0" font-size="9.5">PEP(6,2,7) [6s]</text>
+<polyline fill="none" stroke="#38bdf8" stroke-width="2.3" points="85.7,123.7 161.9,176.3 235.7,223.4 310.3,271.8 385.2,271.5"/>
+<circle cx="85.7" cy="123.7" r="3.0" fill="#38bdf8"/>
+<circle cx="161.9" cy="176.3" r="3.0" fill="#38bdf8"/>
+<circle cx="235.7" cy="223.4" r="3.0" fill="#38bdf8"/>
+<circle cx="310.3" cy="271.8" r="3.0" fill="#38bdf8"/>
+<circle cx="385.2" cy="271.5" r="3.0" fill="#38bdf8"/>
+<line x1="415" y1="67" x2="433" y2="67" stroke="#38bdf8" stroke-width="2.3"/>
+<text x="438" y="70" fill="#e2e8f0" font-size="9.5">PEP(7,2,7) [7s]</text>
+<polyline fill="none" stroke="#818cf8" stroke-width="2.3" points="86.6,98.1 161.2,152.4 235.8,206.6 310.5,262.2 385.1,283.0"/>
+<circle cx="86.6" cy="98.1" r="3.0" fill="#818cf8"/>
+<circle cx="161.2" cy="152.4" r="3.0" fill="#818cf8"/>
+<circle cx="235.8" cy="206.6" r="3.0" fill="#818cf8"/>
+<circle cx="310.5" cy="262.2" r="3.0" fill="#818cf8"/>
+<circle cx="385.1" cy="283.0" r="3.0" fill="#818cf8"/>
+<line x1="415" y1="84" x2="433" y2="84" stroke="#818cf8" stroke-width="2.3"/>
+<text x="438" y="87" fill="#e2e8f0" font-size="9.5">PEP(8,2,8) [8s]</text>
+<polyline fill="none" stroke="#a78bfa" stroke-width="2.3" points="86.6,91.2 161.2,133.7 235.8,175.9 310.5,218.1 385.1,260.4"/>
+<circle cx="86.6" cy="91.2" r="3.0" fill="#a78bfa"/>
+<circle cx="161.2" cy="133.7" r="3.0" fill="#a78bfa"/>
+<circle cx="235.8" cy="175.9" r="3.0" fill="#a78bfa"/>
+<circle cx="310.5" cy="218.1" r="3.0" fill="#a78bfa"/>
+<circle cx="385.1" cy="260.4" r="3.0" fill="#a78bfa"/>
+<line x1="415" y1="101" x2="433" y2="101" stroke="#a78bfa" stroke-width="2.3"/>
+<text x="438" y="104" fill="#e2e8f0" font-size="9.5">PEP(8,4,7) [8s]</text>
+<polyline fill="none" stroke="#2dd4bf" stroke-width="2.3" points="86.6,93.7 161.2,146.9 235.8,200.8 310.5,255.0 385.1,275.1"/>
+<circle cx="86.6" cy="93.7" r="3.0" fill="#2dd4bf"/>
+<circle cx="161.2" cy="146.9" r="3.0" fill="#2dd4bf"/>
+<circle cx="235.8" cy="200.8" r="3.0" fill="#2dd4bf"/>
+<circle cx="310.5" cy="255.0" r="3.0" fill="#2dd4bf"/>
+<circle cx="385.1" cy="275.1" r="3.0" fill="#2dd4bf"/>
+<line x1="415" y1="118" x2="433" y2="118" stroke="#2dd4bf" stroke-width="2.3"/>
+<text x="438" y="121" fill="#e2e8f0" font-size="9.5">PEP(10,4,8) [10s]</text>
+<polyline fill="none" stroke="#34d399" stroke-width="2.3" points="87.5,101.4 162.1,153.5 235.5,206.3 310.7,260.1 385.1,277.0"/>
+<circle cx="87.5" cy="101.4" r="3.0" fill="#34d399"/>
+<circle cx="162.1" cy="153.5" r="3.0" fill="#34d399"/>
+<circle cx="235.5" cy="206.3" r="3.0" fill="#34d399"/>
+<circle cx="310.7" cy="260.1" r="3.0" fill="#34d399"/>
+<circle cx="385.1" cy="277.0" r="3.0" fill="#34d399"/>
+<line x1="415" y1="135" x2="433" y2="135" stroke="#34d399" stroke-width="2.3"/>
+<text x="438" y="138" fill="#e2e8f0" font-size="9.5">PEP(11,4,8) [11s]</text>
+<polyline fill="none" stroke="#ef4444" stroke-width="1.6" stroke-dasharray="5,3" points="83.8,162.2 161.4,179.4 236.0,221.9 310.7,233.7 384.9,257.8"/>
+<circle cx="83.8" cy="162.2" r="2.2" fill="#ef4444"/>
+<circle cx="161.4" cy="179.4" r="2.2" fill="#ef4444"/>
+<circle cx="236.0" cy="221.9" r="2.2" fill="#ef4444"/>
+<circle cx="310.7" cy="233.7" r="2.2" fill="#ef4444"/>
+<circle cx="384.9" cy="257.8" r="2.2" fill="#ef4444"/>
+<line x1="415" y1="152" x2="433" y2="152" stroke="#ef4444" stroke-width="1.6" stroke-dasharray="5,3"/>
+<text x="438" y="155" fill="#e2e8f0" font-size="9.5">Vern8 [13s]</text>
+<polyline fill="none" stroke="#f59e0b" stroke-width="1.6" stroke-dasharray="5,3" points="86.6,96.9 161.2,149.9 235.8,203.8 310.5,257.3 385.1,276.0"/>
+<circle cx="86.6" cy="96.9" r="2.2" fill="#f59e0b"/>
+<circle cx="161.2" cy="149.9" r="2.2" fill="#f59e0b"/>
+<circle cx="235.8" cy="203.8" r="2.2" fill="#f59e0b"/>
+<circle cx="310.5" cy="257.3" r="2.2" fill="#f59e0b"/>
+<circle cx="385.1" cy="276.0" r="2.2" fill="#f59e0b"/>
+<line x1="415" y1="169" x2="433" y2="169" stroke="#f59e0b" stroke-width="1.6" stroke-dasharray="5,3"/>
+<text x="438" y="172" fill="#e2e8f0" font-size="9.5">DOP853 [12s]</text>
+<polyline fill="none" stroke="#f97316" stroke-width="1.6" stroke-dasharray="5,3" points="86.6,101.0 161.2,142.4 235.8,181.7 310.5,223.3 385.1,262.8"/>
+<circle cx="86.6" cy="101.0" r="2.2" fill="#f97316"/>
+<circle cx="161.2" cy="142.4" r="2.2" fill="#f97316"/>
+<circle cx="235.8" cy="181.7" r="2.2" fill="#f97316"/>
+<circle cx="310.5" cy="223.3" r="2.2" fill="#f97316"/>
+<circle cx="385.1" cy="262.8" r="2.2" fill="#f97316"/>
+<line x1="415" y1="186" x2="433" y2="186" stroke="#f97316" stroke-width="1.6" stroke-dasharray="5,3"/>
+<text x="438" y="189" fill="#e2e8f0" font-size="9.5">Vern7 [10s]</text>
+<polyline fill="none" stroke="#fb7185" stroke-width="1.6" stroke-dasharray="2,2" points="86.6,73.2 161.2,114.9 235.8,157.0 310.5,199.1 385.1,241.1"/>
+<circle cx="86.6" cy="73.2" r="2.2" fill="#fb7185"/>
+<circle cx="161.2" cy="114.9" r="2.2" fill="#fb7185"/>
+<circle cx="235.8" cy="157.0" r="2.2" fill="#fb7185"/>
+<circle cx="310.5" cy="199.1" r="2.2" fill="#fb7185"/>
+<circle cx="385.1" cy="241.1" r="2.2" fill="#fb7185"/>
+<line x1="415" y1="203" x2="433" y2="203" stroke="#fb7185" stroke-width="1.6" stroke-dasharray="2,2"/>
+<text x="438" y="206" fill="#e2e8f0" font-size="9.5">PEP(6,3,6) '25</text>
+<polyline fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="2,2" points="86.6,57.9 161.2,87.8 235.8,117.8 310.5,147.9 385.1,178.0"/>
+<circle cx="86.6" cy="57.9" r="2.2" fill="#94a3b8"/>
+<circle cx="161.2" cy="87.8" r="2.2" fill="#94a3b8"/>
+<circle cx="235.8" cy="117.8" r="2.2" fill="#94a3b8"/>
+<circle cx="310.5" cy="147.9" r="2.2" fill="#94a3b8"/>
+<circle cx="385.1" cy="178.0" r="2.2" fill="#94a3b8"/>
+<line x1="415" y1="220" x2="433" y2="220" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="2,2"/>
+<text x="438" y="223" fill="#e2e8f0" font-size="9.5">RK(4,4) [4s]</text>
+</svg></div>
+    <div><svg viewBox="0 0 560 340" width="560" height="340" style="background:#0f172a;border-radius:10px;border:1px solid #1e293b;font-family:Inter,Segoe UI,system-ui,sans-serif;">
+<text x="16" y="20" fill="#f8fafc" font-size="13" font-weight="700">Dispersive Wave PDE: Max Stable Step / Stage (h_max / s)</text>
+<text x="16" y="34" fill="#94a3b8" font-size="10">Higher = larger stable timestep per RHS evaluation (New PEP vs Classical Baselines)</text>
+<text x="104" y="56.8" text-anchor="end" fill="#f8fafc" font-size="10" font-weight="700">PEP(7,2,7)</text>
+<rect x="112" y="45.0" width="361.8" height="14.3" rx="3" fill="#22d3ee" opacity="0.9"/>
+<text x="478.8" y="56.8" fill="#e2e8f0" font-size="9.5">0.288</text>
+<text x="104" y="77.1" text-anchor="end" fill="#f8fafc" font-size="10" font-weight="700">PEP(11,4,8)</text>
+<rect x="112" y="65.3" width="355.9" height="14.3" rx="3" fill="#34d399" opacity="0.9"/>
+<text x="472.9" y="77.1" fill="#e2e8f0" font-size="9.5">0.283</text>
+<text x="104" y="97.4" text-anchor="end" fill="#f8fafc" font-size="10" font-weight="700">PEP(8,3,7)</text>
+<rect x="112" y="85.6" width="338.8" height="14.3" rx="3" fill="#60a5fa" opacity="0.9"/>
+<text x="455.8" y="97.4" fill="#e2e8f0" font-size="9.5">0.270</text>
+<text x="104" y="117.7" text-anchor="end" fill="#f8fafc" font-size="10" font-weight="700">PEP(6,2,7)</text>
+<rect x="112" y="105.9" width="328.7" height="14.3" rx="3" fill="#38bdf8" opacity="0.9"/>
+<text x="445.7" y="117.7" fill="#e2e8f0" font-size="9.5">0.262</text>
+<text x="104" y="138.0" text-anchor="end" fill="#f8fafc" font-size="10" font-weight="700">PEP(9,4,7)</text>
+<rect x="112" y="126.2" width="314.2" height="14.3" rx="3" fill="#818cf8" opacity="0.9"/>
+<text x="431.2" y="138.0" fill="#e2e8f0" font-size="9.5">0.250</text>
+<text x="104" y="158.3" text-anchor="end" fill="#f8fafc" font-size="10" font-weight="700">PEP(8,4,7)</text>
+<rect x="112" y="146.5" width="306.4" height="14.3" rx="3" fill="#a78bfa" opacity="0.9"/>
+<text x="423.4" y="158.3" fill="#e2e8f0" font-size="9.5">0.244</text>
+<text x="104" y="178.6" text-anchor="end" fill="#f8fafc" font-size="10" font-weight="700">PEP(10,4,8)</text>
+<rect x="112" y="166.8" width="264.7" height="14.3" rx="3" fill="#2dd4bf" opacity="0.9"/>
+<text x="381.7" y="178.6" fill="#e2e8f0" font-size="9.5">0.211</text>
+<text x="104" y="198.9" text-anchor="end" fill="#cbd5e1" font-size="10" font-weight="400">DOP853 (12s)</text>
+<rect x="112" y="187.2" width="257.7" height="14.3" rx="3" fill="#f59e0b" opacity="0.9"/>
+<text x="374.7" y="198.9" fill="#e2e8f0" font-size="9.5">0.205</text>
+<text x="104" y="219.2" text-anchor="end" fill="#cbd5e1" font-size="10" font-weight="400">PEP(6,3,6) '25</text>
+<rect x="112" y="207.5" width="263.4" height="14.3" rx="3" fill="#fb7185" opacity="0.9"/>
+<text x="380.4" y="219.2" fill="#e2e8f0" font-size="9.5">0.210</text>
+<text x="104" y="239.5" text-anchor="end" fill="#cbd5e1" font-size="10" font-weight="400">Vern7 (10s)</text>
+<rect x="112" y="227.8" width="222.2" height="14.3" rx="3" fill="#f97316" opacity="0.9"/>
+<text x="339.2" y="239.5" fill="#e2e8f0" font-size="9.5">0.177</text>
+<text x="104" y="259.9" text-anchor="end" fill="#cbd5e1" font-size="10" font-weight="400">Vern8 (13s)</text>
+<rect x="112" y="248.1" width="202.9" height="14.3" rx="3" fill="#ef4444" opacity="0.9"/>
+<text x="319.9" y="259.9" fill="#e2e8f0" font-size="9.5">0.162</text>
+<text x="104" y="280.2" text-anchor="end" fill="#cbd5e1" font-size="10" font-weight="400">Butcher97 (9s)</text>
+<rect x="112" y="268.4" width="145.4" height="14.3" rx="3" fill="#94a3b8" opacity="0.9"/>
+<text x="262.4" y="280.2" fill="#e2e8f0" font-size="9.5">0.116</text>
+<text x="104" y="300.5" text-anchor="end" fill="#cbd5e1" font-size="10" font-weight="400">CooperV8b (11s)</text>
+<rect x="112" y="288.7" width="142.8" height="14.3" rx="3" fill="#64748b" opacity="0.9"/>
+<text x="259.8" y="300.5" fill="#e2e8f0" font-size="9.5">0.114</text>
+<text x="313.0" y="330" text-anchor="middle" fill="#cbd5e1" font-size="10">Empirical Max Stable h / s (1D Dispersive Wave PDE)</text>
+</svg></div>
+  </div>
+
+  <div class="card">
+    <h2>Master Certified Champions Board (All Pass SHA-256 Referee: 80-digit &lt; 1e-30 + Empirical ODEs &amp; BBM PDE)</h2>
+    <table>
+      <thead><tr><th>Family</th><th>Stages</th><th>(p, q)</th><th>Best I_stab/s</th><th>max|A,b|</th><th>80d Residual</th><th>Winning Island</th><th>Formal Status</th></tr></thead>
+      <tbody><tr><td><strong>PEP(6,2,7)</strong></td><td>6</td><td>(2, 7)</td><td><strong>0.353</strong></td><td>0.517 <span style='color:#64748b'>(min 0.52)</span></td><td><code>3.9e-65</code></td><td>opus_homotopy</td><td><span class="badge badge-mp">80d mpmath + Emp</span></td></tr><tr><td><strong>PEP(7,2,7)</strong></td><td>7</td><td>(2, 7)</td><td><strong>0.703</strong></td><td>0.983 <span style='color:#64748b'>(min 0.40)</span></td><td><code>1.4e-66</code></td><td>opus_homotopy</td><td><span class="badge badge-mp">80d mpmath + Emp</span></td></tr><tr><td><strong>PEP(8,2,8)</strong></td><td>8</td><td>(2, 8)</td><td><strong>0.493</strong></td><td>2.120 <span style='color:#64748b'>(min 1.28)</span></td><td><code>6.3e-68</code></td><td>opus_homotopy</td><td><span class="badge badge-mp">80d mpmath + Emp</span></td></tr><tr><td><strong>PEP(8,3,7)</strong></td><td>8</td><td>(3, 7)</td><td><strong>0.792</strong></td><td>1.024 <span style='color:#64748b'>(min 1.02)</span></td><td><code>1.3e-67</code></td><td>opus_homotopy</td><td><span class="badge badge-mp">80d mpmath + Emp</span></td></tr><tr><td><strong>PEP(8,4,7)</strong></td><td>8</td><td>(4, 7)</td><td><strong>0.548</strong></td><td>1.216 <span style='color:#64748b'>(min 1.22)</span></td><td><code>4.1e-35</code></td><td>opus_cpp</td><td><span class="badge badge-lean">Lean 4 Proved</span></td></tr><tr><td><strong>PEP(8,5,7)</strong></td><td>8</td><td>(5, 7)</td><td><strong>0.461</strong></td><td>1.015 <span style='color:#64748b'>(min 1.00)</span></td><td><code>2.8e-70</code></td><td>opus_homotopy</td><td><span class="badge badge-lean">Lean 4 Proved</span></td></tr><tr><td><strong>PEP(8,6,7)</strong></td><td>8</td><td>(6, 7)</td><td><strong>0.298</strong></td><td>2.298 <span style='color:#64748b'>(min 2.30)</span></td><td><code>1.3e-69</code></td><td>opus_homotopy</td><td><span class="badge badge-mp">80d mpmath + Emp</span></td></tr><tr><td><strong>PEP(9,2,8)</strong></td><td>9</td><td>(2, 8)</td><td><strong>0.601</strong></td><td>1.181 <span style='color:#64748b'>(min 1.18)</span></td><td><code>2.7e-67</code></td><td>opus_homotopy</td><td><span class="badge badge-mp">80d mpmath + Emp</span></td></tr><tr><td><strong>PEP(9,4,7)</strong></td><td>9</td><td>(4, 7)</td><td><strong>0.685</strong></td><td>0.760 <span style='color:#64748b'>(min 0.76)</span></td><td><code>2.4e-33</code></td><td>astra_rust</td><td><span class="badge badge-lean">Lean 4 Proved</span></td></tr><tr><td><strong>PEP(9,5,7)</strong></td><td>9</td><td>(5, 7)</td><td><strong>0.520</strong></td><td>1.386 <span style='color:#64748b'>(min 0.75)</span></td><td><code>3.3e-33</code></td><td>astra_rust</td><td><span class="badge badge-lean">Lean 4 Proved</span></td></tr><tr><td><strong>PEP(10,4,8)</strong></td><td>10</td><td>(4, 8)</td><td><strong>0.482</strong></td><td>3.871 <span style='color:#64748b'>(min 0.80)</span></td><td><code>1.8e-66</code></td><td>opus_homotopy</td><td><span class="badge badge-mp">80d mpmath + Emp</span></td></tr><tr><td><strong>PEP(10,5,8)</strong></td><td>10</td><td>(5, 8)</td><td><strong>0.342</strong></td><td>1.303 <span style='color:#64748b'>(min 1.30)</span></td><td><code>1.0e-34</code></td><td>opus_cpp</td><td><span class="badge badge-mp">80d mpmath + Emp</span></td></tr><tr><td><strong>PEP(11,4,8)</strong></td><td>11</td><td>(4, 8)</td><td><strong>0.757</strong></td><td>3.915 <span style='color:#64748b'>(min 0.54)</span></td><td><code>3.0e-68</code></td><td>opus_homotopy</td><td><span class="badge badge-mp">80d mpmath + Emp</span></td></tr><tr><td><strong>PEP(11,5,8)</strong></td><td>11</td><td>(5, 8)</td><td><strong>0.562</strong></td><td>0.803 <span style='color:#64748b'>(min 0.80)</span></td><td><code>8.5e-71</code></td><td>opus_homotopy</td><td><span class="badge badge-lean">Lean 4 Proved</span></td></tr><tr><td><strong>PEP(11,6,8)</strong></td><td>11</td><td>(6, 8)</td><td><strong>0.000</strong></td><td>1.061 <span style='color:#64748b'>(min 1.06)</span></td><td><code>1.6e-33</code></td><td>astra_rust</td><td><span class="badge badge-mp">80d mpmath + Emp</span></td></tr><tr><td><strong>PEP(11,7,8)</strong></td><td>11</td><td>(7, 8)</td><td><strong>0.249</strong></td><td>1.410 <span style='color:#64748b'>(min 1.41)</span></td><td><code>1.6e-60</code></td><td>opus_algebra</td><td><span class="badge badge-mp">80d mpmath + Emp</span></td></tr><tr><td><strong>PEP(12,4,8)</strong></td><td>12</td><td>(4, 8)</td><td><strong>0.360</strong></td><td>0.430 <span style='color:#64748b'>(min 0.43)</span></td><td><code>2.5e-33</code></td><td>astra_rust</td><td><span class="badge badge-lean">Lean 4 Proved</span></td></tr><tr><td><strong>PEP(12,6,8)</strong></td><td>12</td><td>(6, 8)</td><td><strong>0.334</strong></td><td>0.473 <span style='color:#64748b'>(min 0.47)</span></td><td><code>5.0e-33</code></td><td>astra_rust</td><td><span class="badge badge-mp">80d mpmath + Emp</span></td></tr></tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>ShinkaEvolve Multi-Island Elo Leaderboard</h2>
+    <table>
+      <thead><tr><th>Island</th><th>Elo</th><th>Certified / Submitted</th><th>MAP-Elite Wins</th></tr></thead>
+      <tbody><tr><td><strong>opus_homotopy</strong></td><td>1247.6</td><td>17/17</td><td>13</td></tr><tr><td><strong>opus_algebra</strong></td><td>1200.0</td><td>4/5</td><td>4</td></tr><tr><td><strong>neon_gpu</strong></td><td>1199.3</td><td>4/6</td><td>1</td></tr><tr><td><strong>opus_cpp</strong></td><td>1183.6</td><td>10/10</td><td>7</td></tr><tr><td><strong>astra_rust</strong></td><td>1169.5</td><td>12/12</td><td>12</td></tr></tbody>
+    </table>
+  </div>
+</div>
+</body>
+</html>

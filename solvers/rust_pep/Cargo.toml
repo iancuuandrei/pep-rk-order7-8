@@ -1,0 +1,15 @@
+[package]
+name = "rust_pep"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+num-bigint = "0.4"
+rayon = "1.11"
+rand = "0.9"
+serde_json = {version = "1", features = ["float_roundtrip"]}
+
+[profile.release]
+codegen-units = 1
+lto = "thin"
